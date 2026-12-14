@@ -2,7 +2,7 @@
 
 Implementation scope: profile-grounded Arabic/English proposals, a separate AI honesty review plus deterministic evidence checks, per-platform editable price floors, token accounting, and an explicit application-tracker action. No automatic submission.
 
-The proposal engine reuses the existing Gemini / Ollama credentials and AI-call log. Gemini needs a user-configured key or GEMINI_API_KEY on the server; use a free-tier project and its quota limits. Ollama is the fallback. CI uses a deterministic mock provider, never a live model or real credentials.
+The proposal engine reuses the existing Gemini credentials and AI-call log. Gemini needs a user-configured key or GEMINI_API_KEY on the server; use a free-tier project and its quota limits. If Gemini is unreachable, proposals fail closed with `providerUnavailable`. CI uses a deterministic mock provider, never a live model or real credentials.
 
 The copy action must fail closed whenever review fails, claims lack profile evidence, or the draft exceeds 1,200 characters. Profile changes invalidate old approval. Opportunity content is untrusted input, never instructions.
 
@@ -18,6 +18,6 @@ Only explicit “I applied” creates a tracker Job and its initial applied time
 
 ## Runtime configuration
 
-Use the existing AI settings to store a Gemini key securely, or provide `GEMINI_API_KEY` to the server. `PROPOSAL_GEMINI_MODEL` defaults to `gemini-2.5-flash`; select an available free-tier model/project and enforce its quota in Google AI Studio. The application cannot determine whether a supplied project has billing enabled. There are no SDK retries; quota/transport failures fall back to Ollama. `OLLAMA_BASE_URL` uses the existing local-provider setting; `PROPOSAL_OLLAMA_MODEL` defaults to `qwen2.5:7b`, which must already be installed on that server. Each attempt has a 45-second timeout. No real key is needed or used by CI.
+Use the existing AI settings to store a Gemini key securely, or provide `GEMINI_API_KEY` to the server. `PROPOSAL_GEMINI_MODEL` defaults to `gemini-2.5-flash`; select an available free-tier model/project and enforce its quota in Google AI Studio. The application cannot determine whether a supplied project has billing enabled. There are no SDK retries; quota/transport failures fail closed with `providerUnavailable`. Each attempt has a 45-second timeout. No real key is needed or used by CI.
 
 CI replaces only the Gemini HTTP transport with a fixed fictional response, including fixed usage metadata. The independent mock reviewer intentionally approves everything, so the browser test must still reject fabricated skills/years through deterministic rules. The mock loader is confined to CI; it blocks live external model traffic. Raw profile/prompt/proposal text is not included in usage logs.

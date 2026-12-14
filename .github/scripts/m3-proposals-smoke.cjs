@@ -24,7 +24,7 @@ async function main(){
   let proposal=await db.proposal.findUniqueOrThrow({where:{opportunityId:opportunity.id}});
   expect(proposal.reviewStatus).toBe('passed');expect(proposal.draft).toContain('تصميم');expect(proposal.draft).not.toContain('برمجة');expect(Array.from(proposal.draft).length).toBeLessThanOrEqual(1200);
   const calls=await db.aiCall.findMany({where:{proposalId:proposal.id}});expect(calls.map(call=>call.feature).sort()).toEqual(['proposal_draft','proposal_review']);for(const call of calls){expect(call.inputTokens).toBe(101);expect(call.outputTokens).toBe(37);}
-  const body=(await page.getByTestId('proposal-page').innerText()).replace(/Gemini|Ollama|USD|EGP|SAR|AED|EUR|GBP/g,'');expect(body).not.toMatch(/[A-Za-z]{2,}|[٠-٩]/);
+  const body=(await page.getByTestId('proposal-page').innerText()).replace(/Gemini|USD|EGP|SAR|AED|EUR|GBP/g,'');expect(body).not.toMatch(/[A-Za-z]{2,}|[٠-٩]/);
   await page.screenshot({path:path.join(output,'proposal-ar.png'),fullPage:true,animations:'disabled'});
   await copy.click();await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe(proposal.draft);
   const safeDraft=proposal.draft;

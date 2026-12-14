@@ -19,7 +19,7 @@
 
 Track every application, get AI resume reviews and job matches, and discover new openings automatically — **free, open source, and your data never leaves your server.**
 
-🔒 Self-hosted · 🤖 Local AI via Ollama or any cloud provider · 🔌 MCP server for Claude Desktop, Hermes, etc
+🔒 Self-hosted · 🤖 Cloud AI via Gemini, OpenAI, DeepSeek or OpenRouter · 🔌 MCP server for Claude Desktop, Hermes, etc
 
 ![AI Job Match](./screenshots/jobsync-ai-jobmatch.gif)
 
@@ -32,7 +32,6 @@ Track every application, get AI resume reviews and job matches, and discover new
 - **One place for your whole search:** applications, resumes, contacts, interviews, tasks and AI help in a single source of truth, instead of scattered spreadsheets, notes and tabs.
 - **Free forever:** no subscription and no paywalled tiers.
 - **Private:** self-hosted, so your resumes and applications stay on your own server.
-- **Local AI, no API costs:** run models on your own machine with Ollama, or bring a cloud provider key.
 
 ## Key Features
 
@@ -119,7 +118,7 @@ The reviews, matches and letters are the same analyses the dedicated panels used
 
 The assistant is deliberately narrow about what it can see: it reads your resumes and the single job you're looking at, and nothing else. It can't list or search your jobs, and it can't see tasks or activities. Pasted postings are also treated as untrusted text, so instructions hidden inside a posting can't make the assistant act on your data.
 
-Pick a model under **Settings > AI Settings** before using the panel — it needs one that supports tool calling, and it will tell you rather than guessing if none is set. See [known-good models](#supported-ai-model-providers) for the ones that have been tested, including a fully local option.
+Pick a model under **Settings > AI Settings** before using the panel — it needs one that supports tool calling, and it will tell you rather than guessing if none is set. See [known-good models](#supported-ai-model-providers) for the ones that have been tested.
 
 ### PDF Resume Export
 
@@ -233,28 +232,14 @@ We welcome contributions! Please read our [Contributing Guidelines](./CONTRIBUTI
 - <a href="https://github.com/plouc/nivo">Nivo</a>
 - <a href="https://github.com/postgres/postgres">Postgres</a>
 - <a href="https://github.com/vercel/ai">Vercel AI-SDK</a>
-- <a href="https://github.com/ollama/ollama">Ollama</a>
 
 ### Supported AI Model Providers
 
-API keys for all cloud providers can be configured in **Settings > AI Settings** after signing in. Ollama is selected as the default provider.
+API keys for all cloud providers can be configured in **Settings > AI Settings** after signing in. Gemini is the default provider.
 
 > **Note:** Selected models must support **structured output** and **tool calling** for AI features to work correctly — the AI Assistant panel works by calling tools, so a model without tool support will reply with text instead of doing anything.
 
-**Known-good models.** The AI Assistant has been tested end to end with `qwen3.5:9b` on Ollama (fully local), `deepseek-v4-flash`, and OpenAI `gpt-4.1`. Other tool-calling models should work, but these are the ones exercised against the full set of assistant features.
-
-<details>
-<summary><strong>Ollama (Local)</strong></summary>
-
-Works with [Ollama](https://ollama.com) to run AI models locally on your machine.
-
-- Make sure Ollama is installed and running on the same system
-- AI settings will show a list of available models based on what you have downloaded in Ollama
-- **Recommended:** Increase the Ollama context length from the default 4k to 16k — this helps automated job matching avoid truncating longer resume/job description prompts. The AI Assistant, resume review, job match and cover letter features aren't affected: they ask Ollama for the context size they need on every call, so raising this setting won't change them. Don't raise it much further either — a very large default costs you noticeably slower responses for no benefit
-- No API key required — runs entirely on your hardware
-- If you are running jobsync on a homelab server, you can expose ollama to network from Ollama settings on your local machine. Also make sure your ollama base url is pointed to your local system IP under API keys section of settings.
-
-</details>
+**Known-good models.** The AI Assistant has been tested end to end with `deepseek-v4-flash` and OpenAI `gpt-4.1`. Other tool-calling models should work, but these are the ones exercised against the full set of assistant features.
 
 <details>
 <summary><strong>OpenAI</strong></summary>

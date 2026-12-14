@@ -38,7 +38,7 @@ async function verify(page, locale, url) {
       .replace(ar.ui.m8bb483f7be15, '')
       .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '')
       .replace(/https?:\/\/[^\s]+/g, '')
-      .replace(/\b(?:JobSync|Google|Gemini|Ollama|PDF|CSV|URL)\b/g, '');
+      .replace(/\b(?:JobSync|Google|Gemini|PDF|CSV|URL)\b/g, '');
     const leaked = cleaned.split('\n').filter(line => /[A-Za-z]{2,}/.test(line));
     if (leaked.length) untranslated.push(`English UI on ${url}: ${leaked.join(' | ')}`);
   }
