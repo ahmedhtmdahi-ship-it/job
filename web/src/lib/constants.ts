@@ -66,12 +66,6 @@ export const APP_CONSTANTS = {
   // handshake (VPN MTU mismatch) leaves the Verify button spinning forever.
   AI_VERIFY_TIMEOUT_MS: 10_000,
 
-  // Ollama context window (covers prompt + generation combined). Defaults to
-  // 2048; even 4096 overflows for a full resume plus the system prompt and the
-  // verbatim JSON output — truncating the tail of generation (e.g. the last
-  // experience/certification entries get dropped).
-  AI_OLLAMA_NUM_CTX: 8192,
-
   // Resume import generation timeout. Generous because a full resume streams a
   // few thousand tokens of verbatim JSON, which a local model can take minutes
   // to produce; too low and the stream is cut mid-entry.
@@ -102,8 +96,7 @@ export const APP_CONSTANTS = {
   // Per-run LLM match budget (top-K). Reused as the Greenhouse K.
   MAX_JOBS_PER_RUN: 10,
 
-  // Concurrent AI job-match calls per automation run (hosted providers only;
-  // Ollama runs sequentially since it serializes on the GPU).
+  // Concurrent AI job-match calls per automation run (hosted providers only).
   AUTOMATION_MATCH_CONCURRENCY: 3,
 
   // Shared ATS tuning (applies to every job board provider)
@@ -170,24 +163,19 @@ export const APP_CONSTANTS = {
   AGENT_CHAT_HISTORY_MESSAGES: 20,
   // Message count alone cannot bound context: one review output or resume read
   // is worth a dozen ordinary turns, and think:true adds 1.2-2.3k chars of
-  // reasoning per turn that persists and replays. Derived from the
-  // AGENT_CHAT_NUM_CTX floor: ~700 system prompt + ~950 tool schemas + ~500
-  // paste head + ~3000 for reasoning and tool args across MAX_STEPS, rounded
-  // up to a ~7000 reserve. Symptom it is too tight: the assistant forgets
-  // things a 20-message window used to carry.
+  // reasoning per turn that persists and replays. Sized as ~700 system prompt
+  // + ~950 tool schemas + ~500 paste head + ~3000 for reasoning and tool args
+  // across MAX_STEPS, rounded up to a ~7000 reserve. Symptom it is too tight:
+  // the assistant forgets things a 20-message window used to carry.
   AGENT_CHAT_HISTORY_TOKEN_BUDGET: 9000,
-  // No tokenizer dependency: with Ollama, DeepSeek and OpenAI models all
-  // reachable there is no single correct vocab, and a real tokenizer would be
-  // precisely wrong rather than approximately right.
+  // No tokenizer dependency: with the cloud providers all reachable there is
+  // no single correct vocab, and a real tokenizer would be precisely wrong
+  // rather than approximately right.
   AGENT_CHAT_CHARS_PER_TOKEN: 4,
   // Must clear one nested generation plus the thinking steps around it: two
   // 15-30s think steps plus a 180s review is ~242s, which the old 240s cut off
   // after the user had watched the whole review stream in.
   AGENT_CHAT_TIMEOUT_MS: 300_000,
-  // Deliberately not AI_OLLAMA_NUM_CTX: a chat turn carries a system prompt,
-  // tool schemas, a paste head and history. Raising the shared value would
-  // change review/match latency.
-  AGENT_CHAT_NUM_CTX: 16384,
   // Below this a paste stays inline text and no chip is made, so add_job
   // never receives it as pastedText. 1500 sat above a real Indeed posting
   // (1368 chars): it arrived as plain text, the model still read it as a
@@ -443,8 +431,8 @@ export const NOTIFICATION_CONSTANTS = {
 export const AI_USAGE_CONSTANTS = {
   RETENTION_DAYS: 90,
   RECENT_LIMIT: 50,
-  // Ollama drops the oldest context silently on overflow, so "near" is the
-  // only warning available.
+  // Fraction of the context window at which usage is flagged as near the
+  // limit.
   CONTEXT_WARN_RATIO: 0.9,
 } as const;
 

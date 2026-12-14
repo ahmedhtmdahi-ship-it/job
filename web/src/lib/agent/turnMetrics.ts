@@ -8,8 +8,9 @@ export type TurnPrefixMetrics = {
   prefixChanged: boolean;
 };
 
-// Ollama reuses the KV cache only while the leading bytes match the previous
-// request, so a prefix that changes mid-conversation costs a full recompute.
+// Providers reuse their KV cache only while the leading bytes match the
+// previous request, so a prefix that changes mid-conversation costs a full
+// recompute.
 // Keyed by user because that IS the conversation — ChatConversation.userId is
 // unique. Process-local on purpose: a restart mislabels one turn, which is
 // cheaper than persisting a diagnostic.

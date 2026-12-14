@@ -1,5 +1,4 @@
 import { runNestedGeneration } from "@/lib/agent/nestedGeneration";
-import { APP_CONSTANTS } from "@/lib/constants";
 
 const streamText = vi.fn();
 vi.mock("ai", async (importOriginal) => {
@@ -35,7 +34,6 @@ const args = () => ({
   system: "SYSTEM",
   prompt: "PROMPT",
   temperature: 0.4,
-  numCtx: APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
   timeoutMs: 1000,
   writer: writer as any,
   toolCallId: "call-1",
@@ -160,7 +158,6 @@ describe("runNestedGeneration usage", () => {
       feature: "resume_review",
       provider: "gemini",
       model: "test-model",
-      numCtx: APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
     });
   });
 

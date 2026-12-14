@@ -27,7 +27,6 @@ export function genAiRequestAttrs(input: {
   provider: string;
   model: string;
   temperature?: number;
-  numCtx?: number;
   surface: Surface;
   system?: string;
   prompt?: unknown;
@@ -39,12 +38,6 @@ export function genAiRequestAttrs(input: {
   };
   if (input.temperature !== undefined) {
     attrs["gen_ai.request.temperature"] = input.temperature;
-  }
-  // num_ctx is only interesting beside gen_ai.usage.input_tokens: Ollama drops
-  // the oldest context on overflow with no error and no distinct finish
-  // reason, so the pair is the only way overflow is visible at all.
-  if (input.numCtx !== undefined) {
-    attrs["jobsync.ollama.num_ctx"] = input.numCtx;
   }
   if (CAPTURE_CONTENT && (input.system !== undefined || input.prompt !== undefined)) {
     attrs["gen_ai.prompt"] = { system: input.system, prompt: input.prompt };

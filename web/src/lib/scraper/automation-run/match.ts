@@ -7,7 +7,6 @@ import {
   buildAutomationJobMatchPrompt,
   removeHtmlTags,
 } from "@/lib/ai";
-import { APP_CONSTANTS } from "@/lib/constants";
 import type { JobBoard } from "@/models/automation.model";
 import type { AiSettings } from "@/models/userSettings.model";
 import {
@@ -64,7 +63,6 @@ ${removeHtmlTags(job.description)}
           provider,
           model: modelName,
           temperature: 0.3,
-          numCtx: APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
           surface: SURFACES.AUTOMATION_MATCH,
           system: AUTOMATION_JOB_MATCH_SYSTEM_PROMPT,
           prompt: promptText,
@@ -77,7 +75,6 @@ ${removeHtmlTags(job.description)}
         "jobsync.user_id": userId,
       },
       async (span) => {
-        // No numCtx: this call passes none, so Ollama uses its daemon default.
         const tracker = startAiCall({
           userId,
           feature: "automations",

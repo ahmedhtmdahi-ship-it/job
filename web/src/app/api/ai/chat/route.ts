@@ -159,9 +159,9 @@ export const POST = async (req: NextRequest) => {
 
   // A chip-only send — paste, then Send without typing — has no text part,
   // and the paste part is not a model part, so the message converts to empty
-  // content. Ollama rejects the whole request on it (its content field is a
-  // string; the provider serializes empty content as []), and it keeps doing
-  // so on every later turn while the shell stays in the window.
+  // content. Empty content is serialized as [] rather than a string, which
+  // providers reject, and it keeps doing so on every later turn while the
+  // shell stays in the window.
   //
   // It is given a body rather than dropped. Dropping it removed a user turn
   // that really happened, which moved the last-user-message boundary back
@@ -223,7 +223,6 @@ export const POST = async (req: NextRequest) => {
     feature: "agent_chat",
     provider,
     model: modelName,
-    numCtx: APP_CONSTANTS.AGENT_CHAT_NUM_CTX,
   });
 
   const turnSpan = startSpan("agent.chat.turn", {
@@ -231,7 +230,6 @@ export const POST = async (req: NextRequest) => {
       provider,
       model: modelName,
       temperature: TEMPERATURES.ANALYSIS,
-      numCtx: APP_CONSTANTS.AGENT_CHAT_NUM_CTX,
       surface: SURFACES.AGENT_CHAT,
       system: AGENT_CHAT_SYSTEM_PROMPT,
       prompt: modelMessages,
@@ -244,7 +242,7 @@ export const POST = async (req: NextRequest) => {
   // onError, which would map and log the same failure a second time. Passing
   // an already-mapped string straight back keeps it to one line per failure.
   const alreadyMapped = new Set<string>();
-  // A doStream throw (Ollama down, bad key) never reaches streamText's
+  // A doStream throw (provider down, bad key) never reaches streamText's
   // onFinish; this is the only place the turn learns it failed.
   let turnError: unknown;
   const mapTurnError = (error: unknown): string =>
@@ -341,7 +339,7 @@ export const POST = async (req: NextRequest) => {
         historyDropped: messages.length - windowed.length,
         // What was actually sent. prefixChanged is the cache signal: the
         // system prompt and tool material must stay byte-identical within a
-        // conversation or Ollama recomputes the whole prefix.
+        // conversation or the provider recomputes the whole prefix.
         systemChars: prefixMetrics?.systemChars ?? 0,
         toolChars: prefixMetrics?.toolChars ?? 0,
         messageChars: prefixMetrics?.messageChars ?? 0,

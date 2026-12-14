@@ -74,7 +74,7 @@ describe("startAiCall", () => {
   afterEach(() => vi.useRealTimers());
 
   const start = (provider = "gemini") =>
-    startAiCall({ userId: "u1", feature: "agent_chat", provider, model: "gemini-2.5-flash", numCtx: 16384 });
+    startAiCall({ userId: "u1", feature: "agent_chat", provider, model: "gemini-2.5-flash" });
 
   it("writes one row with duration, first token and usage", async () => {
     const t = start();
@@ -107,11 +107,6 @@ describe("startAiCall", () => {
     vi.advanceTimersByTime(3000);
     await t.finish({ finishReason: "stop", excludeMs: 5000 });
     expect(db.aiCall.create.mock.calls[0][0].data.durationMs).toBe(0);
-  });
-
-  it("always stores numCtx as null now that Ollama is gone", async () => {
-    await start("deepseek").finish({ finishReason: "stop" });
-    expect(db.aiCall.create.mock.calls[0][0].data.numCtx).toBeNull();
   });
 
   it("records nulls when the provider reported no usage", async () => {

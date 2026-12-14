@@ -71,7 +71,6 @@ export function buildReviewResumeTool(ctx: ReviewResumeContext) {
         system: RESUME_REVIEW_SYSTEM_PROMPT,
         prompt: buildResumeReviewPrompt(pre.data.normalizedText),
         temperature: TEMPERATURES.FEEDBACK,
-        numCtx: APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
         timeoutMs: APP_CONSTANTS.AI_RESUME_REVIEW_TIMEOUT_MS,
         writer: ctx.writer,
         toolCallId,

@@ -416,14 +416,13 @@ describe("POST /api/ai/chat", () => {
     const finishTurn = (isAborted = false) =>
       capturedOnFinish!({ messages: [pasteMessage("posting")], responseMessage: undefined, isAborted });
 
-    it("starts one agent_chat call with the chat num_ctx", async () => {
+    it("starts one agent_chat call", async () => {
       await POST(req({ messages: [pasteMessage("posting")] }));
       expect(startAiCall).toHaveBeenCalledWith({
         userId: "user-1",
         feature: "agent_chat",
         provider: "gemini",
         model: "gemini-2.5-flash",
-        numCtx: APP_CONSTANTS.AGENT_CHAT_NUM_CTX,
       });
     });
 

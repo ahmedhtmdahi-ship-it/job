@@ -95,7 +95,6 @@ export function buildMatchJobTool(ctx: MatchJobContext) {
           jobPre.data.normalizedText,
         ),
         temperature: TEMPERATURES.FEEDBACK,
-        numCtx: APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
         timeoutMs: APP_CONSTANTS.AI_JOB_MATCH_TIMEOUT_MS,
         writer: ctx.writer,
         toolCallId,
