@@ -15,7 +15,6 @@ export interface AiModel {
 
 // Provider enum - extensible for future providers
 export enum AiProvider {
-  OLLAMA = "ollama",
   OPENAI = "openai",
   DEEPSEEK = "deepseek",
   GEMINI = "gemini",
@@ -23,10 +22,6 @@ export enum AiProvider {
 }
 
 // Default models per provider
-export enum OllamaModel {
-  QWEN3_5_9B = "qwen3.5:9b",
-}
-
 export enum OpenaiModel {
   GPT3_5 = "gpt-3.5-turbo",
   GPT4O = "gpt-4o",
@@ -39,6 +34,7 @@ export enum DeepseekModel {
 }
 
 export enum GeminiModel {
+  GEMINI_2_5_FLASH = "gemini-2.5-flash",
   GEMINI_2_0_FLASH = "gemini-2.0-flash",
   GEMINI_2_0_FLASH_LITE = "gemini-2.0-flash-lite",
   GEMINI_1_5_PRO = "gemini-1.5-pro",
@@ -46,6 +42,6 @@ export enum GeminiModel {
 }
 
 export const defaultModel: AiModel = {
-  provider: AiProvider.OLLAMA,
-  model: OllamaModel.QWEN3_5_9B,
+  provider: AiProvider.GEMINI,
+  model: GeminiModel.GEMINI_2_5_FLASH,
 };

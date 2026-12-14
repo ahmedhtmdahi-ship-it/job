@@ -42,7 +42,6 @@ export const AI_FAILURE_STATUSES = [
 export type AiFailureStatus = (typeof AI_FAILURE_STATUSES)[number];
 
 export const AI_PROVIDER_LABELS: Record<string, string> = {
-  ollama: uiMessage("meb82ef897693"),
   openai: uiMessage("m8b7d1a3187ab"),
   deepseek: uiMessage("m0648d2111ec0"),
   gemini: uiMessage("mf6ece80b88d6"),

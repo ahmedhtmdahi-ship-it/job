@@ -26,21 +26,17 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "../ui/alert-dialog";
-import { Loader2, Plus, Trash2, CheckCircle, XCircle, RefreshCw } from "lucide-react";
+import { Loader2, Plus, Trash2, CheckCircle } from "lucide-react";
 import {
   getUserApiKeys,
   saveApiKey,
   deleteApiKey,
-  getDefaultOllamaBaseUrl,
 } from "@/actions/apiKey.actions";
 import type {
   ApiKeyClientResponse,
   ApiKeyProvider,
 } from "@/models/apiKey.model";
 import { getAiProviders } from "@/lib/ai/provider-registry";
-import { AiProvider } from "@/models/ai.model";
-import { checkOllamaConnection } from "@/utils/ai.utils";
-import { getUserSettings } from "@/actions/userSettings.actions";
 
 interface ProviderConfig {
   id: ApiKeyProvider;
@@ -65,35 +61,15 @@ function ApiKeySettings() {
 
   const [keys, setKeys] = useState<ApiKeyClientResponse[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [defaultOllamaUrl, setDefaultOllamaUrl] = useState(
-    "http://127.0.0.1:11434",
-  );
   const [editingProvider, setEditingProvider] = useState<ApiKeyProvider | null>(
     null,
   );
   const [inputValue, setInputValue] = useState("");
   const [verifying, setVerifying] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
-  const [ollamaConnected, setOllamaConnected] = useState<boolean | null>(null);
-  const [ollamaChecking, setOllamaChecking] = useState(false);
-
-  const recheckOllamaConnection = async () => {
-    setOllamaChecking(true);
-    const result = await checkOllamaConnection(AiProvider.OLLAMA);
-    setOllamaConnected(result.isConnected);
-    setOllamaChecking(false);
-  };
 
   useEffect(() => {
     fetchKeys();
-    getDefaultOllamaBaseUrl().then(setDefaultOllamaUrl);
-    // Probing on mount for someone who picked another provider reads as the
-    // app overriding their choice, so only auto-check when Ollama is selected.
-    getUserSettings().then((result) => {
-      if (result?.success && result.data?.settings?.ai?.provider === AiProvider.OLLAMA) {
-        recheckOllamaConnection();
-      }
-    });
   }, []);
 
   const fetchKeys = async () => {
@@ -223,7 +199,7 @@ function ApiKeySettings() {
                       {tr(provider.description)}
                       {isBaseUrl && (
                         <span className="block text-xs text-muted-foreground/70 mt-0.5">
-                          {tr("md1f6d9e71b8b")}{" "}{provider.id === "ollama" ? defaultOllamaUrl : provider.placeholder}
+                          {tr("md1f6d9e71b8b")}{" "}{provider.placeholder}
                         </span>
                       )}
                     </CardDescription>
@@ -240,37 +216,6 @@ function ApiKeySettings() {
                   )}
                 </div>
               </CardHeader>
-              {provider.id === "ollama" && (
-                <div className="px-6 pb-3">
-                  <div className="flex items-center gap-2">
-                    {ollamaChecking ? (
-                      <div className="flex items-center gap-1 text-muted-foreground text-sm">
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        <span>{tr("m2e5f79bb94a8")}</span>
-                      </div>
-                    ) : ollamaConnected === true ? (
-                      <div className="flex items-center gap-1 text-green-600 text-sm">
-                        <CheckCircle className="h-3.5 w-3.5 shrink-0" />
-                        <span>{tr("mafea168799b6")}</span>
-                      </div>
-                    ) : ollamaConnected === false ? (
-                      <div className="flex items-center gap-1 text-red-600 text-sm">
-                        <XCircle className="h-3.5 w-3.5 shrink-0" />
-                        <span>{tr("m8e0fb3f1fe1e")}</span>
-                      </div>
-                    ) : null}
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-6 w-6 p-0"
-                      onClick={recheckOllamaConnection}
-                      disabled={ollamaChecking}
-                    >
-                      <RefreshCw className={`h-3.5 w-3.5 ${ollamaChecking ? "animate-spin" : ""}`} />
-                    </Button>
-                  </div>
-                </div>
-              )}
               <CardContent>
                 {isEditing ? (
                   <div className="space-y-3">
@@ -281,11 +226,7 @@ function ApiKeySettings() {
                       <Input
                         id={`key-${provider.id}`}
                         type={provider.inputType}
-                        placeholder={
-                          isBaseUrl && provider.id === "ollama"
-                            ? defaultOllamaUrl
-                            : provider.placeholder
-                        }
+                        placeholder={provider.placeholder}
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
                         className="mt-1"
@@ -352,9 +293,7 @@ function ApiKeySettings() {
                               {isBaseUrl ? (
                                 <>
                                   {tr("m9a163eab87b8")}{" "}{tr(provider.name)} {" "}{tr("mfde41687c2ac")}{" "}
-                                  {provider.id === "ollama"
-                                    ? defaultOllamaUrl
-                                    : provider.placeholder}
+                                  {provider.placeholder}
                                   .
                                 </>
                               ) : (

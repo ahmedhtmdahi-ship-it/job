@@ -91,7 +91,8 @@ export function startAiCall(start: {
             outputTokens: input.usage?.outputTokens ?? null,
             durationMs: Math.max(0, elapsed - (input.excludeMs ?? 0)),
             firstTokenMs: firstTokenMs ?? null,
-            numCtx: start.provider === "ollama" ? (start.numCtx ?? null) : null,
+            // num_ctx was an Ollama-only setting; Ollama is removed (2026-12-14), so nothing records it.
+            numCtx: null,
             startedAt,
           },
         });

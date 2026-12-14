@@ -4,13 +4,13 @@ import db from '@/lib/db';
 import {getModel} from '@/lib/ai/providers';
 import {requestPrompt,type ModelRequest} from './engine';
 
-/** Every attempted model call gets a durable row before the request, including fallback/review calls.
+/** Every attempted model call gets a durable row before the request, including review calls.
+ * Gemini only: there is no local-model fallback (Ollama removed, owner 2026-12-14); an outage fails closed.
  * Missing usage on transport failures stays null, never a fabricated token count.
  */
 export async function callProposalModel(userId:string,proposalId:string,request:ModelRequest):Promise<string> {
   const choices = [
     {provider:'gemini' as const,model:process.env.PROPOSAL_GEMINI_MODEL || 'gemini-2.5-flash'},
-    {provider:'ollama' as const,model:process.env.PROPOSAL_OLLAMA_MODEL || 'qwen2.5:7b'},
   ];
   for (const choice of choices) {
     let model;

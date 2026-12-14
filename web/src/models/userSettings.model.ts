@@ -27,7 +27,7 @@ export interface UserSettings {
 
 export const defaultUserSettings: UserSettingsData = {
   ai: {
-    provider: AiProvider.OLLAMA,
+    provider: AiProvider.GEMINI,
     model: undefined,
   },
   display: {

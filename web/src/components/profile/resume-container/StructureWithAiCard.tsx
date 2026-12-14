@@ -7,15 +7,10 @@ import { Button } from "../../ui/button";
 import { Card } from "../../ui/card";
 
 export function StructureWithAiCard({
-  aiModel,
-  ollamaConnected,
-  connectionError,
   isStructuring,
   onStructure,
 }: {
   aiModel: AiModel;
-  ollamaConnected: boolean | null;
-  connectionError: string;
   isStructuring: boolean;
   onStructure: () => void;
 }) {
@@ -27,21 +22,11 @@ export function StructureWithAiCard({
         <div>
           <p className="text-sm text-muted-foreground">
             {tr("m155e9a6937ce")}</p>
-          {aiModel.provider === "ollama" &&
-            ollamaConnected === false &&
-            connectionError && (
-              <p className="text-xs text-red-600 mt-1">
-                {connectionError}
-              </p>
-            )}
         </div>
         <Button
           size="sm"
           variant="outline"
-          disabled={
-            isStructuring ||
-            (aiModel.provider === "ollama" && ollamaConnected === false)
-          }
+          disabled={isStructuring}
           onClick={onStructure}
         >
           {isStructuring ? (

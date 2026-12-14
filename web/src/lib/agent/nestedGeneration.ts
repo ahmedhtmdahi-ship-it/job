@@ -116,9 +116,6 @@ export async function runNestedGeneration({
         prompt,
         temperature,
         abortSignal: signal,
-        // Deliberately no think:true. These sub-calls have no tools, so
-        // reasoning buys nothing and costs 30s. The chat loop enables it.
-        providerOptions: { ollama: { options: { num_ctx: numCtx } } },
       });
 
       for await (const delta of sub.textStream) {

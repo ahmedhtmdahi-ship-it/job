@@ -126,7 +126,7 @@ export const POST = async (req: NextRequest) => {
   // not, and it is NOT substituted: picking a model the user never chose
   // turns a knowable configuration error into a mid-stream "model not
   // found" naming something they never configured.
-  const provider = (ai?.provider ?? AiProvider.OLLAMA) as ProviderType;
+  const provider = (ai?.provider ?? AiProvider.GEMINI) as ProviderType;
   const modelName = ai?.model;
   if (!modelName) {
     return NextResponse.json(
@@ -293,15 +293,8 @@ export const POST = async (req: NextRequest) => {
           // Argument extraction wants determinism.
           temperature: TEMPERATURES.ANALYSIS,
           abortSignal: turnSignal,
-          providerOptions: {
-            // qwen3.5 is a hybrid-reasoning model and the provider defaults
-            // think to false. With the thinking channel shut it deliberates in
-            // the content channel, and content and a tool call are mutually
-            // exclusive — add_job measured 1/7 with it off, 7/7 with it on.
-            ollama: { think: true, options: { num_ctx: APP_CONSTANTS.AGENT_CHAT_NUM_CTX } },
-          },
-          // First thing the user sees: reasoning is never rendered, and Ollama
-          // sends an empty text delta beside every thinking chunk.
+          // First thing the user sees: reasoning is never rendered, and some
+          // providers send an empty text delta beside every thinking chunk.
           onChunk: ({ chunk }) => {
             if (
               (chunk.type === "text-delta" && chunk.text.length > 0) ||

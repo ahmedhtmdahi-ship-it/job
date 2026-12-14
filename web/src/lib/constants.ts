@@ -66,10 +66,6 @@ export const APP_CONSTANTS = {
   // handshake (VPN MTU mismatch) leaves the Verify button spinning forever.
   AI_VERIFY_TIMEOUT_MS: 10_000,
 
-  // Ollama API timeouts
-  AI_OLLAMA_LIST_TIMEOUT_MS: 5_000,
-  AI_OLLAMA_GENERATE_TIMEOUT_MS: 10_000,
-
   // Ollama context window (covers prompt + generation combined). Defaults to
   // 2048; even 4096 overflows for a full resume plus the system prompt and the
   // verbatim JSON output — truncating the tail of generation (e.g. the last

@@ -1,6 +1,5 @@
 "use client";
 
-import {message as uiMessage} from "@/i18n/message";
 import {useT} from "@/i18n/useT";
 import {
   createContext,
@@ -34,7 +33,6 @@ import {
   saveChatConversation,
 } from "@/actions/agentChat.actions";
 import { getUserSettings } from "@/actions/userSettings.actions";
-import { checkOllamaConnection } from "@/utils/ai.utils";
 import { AiProvider } from "@/models/ai.model";
 import {
   AGENT_NESTED_STREAM_PART_TYPE,
@@ -239,7 +237,7 @@ function useAgentChatValue(initialMessages: UIMessage[]) {
   const runPreflight = useCallback(async () => {
     const settings = await getUserSettings();
     const ai = settings?.data?.settings?.ai;
-    const provider = ai?.provider ?? AiProvider.OLLAMA;
+    const provider = ai?.provider ?? AiProvider.GEMINI;
 
     // No model configured is a configuration error, not a guess. Caught here
     // so the empty state says it and send is disabled — the user never
@@ -255,20 +253,8 @@ function useAgentChatValue(initialMessages: UIMessage[]) {
       return;
     }
 
-    if (provider !== AiProvider.OLLAMA) {
-      setPreflight({ checked: true, ok: true, provider, model: ai.model });
-      return;
-    }
-    const result = await checkOllamaConnection(provider);
-    setPreflight({
-      checked: true,
-      ok: result.isConnected,
-      error: result.isConnected
-        ? undefined
-        : (result.error ?? uiMessage("me120afebb965")),
-      provider,
-      model: ai.model,
-    });
+    // Cloud providers only (Ollama removed): no local service to probe.
+    setPreflight({ checked: true, ok: true, provider, model: ai.model });
   }, [tr]);
 
   // Collapsing the rail buys the docked panel ~140px of page width.

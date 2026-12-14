@@ -3,7 +3,6 @@ import db from "@/lib/db";
 import { APP_CONSTANTS } from "@/lib/constants";
 import {
   AiProvider,
-  OllamaModel,
   OpenaiModel,
   DeepseekModel,
   GeminiModel,
@@ -13,26 +12,19 @@ import {
   type AiSettings,
 } from "@/models/userSettings.model";
 
-// Ollama serializes on the GPU, so it must process matches one at a time;
-// other providers can fan out concurrently.
-export function getAutomationMatchLimit(provider: AiProvider) {
-  const concurrency =
-    provider === AiProvider.OLLAMA
-      ? 1
-      : APP_CONSTANTS.AUTOMATION_MATCH_CONCURRENCY;
-  return pLimit(concurrency);
+// Every supported provider is a cloud API, so matches fan out concurrently.
+export function getAutomationMatchLimit(_provider: AiProvider) {
+  return pLimit(APP_CONSTANTS.AUTOMATION_MATCH_CONCURRENCY);
 }
 
 export function getDefaultModelForProvider(provider: AiProvider): string {
   switch (provider) {
-    case AiProvider.OLLAMA:
-      return OllamaModel.QWEN3_5_9B;
     case AiProvider.OPENAI:
       return OpenaiModel.GPT4O_MINI;
     case AiProvider.DEEPSEEK:
       return DeepseekModel.DEEPSEEK_CHAT;
     case AiProvider.GEMINI:
-      return GeminiModel.GEMINI_2_0_FLASH;
+      return GeminiModel.GEMINI_2_5_FLASH;
     case AiProvider.OPENROUTER:
       return "anthropic/claude-3.5-sonnet";
   }

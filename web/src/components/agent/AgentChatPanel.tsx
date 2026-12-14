@@ -1,14 +1,13 @@
 "use client";
 
 import {useT} from "@/i18n/useT";
-import { CheckCircle, Loader2, Scan, Sparkles, X, XCircle } from "lucide-react";
+import { Loader2, Scan, Sparkles, X, XCircle } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { AgentChatEmptyState } from "@/components/agent/AgentChatEmptyState";
 import { AgentChatInput } from "@/components/agent/AgentChatInput";
 import { AgentChatMessages } from "@/components/agent/AgentChatMessages";
 import { useAgentChat } from "@/components/agent/AgentChatProvider";
-import { AiProvider } from "@/models/ai.model";
 
 export function AgentChatPanel() {
   const tr = useT();
@@ -29,12 +28,8 @@ export function AgentChatPanel() {
   // surfaces use for their provider preflight.
   const statusIcon = !preflight.checked ? (
     <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-muted-foreground" />
-  ) : preflight.provider === AiProvider.OLLAMA ? (
-    preflight.ok ? (
-      <CheckCircle className="h-3.5 w-3.5 shrink-0 text-green-500" />
-    ) : (
-      <XCircle className="h-3.5 w-3.5 shrink-0 text-destructive" />
-    )
+  ) : !preflight.ok ? (
+    <XCircle className="h-3.5 w-3.5 shrink-0 text-destructive" />
   ) : (
     <Sparkles className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
   );

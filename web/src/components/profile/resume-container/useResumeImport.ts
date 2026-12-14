@@ -8,7 +8,6 @@ import { resolveImportCard } from "@/actions/resumeImport.actions";
 import { getUserSettings } from "@/actions/userSettings.actions";
 import { AiModel, defaultModel } from "@/models/ai.model";
 import type { Resume } from "@/models/profile.model";
-import { checkOllamaConnection } from "@/utils/ai.utils";
 import { streamResumeImport } from "@/utils/resumeImportStream.utils";
 import {
   buildPendingCards,
@@ -35,10 +34,6 @@ export function useResumeImport(resume: Resume) {
   // AI availability for "Structure with AI" button
   const [aiModel, setAiModel] = useState<AiModel>(defaultModel);
   const [aiReady, setAiReady] = useState(false);
-  const [ollamaConnected, setOllamaConnected] = useState<boolean | null>(
-    null,
-  );
-  const [connectionError, setConnectionError] = useState<string>("");
   // Plain boolean (not useTransition): streaming fires rapid state updates that
   // must not run as interruptible transition renders.
   const [isStructuring, setIsStructuring] = useState(false);
@@ -162,18 +157,6 @@ export function useResumeImport(resume: Resume) {
           };
           setAiModel(model);
           setAiReady(true);
-          if (model.provider === "ollama") {
-            setOllamaConnected(null);
-            setConnectionError("");
-            checkOllamaConnection(model.provider).then((result) => {
-              setOllamaConnected(result.isConnected);
-              if (!result.isConnected) {
-                setConnectionError(
-                  result.error || "Ollama is not reachable.",
-                );
-              }
-            });
-          }
         }
       });
     }
@@ -218,8 +201,6 @@ export function useResumeImport(resume: Resume) {
     importMode,
     aiModel,
     aiReady,
-    ollamaConnected,
-    connectionError,
     isStructuring,
     handleAcceptCard,
     handleDiscardCard,

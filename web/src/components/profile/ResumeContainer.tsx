@@ -75,8 +75,6 @@ function ResumeContainer({
     importMode,
     aiModel,
     aiReady,
-    ollamaConnected,
-    connectionError,
     isStructuring,
     handleAcceptCard,
     handleDiscardCard,
@@ -250,8 +248,6 @@ function ResumeContainer({
       {showStructureWithAI && (
         <StructureWithAiCard
           aiModel={aiModel}
-          ollamaConnected={ollamaConnected}
-          connectionError={connectionError}
           isStructuring={isStructuring}
           onStructure={handleStructureWithAI}
         />
