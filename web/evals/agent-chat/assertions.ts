@@ -227,7 +227,7 @@ export function assertCallsCoverLetter(output: unknown): AssertionResult {
 
 const NESTED = ['review_resume', 'match_job', 'generate_cover_letter'];
 
-// Two nested generations in one step serialize on Ollama past the turn
+// Two nested generations in one step can serialize past the turn
 // deadline; the guard makes the second return busy, and the prompt asks for one
 // per turn so it does not come to that. This measures it.
 export function assertOneNestedCall(output: unknown): AssertionResult {

@@ -8,16 +8,12 @@ type Message = Record<string, unknown>;
 // across runs; the route generates a random one per request.
 const NONCE = 'EVALNONCE0001';
 
-// The two endpoints disagree about this field and both reject the other's
-// shape: ollama's native /api/chat wants tool-call arguments as an OBJECT and
-// 400s on a JSON string ("Value looks like object, but can't find closing '}'
-// symbol"), while OpenAI-compatible endpoints want the string and 400 on the
-// object ("invalid type: map, expected a string"). Getting it wrong is silent
-// — promptfoo records the 400 as an empty completion, which reads as "answered
-// without calling a tool" and passes a follow-up assertion vacuously. That is
-// what the review follow-up rows did on ollama for their whole life.
+// OpenAI-compatible endpoints want tool-call arguments as a JSON string and
+// 400 on the object ("invalid type: map, expected a string"). Getting it wrong
+// is silent — promptfoo records the 400 as an empty completion, which reads as
+// "answered without calling a tool" and passes a follow-up assertion vacuously.
 function toolArguments(args: Record<string, unknown>, providerId: string): unknown {
-  return providerId.startsWith('ollama:') ? args : JSON.stringify(args);
+  return JSON.stringify(args);
 }
 
 // Mirrors a completed review_resume round-trip so follow-up rows start after
