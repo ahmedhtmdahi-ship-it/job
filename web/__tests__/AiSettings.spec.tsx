@@ -49,20 +49,20 @@ describe("AiSettings model select", () => {
       success: true,
       data: {
         userId: "u1",
-        settings: { ai: { provider: "ollama", model: "qwen3.5:9b" }, display: {} },
+        settings: { ai: { provider: "gemini", model: "gemini-2.5-flash" }, display: {} },
       },
     });
     global.fetch = vi.fn(() =>
       Promise.resolve({
         ok: true,
-        json: async () => ({ models: [{ name: "qwen3.5:9b" }] }),
+        json: async () => ({ models: [{ name: "models/gemini-2.5-flash" }] }),
       }),
     ) as unknown as typeof fetch;
   });
 
   it("prompts for a model after every provider switch, not just the first", async () => {
     render(<AiSettings />);
-    await waitFor(() => expect(modelTrigger().textContent).toBe("qwen3.5:9b"), {
+    await waitFor(() => expect(modelTrigger().textContent).toBe("gemini-2.5-flash"), {
       timeout: 5000,
     });
 
@@ -81,7 +81,7 @@ describe("AiSettings model select", () => {
 
   it("shows a spinner while the model list loads", async () => {
     render(<AiSettings />);
-    await waitFor(() => expect(modelTrigger().textContent).toBe("qwen3.5:9b"), {
+    await waitFor(() => expect(modelTrigger().textContent).toBe("gemini-2.5-flash"), {
       timeout: 5000,
     });
 

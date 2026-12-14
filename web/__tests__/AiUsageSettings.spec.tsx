@@ -22,13 +22,13 @@ const summary = (over: Partial<AiUsageSummary> = {}): AiUsageSummary => ({
     medianFirstTokenMs: 1900,
   },
   failuresByStatus: { error: 7, truncated: 3, interrupted: 2, timed_out: 1 },
-  days: [{ date: "2026-09-28", tokensByProvider: { ollama: 1000 } }],
+  days: [{ date: "2026-09-28", tokensByProvider: { gemini: 1000 } }],
   providers: [
     {
-      provider: "ollama",
+      provider: "gemini",
       tokens: 1_840_000,
       calls: 412,
-      models: [{ model: "qwen3.5:9b", tokens: 1_840_000, calls: 412, medianMs: 14200, p95Ms: 58000, medianFirstTokenMs: 3100, nearContextLimit: 9 }],
+      models: [{ model: "gemini-2.5-flash", tokens: 1_840_000, calls: 412, medianMs: 14200, p95Ms: 58000, medianFirstTokenMs: 3100, nearContextLimit: 9 }],
     },
   ],
   features: [{ feature: "agent_chat", tokens: 1_280_000, calls: 318, medianMs: 6100 }],
@@ -37,8 +37,8 @@ const summary = (over: Partial<AiUsageSummary> = {}): AiUsageSummary => ({
       id: "c1",
       startedAt: new Date(),
       feature: "resume_review",
-      provider: "ollama",
-      model: "qwen3.5:9b",
+      provider: "gemini",
+      model: "gemini-2.5-flash",
       status: "timed_out",
       inputTokens: 7950,
       outputTokens: null,
@@ -90,7 +90,7 @@ describe("AiUsageSettings", () => {
 
   it("collapses a provider's models", async () => {
     render(<AiUsageSettings />);
-    const toggle = await screen.findByRole("button", { name: /Ollama/ });
+    const toggle = await screen.findByRole("button", { name: /Gemini/ });
     await userEvent.click(toggle);
     expect(screen.queryByText("9 calls near context limit")).not.toBeInTheDocument();
   });

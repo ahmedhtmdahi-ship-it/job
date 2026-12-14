@@ -50,8 +50,8 @@ const ctx = () => ({
   userId: "session-user",
   pageJobId: "job-1",
   model: { id: "fake-model" } as any,
-  provider: "ollama",
-  modelName: "qwen3.5:9b",
+  provider: "gemini",
+  modelName: "gemini-2.5-flash",
   writer: writer as any,
   guard: { running: false, elapsedMs: 0 },
 });
@@ -145,16 +145,14 @@ describe("match_job agent tool", () => {
     expect(args.system).toBe(JOB_MATCH_SYSTEM_PROMPT);
     expect(args.prompt).toBe(buildJobMatchPrompt(RESUME_TEXT, JOB_TEXT));
     expect(args.temperature).toBe(TEMPERATURES.FEEDBACK);
-    expect(args.providerOptions.ollama.options.num_ctx).toBe(
-      APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
-    );
+    expect(args.providerOptions?.ollama).toBeUndefined();
     expect(args.abortSignal).toBeDefined();
   });
 
-  // The chat loop needs think:true; a sub-call with no tools does not.
-  it("does not enable the thinking channel on the sub-call", async () => {
+  // Ollama was removed: there is no providerOptions.ollama num_ctx/think to send.
+  it("sends no Ollama provider options on the sub-call", async () => {
     await execute(buildMatchJobTool(ctx()), {});
-    expect(streamText.mock.calls[0][0].providerOptions.ollama.think).toBeUndefined();
+    expect(streamText.mock.calls[0][0].providerOptions?.ollama).toBeUndefined();
   });
 
   it("streams the sub-call's tokens as transient parts keyed by the tool call", async () => {
@@ -200,8 +198,8 @@ describe("match_job agent tool", () => {
     expect(data.body).toContain("## Summary");
     expect(data.resumeId).toBe("r9");
     expect(data.resumeTitle).toBe("Senior Engineer Resume");
-    expect(data.provider).toBe("ollama");
-    expect(data.model).toBe("qwen3.5:9b");
+    expect(data.provider).toBe("gemini");
+    expect(data.model).toBe("gemini-2.5-flash");
     expect(data.surface).toBe(APP_CONSTANTS.AGENT_CHAT_MATCH_SURFACE);
     expect(typeof data.matchedAt).toBe("string");
   });

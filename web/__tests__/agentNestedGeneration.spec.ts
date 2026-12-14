@@ -41,7 +41,7 @@ const args = () => ({
   toolCallId: "call-1",
   guard: { running: false, elapsedMs: 0 },
   label: "test_tool",
-  provider: "ollama",
+  provider: "gemini",
   modelName: "test-model",
   userId: "user-1",
 });
@@ -58,16 +58,14 @@ describe("runNestedGeneration", () => {
     expect(call.system).toBe("SYSTEM");
     expect(call.prompt).toBe("PROMPT");
     expect(call.temperature).toBe(0.4);
-    expect(call.providerOptions.ollama.options.num_ctx).toBe(
-      APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
-    );
+    expect(call.providerOptions).toBeUndefined();
     expect(call.abortSignal).toBeDefined();
   });
 
-  // The chat loop needs think:true; a sub-call with no tools does not.
-  it("never enables the thinking channel", async () => {
+  // Ollama was removed: there is no providerOptions.ollama num_ctx/think to send.
+  it("sends no Ollama provider options", async () => {
     await runNestedGeneration(args());
-    expect(streamText.mock.calls[0][0].providerOptions.ollama.think).toBeUndefined();
+    expect(streamText.mock.calls[0][0].providerOptions?.ollama).toBeUndefined();
   });
 
   it("returns the concatenated text on a clean finish", async () => {
@@ -160,7 +158,7 @@ describe("runNestedGeneration usage", () => {
     expect(startAiCall).toHaveBeenCalledWith({
       userId: "user-1",
       feature: "resume_review",
-      provider: "ollama",
+      provider: "gemini",
       model: "test-model",
       numCtx: APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
     });

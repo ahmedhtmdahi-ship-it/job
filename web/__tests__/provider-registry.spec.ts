@@ -5,20 +5,18 @@ describe("AI_PROVIDERS", () => {
     expect(AI_PROVIDERS).toContain("openrouter");
   });
 
-  it("contains exactly 5 providers", () => {
-    expect(AI_PROVIDERS).toHaveLength(5);
+  it("contains exactly 4 providers", () => {
+    expect(AI_PROVIDERS).toHaveLength(4);
   });
 
-  it("contains ollama, openai, deepseek, openrouter, gemini", () => {
-    expect(AI_PROVIDERS).toEqual(
-      expect.arrayContaining([
-        "ollama",
-        "openai",
-        "deepseek",
-        "openrouter",
-        "gemini",
-      ]),
-    );
+  it("contains gemini, openai, deepseek, openrouter and no ollama", () => {
+    expect(AI_PROVIDERS).toEqual([
+      "gemini",
+      "openai",
+      "deepseek",
+      "openrouter",
+    ]);
+    expect(AI_PROVIDERS).not.toContain("ollama");
   });
 });
 

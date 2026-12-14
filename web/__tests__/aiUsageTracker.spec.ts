@@ -73,8 +73,8 @@ describe("startAiCall", () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  const start = (provider = "ollama") =>
-    startAiCall({ userId: "u1", feature: "agent_chat", provider, model: "qwen3.5:9b", numCtx: 16384 });
+  const start = (provider = "gemini") =>
+    startAiCall({ userId: "u1", feature: "agent_chat", provider, model: "gemini-2.5-flash", numCtx: 16384 });
 
   it("writes one row with duration, first token and usage", async () => {
     const t = start();
@@ -89,14 +89,14 @@ describe("startAiCall", () => {
       data: {
         userId: "u1",
         feature: "agent_chat",
-        provider: "ollama",
-        model: "qwen3.5:9b",
+        provider: "gemini",
+        model: "gemini-2.5-flash",
         status: "ok",
         inputTokens: 900,
         outputTokens: 80,
         durationMs: 5000,
         firstTokenMs: 1500,
-        numCtx: 16384,
+        numCtx: null,
         startedAt: new Date("2026-09-28T10:00:00Z"),
       },
     });
@@ -109,7 +109,7 @@ describe("startAiCall", () => {
     expect(db.aiCall.create.mock.calls[0][0].data.durationMs).toBe(0);
   });
 
-  it("stores numCtx for Ollama only", async () => {
+  it("always stores numCtx as null now that Ollama is gone", async () => {
     await start("deepseek").finish({ finishReason: "stop" });
     expect(db.aiCall.create.mock.calls[0][0].data.numCtx).toBeNull();
   });

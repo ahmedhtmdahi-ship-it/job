@@ -33,7 +33,7 @@ vi.mock("@/actions/agentChat.actions", () => ({
 vi.mock("@/actions/userSettings.actions", () => ({
   getUserSettings: vi.fn(async () => ({
     success: true,
-    data: { settings: { ai: { provider: "ollama", model: "qwen3.5:9b" } } },
+    data: { settings: { ai: { provider: "gemini", model: "gemini-2.5-flash" } } },
   })),
 }));
 vi.mock("@/utils/ai.utils", () => ({
@@ -354,7 +354,7 @@ describe("AgentChatProvider", () => {
     expect(screen.getByTestId("composer-nonce").textContent).toBe("1");
   });
 
-  it("preflights Ollama on open and reports a failure", async () => {
+  it("preflights a configured cloud provider without probing Ollama", async () => {
     (checkOllamaConnection as any).mockResolvedValue({
       isConnected: false,
       error: "Ollama is not reachable.",
@@ -363,13 +363,14 @@ describe("AgentChatProvider", () => {
     await act(async () => {
       await userEvent.click(screen.getByText("open"));
     });
-    expect(screen.getByTestId("state").textContent).toMatch(/false$/);
+    expect(screen.getByTestId("state").textContent).toMatch(/true$/);
+    expect(checkOllamaConnection).not.toHaveBeenCalled();
   });
 
   it("fails the preflight when no model is configured, without probing Ollama", async () => {
     (getUserSettings as any).mockResolvedValue({
       success: true,
-      data: { settings: { ai: { provider: "ollama", model: undefined } } },
+      data: { settings: { ai: { provider: "gemini", model: undefined } } },
     });
     setup();
     await act(async () => {
