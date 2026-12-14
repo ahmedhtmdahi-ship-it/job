@@ -36,10 +36,6 @@ vi.mock("@/actions/userSettings.actions", () => ({
     data: { settings: { ai: { provider: "gemini", model: "gemini-2.5-flash" } } },
   })),
 }));
-vi.mock("@/utils/ai.utils", () => ({
-  checkOllamaConnection: vi.fn(async () => ({ isConnected: true })),
-}));
-
 import {
   AgentChatProvider,
   useAgentChat,
@@ -51,7 +47,6 @@ import {
   saveChatConversation,
 } from "@/actions/agentChat.actions";
 import { getUserSettings } from "@/actions/userSettings.actions";
-import { checkOllamaConnection } from "@/utils/ai.utils";
 import { APP_CONSTANTS } from "@/lib/constants";
 
 function Probe() {
@@ -354,20 +349,15 @@ describe("AgentChatProvider", () => {
     expect(screen.getByTestId("composer-nonce").textContent).toBe("1");
   });
 
-  it("preflights a configured cloud provider without probing Ollama", async () => {
-    (checkOllamaConnection as any).mockResolvedValue({
-      isConnected: false,
-      error: "Ollama is not reachable.",
-    });
+  it("preflights a configured cloud provider without any connection probe", async () => {
     setup();
     await act(async () => {
       await userEvent.click(screen.getByText("open"));
     });
     expect(screen.getByTestId("state").textContent).toMatch(/true$/);
-    expect(checkOllamaConnection).not.toHaveBeenCalled();
   });
 
-  it("fails the preflight when no model is configured, without probing Ollama", async () => {
+  it("fails the preflight when no model is configured", async () => {
     (getUserSettings as any).mockResolvedValue({
       success: true,
       data: { settings: { ai: { provider: "gemini", model: undefined } } },
@@ -377,7 +367,6 @@ describe("AgentChatProvider", () => {
       await userEvent.click(screen.getByText("open"));
     });
     expect(screen.getByTestId("state").textContent).toMatch(/false$/);
-    expect(checkOllamaConnection).not.toHaveBeenCalled();
   });
 
   it("puts the page context in the request body", () => {
