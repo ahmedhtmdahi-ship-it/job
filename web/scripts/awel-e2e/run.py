@@ -109,6 +109,15 @@ with sync_playwright() as p:
     errors[n_before:] = [e for e in errors[n_before:] if "status of 404" not in e]
     ok("non-owner gets not found", "غير موجود" in lp.locator("body").inner_text() and "متدرب تجريبي 1 — قبض" not in lp.locator("body").inner_text())
 
+    # --- learner downloads nothing here, but deletes their records: they vanish from the report
+    lp.goto(f"{BASE}/dashboard/cohorts", wait_until="networkidle", timeout=180000)
+    lp.once("dialog", lambda d: d.accept())
+    lp.get_by_role("button", name="امسح متابعتي ودفعاتي").click()
+    expect(lp.get_by_role("status").filter(has_text="اتمسحت.")).to_be_visible(timeout=60000)
+    page.goto(f"{BASE}/dashboard/reports/cohort/{cohort_id}", wait_until="networkidle", timeout=180000)
+    body = page.locator("body").inner_text()
+    ok("after the learner deletes their data the cohort drops under 5 and is suppressed", "العدد صغير جدًا لعرض النتائج حفاظًا على الخصوصية" in body and "متدرب تجريبي 1" not in body)
+
     # --- library page
     page.goto(f"{BASE}/dashboard/library", wait_until="networkidle", timeout=180000)
     ok("library page lists 8 fields", page.locator("details[data-testid^='field-']").count() == 8)

@@ -118,7 +118,7 @@ PASS library shows sourced pay evidence
 ### 3ب) النتيجة النهائية للاختبارات كلها
 `npx vitest run --reporter=dot --maxWorkers=2` على آخر كود (commit `4f54f40`):
 ```
- Test Files  324 passed | 2 skipped (325+1)
+ Test Files  324 passed | 2 skipped (326)
       Tests  3836 passed | 13 skipped (3849)
 EXIT 0
 ```
