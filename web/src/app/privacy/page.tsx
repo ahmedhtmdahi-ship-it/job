@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { retentionMonths, retentionPhraseAr } from "@/lib/privacy/retention";
 
 export const metadata = { title: "الخصوصية — أول شغلانة" };
 
@@ -8,6 +9,7 @@ export const metadata = { title: "الخصوصية — أول شغلانة" };
  * it needs a legal review before a real pilot.
  */
 export default function PrivacyPage() {
+  const months = retentionMonths();
   return (
     <main dir="rtl" lang="ar" className="mx-auto max-w-2xl space-y-5 p-4 leading-relaxed sm:p-8">
       <h1 className="text-2xl font-bold">إزاي بنحمي بياناتك</h1>
@@ -23,6 +25,8 @@ export default function PrivacyPage() {
           <li>المتابعة بعد التقديم: تواريخ الرد والانترفيو والتعيين وأول قبض، والمبلغ وطريقة التأكيد اللي إنت بتختارها.</li>
           <li>الدفعات اللي انضميت لها، واختياراتك في الموافقة.</li>
           <li>قايمة جاهزيتك لكل مجال.</li>
+          <li>شغل البورتفوليو اللي بتكتبه، والدليل على الأرقام فيه.</li>
+          <li>سجل موافقاتك: كل مرة وافقت أو غيّرت رأيك، بالتاريخ.</li>
         </ul>
         <p>
           لو دوست «اقترح أفكار» في صفحة مجال: اللي بتكتبه في الخانة دي بس، مع محتوى المكتبة، بيتبعت لـ Gemini من Google.
@@ -36,13 +40,14 @@ export default function PrivacyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">الهيئة بتشوف إيه</h2>
+        <h2 className="text-lg font-semibold">المؤسسة بتشوف إيه</h2>
         <ul className="list-disc space-y-1 ps-5">
           <li>أعداد بس: كام واحد في الدفعة قبض أول فلوس خلال 30 و60 و90 يوم من نهاية التدريب.</li>
           <li>إنت مش محسوب في الأرقام دي غير لو وافقت. واسمك مش ظاهر غير لو وافقت كمان.</li>
           <li>لو المحسوبين أقل من 5، الأرقام والأسامي بتستخبّى كلها.</li>
-          <li><strong>المبلغ اللي قبضته عمره ما بيظهر لأي هيئة</strong>، ولا بيطلع في أي تقرير أو ملف.</li>
-          <li>كل مرة الهيئة بتفتح تقرير الدفعة أو تنزّله، ده بيتسجّل (من غير بياناتك).</li>
+          <li><strong>المبلغ اللي قبضته عمره ما بيظهر لأي مؤسسة</strong>، ولا بيطلع في أي تقرير أو ملف.</li>
+          <li>كل مرة المؤسسة بتفتح تقرير الدفعة أو تنزّله، ده بيتسجّل (من غير بياناتك).</li>
+          <li>صفحة البورتفوليو العامة مقفولة لحد ما تفتحها إنت، وبيظهر فيها بس الشغل اللي تختاره، من غير الدليل.</li>
         </ul>
       </section>
 
@@ -51,7 +56,8 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-1 ps-5">
           <li>تغيّر موافقتك أو تخرج من أي دفعة في أي وقت.</li>
           <li>تنزّل نسخة من متابعتك ودفعاتك وقايمة جاهزيتك.</li>
-          <li>تمسحهم كلهم. المسح بيشيلك من تقارير الهيئات على طول، ومش بيرجع.</li>
+          <li>تمسحهم كلهم. المسح بيشيلك من تقارير المؤسسات على طول، ومش بيرجع.</li>
+          <li>تمسح حسابك كله.</li>
         </ul>
         <p>
           كل ده من صفحة{" "}
@@ -62,9 +68,18 @@ export default function PrivacyPage() {
         </p>
       </section>
 
+      <section className="space-y-2" data-testid="retention">
+        <h2 className="text-lg font-semibold">بنحتفظ بالبيانات قد إيه</h2>
+        <p>
+          الافتراضي دلوقتي: بنحتفظ ببياناتك {retentionPhraseAr(months)} بعد نهاية الدفعة. وتقدر تطلب مسحها أو تمسحها بنفسك في أي وقت.
+          المسح الأوتوماتيك بعد المدة دي لسه ما اتبناش، فلحد ما يتبني بيتعمل بإيد صاحب التطبيق.
+        </p>
+        <p className="text-muted-foreground text-sm">ده إعداد افتراضي بيتغيّر من إعدادات التطبيق، ولسه مسودة لحد المراجعة القانونية.</p>
+      </section>
+
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">لسه ما اتحددش</h2>
-        <p>مدة الاحتفاظ بالبيانات بعد التجربة، ومين المسؤول عنها وإزاي تكلمه. دول هيتكتبوا هنا قبل أي تجربة حقيقية.</p>
+        <h2 className="text-lg font-semibold">المسؤول عن البيانات</h2>
+        <p data-testid="controller-placeholder">[اسم المسؤول عن البيانات وطريقة التواصل معاه — لسه ما اتحددش]</p>
       </section>
     </main>
   );
