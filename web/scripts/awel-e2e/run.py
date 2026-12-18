@@ -125,6 +125,22 @@ with sync_playwright() as p:
     ok("library shows sources with read dates", page.locator("details[open] bdi", has_text="2026-12-18").first.is_visible())
     ok("library shows sourced pay evidence", page.get_by_text("الفلوس").first.is_visible() and page.locator("[data-testid=pay-evidence]").first.is_visible())
     page.screenshot(path=f"{SHOTS}/library.png", full_page=True)
+    # readiness checklist for one field, saved per user
+    page.get_by_role("link", name="اختار المجال ده وتابع جاهزيتك").first.click()
+    page.wait_for_url(re.compile(r".*/dashboard/library/excel-data-entry"), timeout=120000)
+    page.wait_for_load_state("networkidle")
+    first_item = page.locator("#readiness-title ~ ul input[type=checkbox]").first
+    first_item.check()
+    expect(page.get_by_text("بيتحفظ…")).to_be_hidden(timeout=60000)
+    page.wait_for_timeout(1000)
+    page.reload(wait_until="networkidle")
+    ok("readiness tick saved across reload", page.locator("#readiness-title ~ ul input[type=checkbox]").first.is_checked())
+    ok("readiness counter updated", page.get_by_text(re.compile(r"1 من \d+ خطوات")).is_visible())
+    # fresh load at phone width (resizing a desktop page keeps the desktop sidebar state)
+    lp.goto(f"{BASE}/dashboard/library/excel-data-entry", wait_until="networkidle", timeout=180000)
+    ow = lp.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    ok(f"no horizontal overflow at 360px on field page (overflow={ow})", ow <= 0)
+    lp.screenshot(path=f"{SHOTS}/field-readiness-360.png", full_page=True)
     b.close()
 
 for c in checks:

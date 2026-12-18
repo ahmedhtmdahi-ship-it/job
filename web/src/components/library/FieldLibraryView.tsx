@@ -124,12 +124,16 @@ export default function FieldLibraryView({ library, open = false }: { library: F
               <p className="text-muted-foreground text-sm">مفيش أرقام عن الأسعار أو الدخل لحد ما تيجي بمصدر موثوق وتاريخ.</p>
             )}
 
-            <h2 className="font-semibold">جاهز لأول شغلانة؟</h2>
-            <ul className="list-disc ps-5">
-              {f.checklist.map((c) => (
-                <li key={c.id}>{c.text}</li>
-              ))}
-            </ul>
+            {open ? null : (
+              <>
+                <h2 className="font-semibold">جاهز لأول شغلانة؟</h2>
+                <ul className="list-disc ps-5">
+                  {f.checklist.map((c) => (
+                    <li key={c.id}>{c.text}</li>
+                  ))}
+                </ul>
+              </>
+            )}
 
             {f.warnings.length ? (
               <>
