@@ -1997,6 +1997,8 @@
     "error_failed": "Not saved. Try again."
   },
   "cohorts": {
+    "error_forbidden": "This account is not allowed to create cohorts. If you are an institution, ask the app owner to add your email.",
+    "creatorOnly": "Creating cohorts is limited to institution accounts added by the app owner.",
     "funnelTitle": "How far they got (counted learners)",
     "funnelNote": "Each stage includes everyone who reached it or a later one. Payment counts only when verified.",
     "exportCsv": "Download funder report (CSV — counts only)",

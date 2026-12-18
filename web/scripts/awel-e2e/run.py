@@ -1,6 +1,7 @@
 """End-to-end check of hatrix/next against a local dev server + a disposable Postgres (fictional data only).
 
-Usage: apply all migrations to a throwaway DB, start `next dev -p 3737` on it, run seed.cjs, then
+Usage: apply all migrations to a throwaway DB, start `next dev -p 3737` on it with
+INSTITUTION_CREATOR_EMAILS=user0@example.test, run seed.cjs, then
     DATABASE_URL=postgresql://... python3 scripts/awel-e2e/run.py
 Needs Python Playwright, Chrome at /usr/bin/google-chrome, and psql. Screenshots go to /tmp/awel-e2e.
 """

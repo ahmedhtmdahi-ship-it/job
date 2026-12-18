@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   db: {
     institution: { findFirst: vi.fn(), create: vi.fn() },
+    user: { findUnique: vi.fn() },
     cohort: { create: vi.fn(), findUnique: vi.fn(), findFirst: vi.fn() },
     cohortEnrollment: { upsert: vi.fn(), deleteMany: vi.fn() },
     institutionAuditLog: { create: vi.fn(), findMany: vi.fn() },
@@ -10,6 +11,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/db", () => ({ default: mocks.db }));
 
+import { canCreateInstitution, institutionCreatorEmails } from "@/lib/cohorts/roles";
 import { auditTrail, cohortReport, cohortReportCsv, createCohort, joinCohort, newInviteCode, viewCohortReport } from "@/lib/cohorts/service";
 
 const paidProposal = (paidAt: string) => ({
@@ -29,11 +31,42 @@ describe("cohort service", () => {
     expect(code).toMatch(/^[A-HJ-NP-Z2-9]{10}$/);
   });
 
+  it("E1: creator allowlist is default-deny, case-insensitive and ignores junk", () => {
+    expect(canCreateInstitution("a@x.org", undefined)).toBe(false);
+    expect(canCreateInstitution("a@x.org", "")).toBe(false);
+    expect(canCreateInstitution("A@X.org", " a@x.org , b@y.org")).toBe(true);
+    expect(canCreateInstitution("", "a@x.org")).toBe(false);
+    expect([...institutionCreatorEmails("not-an-email, ,c@z.io")]).toEqual(["c@z.io"]);
+  });
+
+  it("E1: createCohort is refused for accounts not on the allowlist (email read from the DB)", async () => {
+    vi.stubEnv("INSTITUTION_CREATOR_EMAILS", "boss@centre.test");
+    mocks.db.user.findUnique.mockResolvedValue({ email: "learner@x.test" });
+    await expect(createCohort("u1", { institutionName: "X", cohortName: "A", graduationDate: "2026-09-01" })).rejects.toThrow("forbidden");
+    expect(mocks.db.institution.create).not.toHaveBeenCalled();
+    expect(mocks.db.user.findUnique).toHaveBeenCalledWith({ where: { id: "u1" }, select: { email: true } });
+    vi.unstubAllEnvs();
+  });
+
+  it("E1: an allowlisted creator reuses their same-name institution", async () => {
+    vi.stubEnv("INSTITUTION_CREATOR_EMAILS", "boss@centre.test");
+    mocks.db.user.findUnique.mockResolvedValue({ email: "Boss@Centre.test" });
+    mocks.db.institution.findFirst.mockResolvedValue({ id: "inst-existing" });
+    mocks.db.cohort.create.mockResolvedValue({ id: "c1" });
+    await createCohort("u1", { institutionName: "مركز", cohortName: "A", graduationDate: "2026-09-01" });
+    expect(mocks.db.institution.create).not.toHaveBeenCalled();
+    expect(mocks.db.cohort.create.mock.calls[0][0].data.institutionId).toBe("inst-existing");
+    vi.unstubAllEnvs();
+  });
+
   it("createCohort refuses an institution the user does not own", async () => {
+    vi.stubEnv("INSTITUTION_CREATOR_EMAILS", "bob@x.test");
+    mocks.db.user.findUnique.mockResolvedValue({ email: "bob@x.test" });
     mocks.db.institution.findFirst.mockResolvedValue(null);
     await expect(createCohort("bob", { institutionId: "inst", cohortName: "A", graduationDate: "2026-09-01" })).rejects.toThrow("notFound");
     expect(mocks.db.institution.findFirst).toHaveBeenCalledWith({ where: { id: "inst", ownerUserId: "bob" } });
     await expect(createCohort("bob", { institutionName: "X", cohortName: "A", graduationDate: "1/9/2026" })).rejects.toThrow("badDate");
+    vi.unstubAllEnvs();
   });
 
   it("joinCohort: privacy by default, and sharing a name implies being counted", async () => {

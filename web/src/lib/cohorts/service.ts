@@ -9,6 +9,7 @@
  * - payment amounts never leave the learner's own records.
  */
 import { randomBytes } from "crypto";
+import { canCreateInstitution } from "./roles";
 import db from "@/lib/db";
 import { cohortPayout, type CohortPayout } from "@/lib/metrics/cohort";
 import { isVerifiedPaid, OUTCOME_STAGES, toCohortMember, toIsoDay, validateOutcome, type OutcomeInput, type OutcomeStage } from "@/lib/outcomes/lifecycle";
@@ -27,6 +28,9 @@ export async function createCohort(
   ownerUserId: string,
   input: { institutionId?: string; institutionName?: string; cohortName: string; graduationDate: string },
 ) {
+  // E1: read the email from the database, not the session, and deny by default.
+  const owner = await db.user.findUnique({ where: { id: ownerUserId }, select: { email: true } });
+  if (!canCreateInstitution(owner?.email)) throw new Error("forbidden");
   if (!ISO.test(input.graduationDate)) throw new Error("badDate");
   const name = input.cohortName.trim();
   if (!name) throw new Error("badName");
@@ -37,7 +41,9 @@ export async function createCohort(
   } else {
     const instName = (input.institutionName ?? "").trim();
     if (!instName) throw new Error("badName");
-    institutionId = (await db.institution.create({ data: { ownerUserId, name: instName } })).id;
+    // reuse the owner's institution with the same name instead of creating duplicates
+    const existing = await db.institution.findFirst({ where: { ownerUserId, name: instName } });
+    institutionId = existing ? existing.id : (await db.institution.create({ data: { ownerUserId, name: instName } })).id;
   }
   return db.cohort.create({
     data: {
@@ -192,6 +198,8 @@ function furthestStage(outcomes: OutcomeInput[], today: string): number {
 
 /** What the signed-in user sees on the cohorts page: cohorts they run, and cohorts they joined. */
 export async function myCohorts(userId: string) {
+  const me = await db.user.findUnique({ where: { id: userId }, select: { email: true } });
+  const canCreate = canCreateInstitution(me?.email);
   const [institutions, enrollments] = await Promise.all([
     db.institution.findMany({
       where: { ownerUserId: userId },
@@ -216,6 +224,7 @@ export async function myCohorts(userId: string) {
     }),
   ]);
   return {
+    canCreate,
     running: institutions.flatMap((inst) =>
       inst.cohorts.map((c) => ({
         id: c.id,

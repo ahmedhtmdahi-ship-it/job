@@ -8,7 +8,7 @@ import { deleteAwelData, exportAwelData } from "@/lib/privacy/awelData";
 const id = z.string().min(1).max(100);
 const refresh = () => revalidatePath("/dashboard/cohorts");
 type Result = { ok: true; error: null } | { ok: false; error: string };
-const fail = (e: unknown): Result => ({ ok: false, error: e instanceof Error && /^(notFound|badDate|badName)$/.test(e.message) ? e.message : "failed" });
+const fail = (e: unknown): Result => ({ ok: false, error: e instanceof Error && /^(notFound|badDate|badName|forbidden)$/.test(e.message) ? e.message : "failed" });
 
 export async function getMyCohorts() {
   const user = await requireUser();

@@ -13,6 +13,7 @@ vi.mock("next-intl", async (importOriginal) => {
 import CohortsHub from "@/components/cohorts/CohortsHub";
 
 const data = {
+  canCreate: true,
   running: [{ id: "c1", institutionId: "i1", institutionName: "مركز", name: "دفعة 1", graduationDate: "2026-09-01", inviteCode: "ABCD234567", enrolled: 7 }],
   joined: [],
 };
@@ -60,5 +61,11 @@ describe("CohortsHub", () => {
     await waitFor(() => expect(mocks.deleteData).toHaveBeenCalledWith("DELETE"));
     expect((await screen.findByRole("status")).textContent).toBe("اتمسحت.");
     confirm.mockRestore();
+  });
+
+  it("hides the create-cohort form for accounts that are not institution creators", () => {
+    render(<CohortsHub data={{ ...data, canCreate: false }} />);
+    expect(screen.queryByRole("button", { name: "اعمل الدفعة" })).toBeNull();
+    expect(screen.getByText("عمل الدفعات متاح لحسابات الهيئات اللي صاحب التطبيق ضافها بس.")).toBeTruthy();
   });
 });

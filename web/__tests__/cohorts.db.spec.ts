@@ -17,6 +17,7 @@ describe.skipIf(!url)("M4 + M5 on a real database", () => {
 
   beforeAll(async () => {
     process.env.DATABASE_URL = url;
+    process.env.INSTITUTION_CREATOR_EMAILS = "itest-u5@example.test";
     const { PrismaClient } = await import("@prisma/client");
     db = new PrismaClient({ datasources: { db: { url } } });
     (globalThis as unknown as { prismaGlobal: unknown }).prismaGlobal = db;
@@ -47,6 +48,7 @@ describe.skipIf(!url)("M4 + M5 on a real database", () => {
     // database CHECK is a second line of defence
     await expect(db.outcome.create({ data: { userId: users[3], proposalId: `itest-p-${users[3]}`, paidAt: new Date() } })).rejects.toThrow();
 
+    await expect(service.createCohort(users[0], { institutionName: "X", cohortName: "Y", graduationDate: "2026-09-01" })).rejects.toThrow("forbidden");
     const cohort = await service.createCohort(users[5], { institutionName: "Fictional Centre", cohortName: "Fictional cohort", graduationDate: "2026-09-01" });
     for (let i = 0; i < 5; i++) await service.joinCohort(users[i], cohort.inviteCode, { counted: true, shareName: i === 0 });
     await service.joinCohort(users[5], cohort.inviteCode, { counted: false, shareName: false });

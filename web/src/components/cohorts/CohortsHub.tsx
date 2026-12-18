@@ -87,6 +87,7 @@ export default function CohortsHub({ data }: { data: Data }) {
         )}
       </div>
 
+      {data.canCreate ? (
       <form
         className="space-y-3 rounded-lg border p-4"
         onSubmit={(e) => {
@@ -110,6 +111,9 @@ export default function CohortsHub({ data }: { data: Data }) {
         </div>
         <Button type="submit" disabled={pending} className="min-h-11">{t("create")}</Button>
       </form>
+      ) : (
+        <p className="text-muted-foreground text-sm">{t("creatorOnly")}</p>
+      )}
 
       <div className="space-y-2">
         <h2 className="text-lg font-semibold">{t("myRunning")}</h2>
