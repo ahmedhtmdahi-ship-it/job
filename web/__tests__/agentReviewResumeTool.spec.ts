@@ -46,8 +46,8 @@ const ctx = () => ({
   userId: "session-user",
   pageResumeId: "page-resume",
   model: { id: "fake-model" } as any,
-  provider: "ollama",
-  modelName: "qwen3.5:9b",
+  provider: "gemini",
+  modelName: "gemini-2.5-flash",
   writer: writer as any,
   guard: { running: false, elapsedMs: 0 },
 });
@@ -107,9 +107,7 @@ describe("review_resume agent tool", () => {
     expect(args.system).toBe(RESUME_REVIEW_SYSTEM_PROMPT);
     expect(args.prompt).toBe(buildResumeReviewPrompt(LONG_RESUME));
     expect(args.temperature).toBe(TEMPERATURES.FEEDBACK);
-    expect(args.providerOptions.ollama.options.num_ctx).toBe(
-      APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
-    );
+    expect(args.providerOptions?.ollama).toBeUndefined();
     expect(args.abortSignal).toBeDefined();
   });
 
@@ -161,8 +159,8 @@ describe("review_resume agent tool", () => {
     expect(data.overall).toBe(78);
     expect(data.atsCompatibility).toBe(69);
     expect(data.body).toContain("## Summary");
-    expect(data.provider).toBe("ollama");
-    expect(data.model).toBe("qwen3.5:9b");
+    expect(data.provider).toBe("gemini");
+    expect(data.model).toBe("gemini-2.5-flash");
     expect(data.surface).toBe(APP_CONSTANTS.AGENT_CHAT_REVIEW_SURFACE);
     expect(typeof data.reviewedAt).toBe("string");
   });

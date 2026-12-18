@@ -52,7 +52,7 @@ export type AgentToolName = keyof typeof AGENT_TOOL_DESCRIPTIONS;
 
 // Stands in for a user message whose only part was a paste chip. The chip is
 // a data-* part, so convertToModelMessages drops it and the message converts
-// to empty content — which Ollama rejects outright. Deleting the message
+// to empty content — which providers reject outright. Deleting the message
 // instead is what caused the DeepSeek 400: a user turn that really happened
 // vanished from the transcript, moving the turn boundary back over an older
 // assistant reply. This keeps the turn where it belongs for every provider.

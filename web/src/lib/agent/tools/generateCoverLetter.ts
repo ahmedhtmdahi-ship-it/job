@@ -106,7 +106,6 @@ export function buildGenerateCoverLetterTool(ctx: CoverLetterContext) {
           extractMatchGuidance(job.matchData),
         ),
         temperature: TEMPERATURES.FEEDBACK,
-        numCtx: APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
         timeoutMs: APP_CONSTANTS.AI_COVER_LETTER_TIMEOUT_MS,
         writer: ctx.writer,
         toolCallId,

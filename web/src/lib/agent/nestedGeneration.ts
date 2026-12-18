@@ -30,7 +30,6 @@ type NestedGenerationArgs = {
   system: string;
   prompt: string;
   temperature: number;
-  numCtx: number;
   timeoutMs: number;
   writer: UIMessageStreamWriter;
   toolCallId: string;
@@ -56,7 +55,6 @@ export async function runNestedGeneration({
   system,
   prompt,
   temperature,
-  numCtx,
   timeoutMs,
   writer,
   toolCallId,
@@ -75,7 +73,6 @@ export async function runNestedGeneration({
       provider,
       model: modelName,
       temperature,
-      numCtx,
       surface: SURFACE_BY_NESTED_LABEL[label] ?? SURFACES.AGENT_CHAT,
       system,
       prompt,
@@ -85,7 +82,7 @@ export async function runNestedGeneration({
 
   // Terminal tools stop the loop after a step, not within one: the model can
   // still emit both nested tools in a single step, and two 180s sub-calls
-  // serialize on Ollama past the 300s turn deadline, losing both.
+  // serialize past the 300s turn deadline, losing both.
   if (guard.running) {
     span.end({ "jobsync.nested.status": "busy" });
     return { status: "busy" };
@@ -105,7 +102,6 @@ export async function runNestedGeneration({
       feature: FEATURE_BY_NESTED_LABEL[label] ?? "agent_chat",
       provider,
       model: modelName,
-      numCtx,
     });
 
     let text = "";
@@ -116,9 +112,6 @@ export async function runNestedGeneration({
         prompt,
         temperature,
         abortSignal: signal,
-        // Deliberately no think:true. These sub-calls have no tools, so
-        // reasoning buys nothing and costs 30s. The chat loop enables it.
-        providerOptions: { ollama: { options: { num_ctx: numCtx } } },
       });
 
       for await (const delta of sub.textStream) {
@@ -134,8 +127,8 @@ export async function runNestedGeneration({
 
       // The stream running out is not the generation finishing, and neither
       // case throws: an abort ends textStream cleanly and rejects this
-      // promise, and a body that stops without Ollama's done chunk resolves
-      // to "other".
+      // promise, and a body that stops without a finish reason resolves to
+      // "other".
       const finishReason = await sub.finishReason;
       // Defensively: an aborted stream rejects this, the same trap the
       // finishReason guard exists for.

@@ -19,7 +19,6 @@ describe("genai attribute mapping", () => {
       provider: "ollama",
       model: "qwen3.5:9b",
       temperature: 0.1,
-      numCtx: 16384,
       surface: genai.SURFACES.AGENT_CHAT,
     });
 
@@ -28,7 +27,6 @@ describe("genai attribute mapping", () => {
       "gen_ai.request.model": "qwen3.5:9b",
       "gen_ai.request.temperature": 0.1,
       "jobsync.surface": "agent.chat",
-      "jobsync.ollama.num_ctx": 16384,
     });
   });
 

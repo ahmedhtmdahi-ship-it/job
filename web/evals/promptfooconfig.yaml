@@ -10,22 +10,6 @@ providers:
       temperature: 0
       max_tokens: 8192
 
-  # Local Ollama via its OpenAI-compatible endpoint, not promptfoo's native
-  # ollama provider: only the openai provider merges the per-task config that
-  # dispatch-prompt.ts returns for resume-import's JSON mode.
-  - id: openai:chat:qwen3.5:9b
-    label: ollama-qwen3.5-9b
-    config:
-      apiBaseUrl: http://localhost:11434/v1
-      apiKey: ollama
-      temperature: 0
-      max_tokens: 8192
-      # passthrough bypasses promptfoo's reasoning-model name check, which
-      # would drop reasoning_effort for a non-OpenAI model name. Disabling
-      # thinking matches the app, where ollama-ai-provider-v2 sets think:false.
-      passthrough:
-        reasoning_effort: "none"
-
 prompts:
   - file://./dispatch-prompt.ts
 

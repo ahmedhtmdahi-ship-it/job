@@ -1,5 +1,5 @@
 // CI transport mock: production provider code, usage logging and fallback remain unchanged.
-// No live Gemini/Ollama request is allowed from browser acceptance.
+// No live Gemini request is allowed from browser acceptance.
 require('./m2-network-fixtures.cjs');
 if(process.env.CI!=='true') throw Error('M3 fixtures require CI');
 process.env.GEMINI_API_KEY='fictional-ci-key-not-a-credential';
@@ -24,6 +24,5 @@ globalThis.fetch=async(input,init)=>{
     }
     return new Response(JSON.stringify({candidates:[{content:{role:'model',parts:[{text:JSON.stringify(result)}]},finishReason:'STOP'}],usageMetadata:{promptTokenCount:101,candidatesTokenCount:37,totalTokenCount:138},modelVersion:'fictional-fixed-mock'}),{headers:{'content-type':'application/json'}});
   }
-  if(url.port==='11434') throw Error('Live Ollama disabled in CI');
   return original(input,init);
 };

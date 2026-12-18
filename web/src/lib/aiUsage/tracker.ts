@@ -39,7 +39,7 @@ export function statusOf(input: AiCallFinish): AiCallStatus {
     case "content-filter":
       return "error";
     default:
-      // "other" / missing: Ollama's body ended without its done chunk.
+      // "other" / missing: the body ended without a finish reason.
       return "interrupted";
   }
 }
@@ -62,7 +62,6 @@ export function startAiCall(start: {
   feature: AiUsageFeature;
   provider: string;
   model: string;
-  numCtx?: number;
 }): AiCallTracker {
   const startedAt = new Date();
   let firstTokenMs: number | undefined;
@@ -91,7 +90,9 @@ export function startAiCall(start: {
             outputTokens: input.usage?.outputTokens ?? null,
             durationMs: Math.max(0, elapsed - (input.excludeMs ?? 0)),
             firstTokenMs: firstTokenMs ?? null,
-            numCtx: start.provider === "ollama" ? (start.numCtx ?? null) : null,
+            // No provider records a context size any more, so this column
+            // stays null.
+            numCtx: null,
             startedAt,
           },
         });

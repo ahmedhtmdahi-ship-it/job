@@ -29,7 +29,7 @@ const run = (signal?: AbortSignal) =>
 describe("automation match usage", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it("records an automations call with no num_ctx", async () => {
+  it("records an automations call", async () => {
     generateText.mockResolvedValue({ text: "x", totalUsage: { inputTokens: 2000, outputTokens: 150 }, finishReason: "stop" });
     await run();
     expect(startAiCall).toHaveBeenCalledWith({ userId: "user-1", feature: "automations", provider: "ollama", model: "qwen3.5:9b" });

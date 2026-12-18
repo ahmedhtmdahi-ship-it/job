@@ -56,14 +56,12 @@ export const PROVIDER_COLORS: Record<
   Record<string, string>
 > = {
   dark: {
-    ollama: "#60A5FA",
     deepseek: "#F59E0B",
     openai: "#14B8A6",
     gemini: "#C4B5FD",
     openrouter: "#F472B6",
   },
   light: {
-    ollama: "#2563EB",
     deepseek: "#D97706",
     openai: "#0D9488",
     gemini: "#7C3AED",

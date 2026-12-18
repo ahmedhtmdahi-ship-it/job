@@ -1,27 +1,12 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import ApiKeySettings from "@/components/settings/ApiKeySettings";
-import { AiProvider } from "@/models/ai.model";
 
 const getUserApiKeys = vi.fn();
-const getDefaultOllamaBaseUrl = vi.fn();
-const deleteApiKey = vi.fn();
-const getUserSettings = vi.fn();
-const checkOllamaConnection = vi.fn();
 
 vi.mock("@/actions/apiKey.actions", () => ({
   getUserApiKeys: () => getUserApiKeys(),
   saveApiKey: vi.fn(),
-  deleteApiKey: (provider: string) => deleteApiKey(provider),
-  getDefaultOllamaBaseUrl: () => getDefaultOllamaBaseUrl(),
-}));
-
-vi.mock("@/actions/userSettings.actions", () => ({
-  getUserSettings: () => getUserSettings(),
-}));
-
-vi.mock("@/utils/ai.utils", () => ({
-  checkOllamaConnection: (provider: AiProvider) =>
-    checkOllamaConnection(provider),
+  deleteApiKey: vi.fn(),
 }));
 
 vi.mock("@/lib/toast", () => ({
@@ -29,68 +14,42 @@ vi.mock("@/lib/toast", () => ({
   toastError: vi.fn(),
 }));
 
-function settingsFor(provider: AiProvider) {
-  return {
-    success: true,
-    data: { userId: "u1", settings: { ai: { provider }, display: {} } },
-  };
-}
-
-describe("ApiKeySettings — Ollama connection probe", () => {
+describe("ApiKeySettings — cloud providers only", () => {
   beforeEach(() => {
     getUserApiKeys.mockResolvedValue({ success: true, data: [] });
-    getDefaultOllamaBaseUrl.mockResolvedValue("http://127.0.0.1:11434");
-    checkOllamaConnection.mockResolvedValue({ isConnected: true });
   });
 
-  it("does not probe Ollama when another provider is selected", async () => {
-    getUserSettings.mockResolvedValue(settingsFor(AiProvider.OPENROUTER));
-
-    render(<ApiKeySettings />);
-
-    await waitFor(() => expect(getUserSettings).toHaveBeenCalled());
-    expect(checkOllamaConnection).not.toHaveBeenCalled();
-    expect(screen.queryByText(/Ollama is (not )?running/)).toBeNull();
-  });
-
-  it("probes Ollama when it is the selected provider", async () => {
-    getUserSettings.mockResolvedValue(settingsFor(AiProvider.OLLAMA));
-
+  it("lists the four cloud providers and never Ollama", async () => {
     render(<ApiKeySettings />);
 
     await waitFor(() =>
-      expect(screen.getByText("Ollama is running")).toBeInTheDocument(),
+      expect(screen.getByText("Google Gemini")).toBeInTheDocument(),
     );
-    expect(checkOllamaConnection).toHaveBeenCalledWith(AiProvider.OLLAMA);
+    expect(screen.getByText("OpenAI")).toBeInTheDocument();
+    expect(screen.getByText("DeepSeek")).toBeInTheDocument();
+    expect(screen.getByText("OpenRouter")).toBeInTheDocument();
+    expect(screen.queryByText(/Ollama/i)).toBeNull();
   });
-});
 
-describe("ApiKeySettings — clearing a stored base URL", () => {
-  beforeEach(() => {
+  it("still shows a stored cloud key", async () => {
     getUserApiKeys.mockResolvedValue({
       success: true,
       data: [
         {
           id: "k1",
-          provider: "ollama",
-          last4: "http://box:11434",
-          displayValue: "http://box:11434",
+          provider: "gemini",
+          last4: "AIza",
+          displayValue: undefined,
           label: null,
           createdAt: new Date(),
           lastUsedAt: null,
         },
       ],
     });
-    getDefaultOllamaBaseUrl.mockResolvedValue("http://127.0.0.1:11434");
-    getUserSettings.mockResolvedValue(settingsFor(AiProvider.OPENROUTER));
-    checkOllamaConnection.mockResolvedValue({ isConnected: false });
-  });
 
-  it("offers a labelled reset that names the server default", async () => {
     render(<ApiKeySettings />);
 
-    await waitFor(() =>
-      expect(screen.getByText("Reset to default")).toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.getByText(/AIza/)).toBeInTheDocument());
+    expect(screen.queryByText(/Ollama/i)).toBeNull();
   });
 });

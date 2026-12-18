@@ -144,7 +144,6 @@ export const POST = async (req: NextRequest) => {
         provider: selectedModel.provider,
         model: selectedModel.model,
         temperature: TEMPERATURES.ANALYSIS,
-        numCtx: APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
         surface: SURFACES.RESUME_IMPORT,
         system: RESUME_IMPORT_SYSTEM_PROMPT,
         prompt: preprocessResult.data.normalizedText,
@@ -164,7 +163,6 @@ export const POST = async (req: NextRequest) => {
       feature: "resume_import",
       provider: selectedModel.provider,
       model: selectedModel.model,
-      numCtx: APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
     });
 
     const result = runInSpan(importSpan, () =>
@@ -176,7 +174,6 @@ export const POST = async (req: NextRequest) => {
         temperature: TEMPERATURES.ANALYSIS,
         abortSignal: controller.signal,
         providerOptions: {
-          ollama: { options: { num_ctx: APP_CONSTANTS.AI_OLLAMA_NUM_CTX } },
           // OpenAI (and OpenRouter, same factory) default to strict
           // json_schema, which rejects any object whose `required` omits a key
           // — this schema is optional-by-design throughout. Non-strict passes

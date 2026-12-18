@@ -12,21 +12,6 @@ providers:
       response_format:
         type: json_object
 
-  # Local Ollama via its OpenAI-compatible endpoint. reasoning_effort goes in
-  # passthrough to clear promptfoo's reasoning-model name check; disabling
-  # thinking matches the app, where ollama-ai-provider-v2 sets think:false.
-  - id: openai:chat:qwen3.5:9b
-    label: ollama-qwen3.5-9b
-    config:
-      apiBaseUrl: http://localhost:11434/v1
-      apiKey: ollama
-      temperature: 0
-      max_tokens: 8192
-      passthrough:
-        reasoning_effort: "none"
-      response_format:
-        type: json_object
-
 prompts:
   - file://./prompt.ts
 

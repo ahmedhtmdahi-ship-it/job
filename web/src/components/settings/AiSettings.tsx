@@ -26,7 +26,6 @@ import { Label } from "../ui/label";
 import { Button } from "../ui/button";
 import { toastSuccess, toastError } from "@/lib/toast";
 import { XCircle, Loader2, RefreshCw } from "lucide-react";
-import { checkOllamaConnection } from "@/utils/ai.utils";
 import { getUserSettings, updateAiSettings } from "@/actions/userSettings.actions";
 import { useAgentChat } from "@/components/agent/AgentChatProvider";
 
@@ -114,23 +113,11 @@ function AiSettings() {
 
       (async () => {
         try {
-          if (entry.category === "local") {
-            const connResult = await checkOllamaConnection(provider);
-            if (!connResult.isConnected) {
-              if (!cancelled) {
-                setFetchedModels(fallback);
-                setConnectionError(connResult.error || uiMessage("me120afebb965"));
-              }
-              return;
-            }
-          }
           const response = await fetch(`/api/ai/${entry.modelsEndpoint}`);
           if (!response.ok) {
             const errorData = await response.json().catch(() => null);
             const errorMsg = errorData?.error
-              || (entry.category === "local"
-                ? tr("m1fcea631e7bb", {v0: tr(entry.displayName), v1: tr(entry.displayName)})
-                : tr("m000a12f0ad6b", {v0: tr(entry.displayName)}));
+              || tr("m000a12f0ad6b", {v0: tr(entry.displayName)});
             if (!cancelled) {
               setFetchError(errorMsg);
               setFetchedModels(fallback);

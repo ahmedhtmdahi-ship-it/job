@@ -32,7 +32,7 @@ describe("agent.nested span", () => {
     vi.restoreAllMocks();
   });
 
-  it("records surface, num_ctx, usage and the caller's input sizes", async () => {
+  it("records surface, usage and the caller's input sizes", async () => {
     mockFetchOk();
     const { otlp } = await loadTelemetry({ endpoint: ENDPOINT });
     const { streamText } = await import("ai");
@@ -44,7 +44,6 @@ describe("agent.nested span", () => {
       system: "sys",
       prompt: "resume text",
       temperature: 0.3,
-      numCtx: 8192,
       timeoutMs: 1000,
       writer,
       toolCallId: "call-1",
@@ -72,7 +71,6 @@ describe("agent.nested span", () => {
       system: "sys",
       prompt: "p",
       temperature: 0.3,
-      numCtx: 8192,
       timeoutMs: 1000,
       writer,
       toolCallId: "call-1",
@@ -97,7 +95,6 @@ describe("agent.nested span", () => {
       system: "sys",
       prompt: "p",
       temperature: 0.3,
-      numCtx: 8192,
       timeoutMs: 1000,
       writer,
       toolCallId: "call-1",

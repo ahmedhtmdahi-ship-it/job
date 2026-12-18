@@ -16,7 +16,7 @@ function streamingResponse(
   return new Response(stream, { status: 200, headers });
 }
 
-const selectedModel = { provider: AiProvider.OLLAMA, model: "qwen3.5:9b" };
+const selectedModel = { provider: AiProvider.GEMINI, model: "gemini-2.5-flash" };
 
 afterEach(() => {
   vi.unstubAllGlobals();

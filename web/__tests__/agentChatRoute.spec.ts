@@ -88,7 +88,7 @@ describe("POST /api/ai/chat", () => {
     (checkRateLimit as any).mockReturnValue({ allowed: true, remaining: 29, resetIn: 60000 });
     (getUserSettings as any).mockResolvedValue({
       success: true,
-      data: { settings: { ai: { provider: "ollama", model: "qwen3.5:9b" } } },
+      data: { settings: { ai: { provider: "gemini", model: "gemini-2.5-flash" } } },
     });
     (getModel as any).mockResolvedValue({ id: "fake-model" });
     (saveChatConversation as any).mockResolvedValue({ success: true });
@@ -118,7 +118,7 @@ describe("POST /api/ai/chat", () => {
   });
 
   it("returns 503 when the provider credential is missing", async () => {
-    (getModel as any).mockRejectedValue(new Error("Ollama credential not configured"));
+    (getModel as any).mockRejectedValue(new Error("Gemini credential not configured"));
     const res = await POST(req({ messages: [pasteMessage("posting")] }));
     expect(res.status).toBe(503);
   });
@@ -298,10 +298,8 @@ describe("POST /api/ai/chat", () => {
     expect(args.stopWhen).toHaveLength(AGENT_CHAT_TERMINAL_TOOLS.length + 1);
     expect(args.temperature).toBe(0.1);
     expect(args.abortSignal).toBeDefined();
-    expect(args.providerOptions.ollama.options.num_ctx).toBe(APP_CONSTANTS.AGENT_CHAT_NUM_CTX);
-    // qwen3.5 deliberates in the content channel when thinking is off, and
-    // content and a tool call are mutually exclusive. Measured 1/7 vs 7/7.
-    expect(args.providerOptions.ollama.think).toBe(true);
+    // Ollama was removed: no num_ctx or think options are sent.
+    expect(args.providerOptions?.ollama).toBeUndefined();
   });
 
   // Without this the client aborting its fetch — stop(), Clear, closing the
@@ -321,7 +319,7 @@ describe("POST /api/ai/chat", () => {
   it("returns 503 naming Settings when no model is configured, and never guesses one", async () => {
     (getUserSettings as any).mockResolvedValue({
       success: true,
-      data: { settings: { ai: { provider: "ollama", model: undefined } } },
+      data: { settings: { ai: { provider: "gemini", model: undefined } } },
     });
     const res = await POST(req({ messages: [pasteMessage("posting")] }));
     expect(res.status).toBe(503);
@@ -332,7 +330,7 @@ describe("POST /api/ai/chat", () => {
 
   it("uses the configured model exactly as configured", async () => {
     await POST(req({ messages: [pasteMessage("posting")] }));
-    expect(getModel).toHaveBeenCalledWith("ollama", "qwen3.5:9b", "user-1");
+    expect(getModel).toHaveBeenCalledWith("gemini", "gemini-2.5-flash", "user-1");
   });
 
   it("sends at most AGENT_CHAT_HISTORY_MESSAGES to the model", async () => {
@@ -418,14 +416,13 @@ describe("POST /api/ai/chat", () => {
     const finishTurn = (isAborted = false) =>
       capturedOnFinish!({ messages: [pasteMessage("posting")], responseMessage: undefined, isAborted });
 
-    it("starts one agent_chat call with the chat num_ctx", async () => {
+    it("starts one agent_chat call", async () => {
       await POST(req({ messages: [pasteMessage("posting")] }));
       expect(startAiCall).toHaveBeenCalledWith({
         userId: "user-1",
         feature: "agent_chat",
-        provider: "ollama",
-        model: "qwen3.5:9b",
-        numCtx: APP_CONSTANTS.AGENT_CHAT_NUM_CTX,
+        provider: "gemini",
+        model: "gemini-2.5-flash",
       });
     });
 

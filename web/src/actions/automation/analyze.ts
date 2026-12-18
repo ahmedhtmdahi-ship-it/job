@@ -17,7 +17,6 @@ import { getResumeById } from "@/actions/profile.actions";
 import { getJobDetails } from "@/actions/job.actions";
 import { defaultUserSettings } from "@/models/userSettings.model";
 import { automationLogger } from "@/lib/automation-logger";
-import { APP_CONSTANTS } from "@/lib/constants";
 import {
   genAiRequestAttrs,
   genAiResponseAttrs,
@@ -98,7 +97,6 @@ export async function analyzeDiscoveredJob(jobId: string): Promise<{
           provider: ai.provider,
           model: ai.model || "qwen3.5:9b",
           temperature: 0.3,
-          numCtx: APP_CONSTANTS.AI_OLLAMA_NUM_CTX,
           surface: SURFACES.JOB_MATCH,
           system: JOB_MATCH_SYSTEM_PROMPT,
           prompt: promptText,
