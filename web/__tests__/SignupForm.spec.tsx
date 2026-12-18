@@ -181,7 +181,7 @@ describe("SignupForm Component", () => {
         password: "password123",
       });
       expect(authenticate).toHaveBeenCalledWith("", expect.any(FormData));
-      expect(mockPush).toHaveBeenCalledWith("/dashboard");
+      expect(mockPush).toHaveBeenCalledWith("/dashboard/start");
     });
   });
 

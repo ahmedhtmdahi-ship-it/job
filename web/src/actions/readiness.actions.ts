@@ -1,7 +1,7 @@
 "use server";
 import { z } from "zod";
 import { requireUser } from "./shared";
-import { loadProgress, saveProgress } from "@/lib/readiness/service";
+import { loadProgress, saveProgress, startedFields } from "@/lib/readiness/service";
 
 const fieldId = z.string().min(1).max(100);
 
@@ -20,4 +20,9 @@ export async function setReadiness(raw: unknown) {
   } catch {
     return { ok: false as const, error: "notFound" as const };
   }
+}
+
+export async function getStartedFields() {
+  const user = await requireUser();
+  return startedFields(user.id);
 }

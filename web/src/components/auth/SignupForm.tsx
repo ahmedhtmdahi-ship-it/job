@@ -55,7 +55,7 @@ function SignupForm() {
       if (authError) {
         setError(authError);
       } else {
-        router.push("/dashboard");
+        router.push("/dashboard/start");
         // A new session can have a different saved locale than the visitor.
         router.refresh();
       }

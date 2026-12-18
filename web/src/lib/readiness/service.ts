@@ -20,3 +20,8 @@ export async function saveProgress(userId: string, fieldId: string, checked: str
   });
   return clean;
 }
+
+/** Fields the learner has started a checklist for, most recent first. */
+export async function startedFields(userId: string): Promise<Array<{ fieldId: string; checked: string[] }>> {
+  return db.fieldProgress.findMany({ where: { userId }, orderBy: { updatedAt: "desc" }, select: { fieldId: true, checked: true } });
+}
