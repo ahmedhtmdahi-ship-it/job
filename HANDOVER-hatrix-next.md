@@ -39,6 +39,7 @@
 | `d2db818` | تصليحات وصول (label مربوط بكل خانة) + مسح رسايل الغلط بعد الحفظ الناجح + سكريبت فحص في المتصفح `web/scripts/awel-e2e/` |
 | `b32347a` | استخدام مكتبة تيم البحث (8 مجالات، 31 مصدر) |
 | `549fb98` | تحديث فحص المتصفح |
+| `4f54f40` | **M8 (جزء):** المتدرب يقدر ينزّل أو يمسح متابعته ودفعاته (بعد ما يأكد). والمسح بيشيله من تقارير الهيئات على طول |
 
 ### قواعد الخصوصية والصدق اللي اتطبقت
 - الهيئة **ما بتشوفش المبلغ أبدًا**. بتشوف أعداد بس.
@@ -78,7 +79,8 @@ __tests__/readiness.spec.ts       6 tests  ✓
 __tests__/outcomes.spec.ts       13 tests  ✓   (قواعد M4 + الربط مع M5 + الحفظ)
 __tests__/OutcomeTracker.spec.tsx 3 tests  ✓   (الواجهة بالعربي)
 __tests__/cohorts.spec.ts         6 tests  ✓
-__tests__/CohortsHub.spec.tsx     3 tests  ✓
+__tests__/CohortsHub.spec.tsx     4 tests  ✓
+__tests__/awelPrivacy.spec.ts     2 tests  ✓   (تنزيل ومسح بيانات المتدرب)
 __tests__/cohorts.db.spec.ts      1 test   ✓ على Postgres حقيقي (TEST_DATABASE_URL=... ) — ومن غيره بيتعمله skip
 ```
 - `npx tsc --noEmit -p tsconfig.json` ← exit 0 (مفيش أخطاء).
@@ -103,27 +105,28 @@ PASS 30-day paid row shows 1 of 5 (20%)
 PASS roster shows only the opted-in learner
 PASS amount never shown to the institution
 PASS non-owner gets not found
+PASS after the learner deletes their data the cohort drops under 5 and is suppressed
 PASS library page lists 8 fields
 PASS library shows sources with read dates
 PASS library shows sourced pay evidence
-20/20 checks passed
+21/21 checks passed
 ```
-ملحوظة صريحة: في `next dev` ظهر تحذير hydration mismatch **أحيانًا** في الـ tooltip/dropdown بتوع القايمة اللي فوق (Radix). ظهر مرة في `/dashboard/library` ومرة في صفحة M5 القديمة `/dashboard/reports/cohort`، ومش ثابت. غالبًا من الهيكل العام في وضع التطوير، **ومش متأكدين منه**. ما اتصلّحش.
+ملحوظة صريحة: في `next dev` بيظهر تحذير hydration mismatch في الـ tooltip/dropdown بتوع القايمة اللي فوق (Radix). اتجرّب وطلع إنه **بيظهر كمان في صفحات ما اتلمستش خالص** (`/dashboard/questions` و`/dashboard/myjobs` و`/dashboard/tasks`)، يعني **مشكلة قديمة في الهيكل العام، مش من الشغل ده**. ما اتصلّحش، وما اتجرّبش على `next build`.
 
 **مكتبة تيم البحث:** الملف `docs/awel-shoghlana/library/fields.json` من hatrix-team (فرع `awel-shoghlana-research`، commit `8a0c0a1`) **عدّى الفحص** (0 أخطاء) بعد ما قاعدة الأرقام اتظبطت: الرقم في ملاحظة «تلاقي شغل فين» مسموح بس لو المكان ده معاه مصدر. وكل الأرقام عندهم كان ليها مصادر. فحص لينكات الـ31 مصدر بـ curl يوم 2026-12-18: 17 رجّعوا 200، و3 رجّعوا 302، و9 رجّعوا 403 (Upwork وFiverr وPeopleperhour وPayoneer وCanva، وغالبًا دي حماية ضد البوتات)، و**s53 (toloka.ai/annotator_apply) رجّع 404**، و**s21 (sis.gov.eg) ما ردّش**. الاتنين الأخيرين اتعلّم عليهم في الواجهة (`check_note_ar`)، ولازم تيم البحث يراجعهم. **ما اتغيّرش أي حاجة في hatrix-team.**
 
 ### 3ب) النتيجة النهائية للاختبارات كلها
-`npx vitest run --reporter=dot --maxWorkers=2` على آخر كود (commit `549fb98`، ومفيش كود اتغيّر بعده):
+`npx vitest run --reporter=dot --maxWorkers=2` على آخر كود (commit `4f54f40`):
 ```
- Test Files  323 passed | 2 skipped (325)
-      Tests  3833 passed | 13 skipped (3846)
+ Test Files  324 passed | 2 skipped (325+1)
+      Tests  3836 passed | 13 skipped (3849)
 EXIT 0
 ```
-يعني 3795 قديمة + 38 جديدة = 3833، ومفيش ولا اختبار قديم وقع. الـ skip الزيادة هو اختبار Postgres الحقيقي (`cohorts.db.spec.ts`)، لأنه بيتعمله skip من غير `TEST_DATABASE_URL`. ولما اتشغّل لوحده بالمتغير ده نجح: `Tests 1 passed (1)`.
+يعني 3795 قديمة + 41 جديدة = 3836، ومفيش ولا اختبار قديم وقع. الـ skip الزيادة هو اختبار Postgres الحقيقي (`cohorts.db.spec.ts`)، لأنه بيتعمله skip من غير `TEST_DATABASE_URL`. ولما اتشغّل لوحده بالمتغير ده نجح: `Tests 1 passed (1)`. والاختبار ده بيغطي M4 وM5 والتنزيل والمسح على قاعدة حقيقية.
 
 ## 4) اللي **لسه ناقص**
 - **M6.0 / M6.1** (معالج البورتفوليو ودراسة الحالة): الكود عند GLM ومش على GitHub.
-- **M8:** صفحة خصوصية، وموافقة عامة على الاستخدام، وتصدير ومسح كل بيانات المستخدم. المتدرب يقدر يخرج من الدفعة، بس مفيش «امسح كل بياناتي».
+- **M8 (الباقي):** صفحة خصوصية ونص موافقة عامة على الاستخدام. أما تنزيل ومسح المتابعة والدفعات فاتعملوا. مسح الحساب كله (العروض والبروفايل) لسه ما اتعملش هنا.
 - **أدوار:** أي حساب يقدر يعمل هيئة ودفعة. مفيش دور «أدمن هيئة» منفصل ولا تحقق إن الهيئة حقيقية.
 - **صفحة M5 الوهمية القديمة** (`/dashboard/reports/cohort`) لسه موجودة جنب الحقيقية.
 - **تقرير PDF للمموّل:** فيه زرار «طباعة» بس.
@@ -137,12 +140,12 @@ EXIT 0
 2. **`hatrix/next` يتعمله PR لـ main؟** ده اللي هيشغّل الـ CI على GitHub. ما فتحناش PR علشان ما اتطلبش.
 3. **مين يقدر يعمل هيئة؟** أي حساب (زي دلوقتي)، ولا دور أدمن بموافقة منك؟
 4. **صفحة M5 الوهمية القديمة:** تتشال ولا تفضل للعرض؟
-5. **التسمية في التقرير:** الحساب دلوقتي على المتدربين اللي وافقوا بس (أشد في الخصوصية من البلوبرنت، اللي بيعد الكل ويخبي الأسامي بس). موافق؟
+5. **مين بيتحسب في التقرير:** الحساب دلوقتي على المتدربين اللي وافقوا بس (أشد في الخصوصية من البلوبرنت، اللي بيعد الكل ويخبي الأسامي بس). وكمان التقرير القديم بيعرض «عدد الموافقين» و«المؤهلين» حتى لو الأرقام مستخبية (العدد بس، من غير أي نتيجة). موافق؟
 
 ## 6) الخطوات الـ5 الجاية
 1. حاتم: «Ready for review» وبعدين Merge لـ PR #6. وبعدها نعمل merge لـ main في `hatrix/next` ونحل `en.json`.
 2. نفتح PR لـ `hatrix/next` علشان الـ CI يشتغل على GitHub، ونصلّح أي حاجة تقع.
-3. M8: صفحة خصوصية + تصدير ومسح البيانات + نص الموافقة (فيه مسودة موافقة في hatrix-team).
+3. M8: صفحة خصوصية + نص الموافقة (فيه مسودة موافقة في hatrix-team) + مسح الحساب كله.
 4. ربط الجاهزية وفحص الصدق بصفحة البورتفوليو لما M6.0 يترفع.
 5. نشر نسخة تجريبية (ده محتاج إذن ومفاتيح منك، ومش هيتعمل من غير موافقتك).
 
