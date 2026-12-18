@@ -154,3 +154,51 @@ export async function cohortReport(ownerUserId: string, cohortId: string, asOf: 
     roster,
   };
 }
+
+/** What the signed-in user sees on the cohorts page: cohorts they run, and cohorts they joined. */
+export async function myCohorts(userId: string) {
+  const [institutions, enrollments] = await Promise.all([
+    db.institution.findMany({
+      where: { ownerUserId: userId },
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        name: true,
+        cohorts: {
+          orderBy: { createdAt: "desc" },
+          select: { id: true, name: true, graduationDate: true, inviteCode: true, _count: { select: { enrollments: true } } },
+        },
+      },
+    }),
+    db.cohortEnrollment.findMany({
+      where: { userId },
+      orderBy: { joinedAt: "desc" },
+      select: {
+        consentCounted: true,
+        consentNameSharing: true,
+        cohort: { select: { id: true, name: true, graduationDate: true, institution: { select: { name: true } } } },
+      },
+    }),
+  ]);
+  return {
+    running: institutions.flatMap((inst) =>
+      inst.cohorts.map((c) => ({
+        id: c.id,
+        institutionId: inst.id,
+        institutionName: inst.name,
+        name: c.name,
+        graduationDate: toIsoDay(c.graduationDate)!,
+        inviteCode: c.inviteCode,
+        enrolled: c._count.enrollments,
+      })),
+    ),
+    joined: enrollments.map((e) => ({
+      cohortId: e.cohort.id,
+      name: e.cohort.name,
+      institutionName: e.cohort.institution.name,
+      graduationDate: toIsoDay(e.cohort.graduationDate)!,
+      counted: e.consentCounted,
+      shareName: e.consentNameSharing,
+    })),
+  };
+}
