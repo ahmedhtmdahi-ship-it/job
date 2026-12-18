@@ -106,7 +106,9 @@ export default function CohortReport({
             return (
               <tr key={key}>
                 <td className="border-b px-3 py-2">{labels[label]}</td>
-                <td className="border-b px-3 py-2">{result.eligible[key]}</td>
+                <td className="border-b px-3 py-2">
+                  {result.suppressed ? labels.notAvailable : result.eligible[key]}
+                </td>
                 <td className="border-b px-3 py-2">
                   {paid === null ? labels.notAvailable : paid}
                 </td>

@@ -104,7 +104,7 @@ describe("CohortReport", () => {
     }
   });
 
-  it("shows the suppression status and hides paid and rate numbers", () => {
+  it("shows the suppression status and hides eligible, paid and rate numbers", () => {
     const result = cohortPayout(
       [member("secret-a", -90, -60), member("secret-b", -90, -60)],
       AS_OF,
@@ -127,6 +127,7 @@ describe("CohortReport", () => {
     const bodyRows = screen.getAllByRole("row").slice(1);
     for (const row of bodyRows) {
       const cells = within(row).getAllByRole("cell");
+      expect(cells[1]).toHaveTextContent(labels.notAvailable);
       expect(cells[2]).toHaveTextContent(labels.notAvailable);
       expect(cells[3]).toHaveTextContent(labels.notAvailable);
     }
