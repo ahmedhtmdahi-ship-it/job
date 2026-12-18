@@ -11,7 +11,6 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
   const {id}=await params;
   const t=await getTranslations('cohortReport');
   const c=await getTranslations('cohorts');
-  const o=await getTranslations('outcomes');
   let report;
   try { report=await getCohortReport(id); }
   catch(error){ if(error instanceof Error && error.message==='notFound') notFound(); throw error; }
@@ -45,7 +44,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
             <p className="text-muted-foreground text-sm">{c('funnelNote')}</p>
             <ol className="list-decimal ps-5" data-testid="funnel">
               {(['applied','responded','interviewed','hired','paid'] as const).map((st)=>(
-                <li key={st}>{o(`stage_${st}`)}: {report.funnel![st]}</li>
+                <li key={st}>{c(`funnel_${st}`)}: {report.funnel![st]}</li>
               ))}
             </ol>
           </>

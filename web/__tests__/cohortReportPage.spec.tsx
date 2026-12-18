@@ -38,7 +38,7 @@ describe("E4 printable cohort report page", () => {
     expect(header.textContent).toContain("لا يتضمن التقرير أسماء أو مبالغ");
     expect(screen.getByTestId("roster-section").className).toContain("print:hidden");
     expect(screen.getByTestId("audit-trail").parentElement!.className).toContain("print:hidden");
-    expect(screen.getByTestId("funnel").textContent).toContain("قبضت: 2");
+    expect(screen.getByTestId("funnel").textContent).toContain("استلموا أول أجر موثّق: 2");
   });
 
   it("suppressed cohorts print no numbers and no funnel", async () => {

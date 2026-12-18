@@ -2013,6 +2013,11 @@
     "error_failed": "Not saved. Try again."
   },
   "cohorts": {
+    "funnel_applied": "Applied",
+    "funnel_responded": "Got a reply",
+    "funnel_interviewed": "Interviewed",
+    "funnel_hired": "Agreed on work",
+    "funnel_paid": "Received a verified first payment",
     "deleteAccount": "Delete my whole account",
     "deleteAccountConfirm": "This deletes your whole account: outcomes, portfolio, cohorts, consent history, opportunities and proposals. It cannot be undone. Continue?",
     "deleteAccountOwner": "You own an institution with cohorts. Hand it over or close it first.",

@@ -68,7 +68,7 @@ export default function CohortReport({
         </p>
         <p className="text-sm">
           <span className="font-medium">{labels.asOfLabel}: </span>
-          {asOf}
+          <bdi dir="ltr">{asOf}</bdi>
         </p>
         <p className="text-sm">
           <span className="font-medium">{labels.sizeLabel}: </span>

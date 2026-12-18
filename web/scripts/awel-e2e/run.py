@@ -101,7 +101,7 @@ with sync_playwright() as p:
     ok("30-day paid row shows 1 of 5 (20%)", page.locator("tr", has_text="خلال 30 يومًا من بداية الدفعة").inner_text().split("\t")[1:] == ["5", "1", "20%"] or "20%" in page.locator("tr", has_text="خلال 30 يومًا من بداية الدفعة").inner_text())
     ok("roster shows only the opted-in learner", "متدرب تجريبي 1 — استلم أول أجر" in body and "متدرب تجريبي 2" not in body)
     ok("amount never shown to the institution", "300" not in body)
-    ok("funnel shows 1 paid of the counted learners", "قبضت: 1" in page.locator("[data-testid=funnel]").inner_text() and "قدّمت: 5" in page.locator("[data-testid=funnel]").inner_text())
+    ok("funnel shows 1 paid of the counted learners", "استلموا أول أجر موثّق: 1" in page.locator("[data-testid=funnel]").inner_text() and "قدّموا على فرص: 5" in page.locator("[data-testid=funnel]").inner_text())
     ok("audit log lists report views", page.locator("[data-testid=audit-trail] li").count() >= 2)
     with page.expect_download(timeout=60000) as dl:
         page.get_by_role("button", name="تنزيل تقرير الممول (CSV — أعداد فقط بدون أسماء أو مبالغ)").click()
