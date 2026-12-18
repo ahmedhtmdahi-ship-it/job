@@ -1775,6 +1775,8 @@
     "md50e40a2c113": "{count, plural, zero {لا توجد حقول مطلوبة متبقية:} one {باقي حقل واحد مطلوب:} two {باقي حقلان مطلوبان:} few {باقي {count, number, ::numbering-system/latn} حقول مطلوبة:} many {باقي {count, number, ::numbering-system/latn} حقلًا مطلوبًا:} other {باقي {count, number, ::numbering-system/latn} حقل مطلوب:}}",
     "m8bb483f7be15": "مبني على JobSync (MIT)",
     "m8ec6e42a4f91": "الفرص",
+    "mawelcohorts01": "الدفعات",
+    "mawellibrary01": "مكتبة المجالات",
     "m3proposalusage": "مقترحات التقديم",
     "m3proposaldraft": "توليد البروبوزال",
     "m3proposalreview": "مراجعة صدق البروبوزال"

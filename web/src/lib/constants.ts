@@ -10,6 +10,8 @@ import {
   Zap,
   BookOpen,
   CalendarCheck,
+  Users,
+  Library,
 } from "lucide-react";
 
 export const APP_CONSTANTS = {
@@ -369,6 +371,8 @@ export const DISCOVERY_STATUSES = [
 
 export const SIDEBAR_LINKS = [
   {icon: BriefcaseBusiness, route: "/dashboard/opportunities", label: uiMessage("m8ec6e42a4f91")},
+  {icon: Users, route: "/dashboard/cohorts", label: uiMessage("mawelcohorts01")},
+  {icon: Library, route: "/dashboard/library", label: uiMessage("mawellibrary01")},
   {
     icon: LayoutDashboard,
     route: "/dashboard",
