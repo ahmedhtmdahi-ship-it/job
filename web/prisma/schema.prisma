@@ -18,6 +18,8 @@ model User {
   institutions Institution[]
   cohortEnrollments CohortEnrollment[]
   fieldProgress FieldProgress[]
+  portfolioEntries PortfolioEntry[]
+  portfolioProfile PortfolioProfile?
   proposalPriceFloors ProposalPriceFloor[]
   opportunities Opportunity[]
   sourceRuns SourceRun[]
@@ -940,4 +942,30 @@ model InstitutionAuditLog {
   namesShown Int
   createdAt DateTime @default(now())
   @@index([institutionId, createdAt])
+}
+
+/// M6: a case study built from a field template. Private by default.
+model PortfolioEntry {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fieldId String
+  title String
+  sections Json
+  evidence String @default("")
+  isPublic Boolean @default(false)
+  version Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([userId, updatedAt])
+}
+
+/// M6: opt-in public portfolio page at /p/[slug]. Off by default.
+model PortfolioProfile {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug String @unique
+  displayName String
+  isPublic Boolean @default(false)
+  updatedAt DateTime @updatedAt
 }

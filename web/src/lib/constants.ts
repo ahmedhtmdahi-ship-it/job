@@ -12,6 +12,7 @@ import {
   CalendarCheck,
   Users,
   Library,
+  FolderOpen,
 } from "lucide-react";
 
 export const APP_CONSTANTS = {
@@ -373,6 +374,7 @@ export const SIDEBAR_LINKS = [
   {icon: BriefcaseBusiness, route: "/dashboard/opportunities", label: uiMessage("m8ec6e42a4f91")},
   {icon: Users, route: "/dashboard/cohorts", label: uiMessage("mawelcohorts01")},
   {icon: Library, route: "/dashboard/library", label: uiMessage("mawellibrary01")},
+  {icon: FolderOpen, route: "/dashboard/case-studies", label: uiMessage("mawelportfolio1")},
   {
     icon: LayoutDashboard,
     route: "/dashboard",
