@@ -1,536 +1,1138 @@
 {
   "version": 1,
   "generated": "2026-12-18",
-  "note_ar": "محتوى مبدئي كتبه تيم HATRIX من معرفة عامة. المصادر هنا لينكات تعلّم مجانية اتفحصت يوم 2026-12-18. مفيش أي أرقام أسعار أو دخل (pay_evidence فاضية لحد ما تيجي بمصادر). hours = null يعني ما اتقاسش.",
   "sources": [
     {
       "id": "s1",
-      "title": "تدريب Excel من مايكروسوفت",
-      "url": "https://support.microsoft.com/en-us/excel",
+      "title": "Upwork Help — Learn about the Freelancer Service Fee",
+      "url": "https://support.upwork.com/hc/en-us/articles/211062538",
       "read_date": "2026-12-18"
     },
     {
       "id": "s2",
-      "title": "مساعدة Google Sheets",
-      "url": "https://support.google.com/docs",
+      "title": "Upwork — Is Upwork Free To Join? Pricing Breakdown",
+      "url": "https://www.upwork.com/resources/is-upwork-free",
       "read_date": "2026-12-18"
     },
     {
       "id": "s3",
-      "title": "إدراك (كورسات عربي مجانية)",
-      "url": "https://www.edraak.org",
+      "title": "Upwork Help — Fees and timing of Direct to Wallet payments (Egypt wallets)",
+      "url": "https://support.upwork.com/hc/en-us/articles/115001615787-What-are-the-fees-and-timing-of-Direct-to-Wallet-payments",
       "read_date": "2026-12-18"
     },
     {
       "id": "s4",
-      "title": "Canva Design School",
-      "url": "https://www.canva.com/designschool/",
-      "read_date": "2026-12-18",
-      "check_note_ar": "الفحص الآلي رجّع 403 (غالبًا حماية ضد البوتات) — افتحه بإيدك"
+      "title": "Fiverr — Payment Terms of Service (sellers earn 80%)",
+      "url": "https://www.fiverr.com/legal-portal/legal-terms/payment-terms-of-service",
+      "read_date": "2026-12-18"
     },
     {
       "id": "s5",
-      "title": "مركز مساعدة Figma",
-      "url": "https://help.figma.com",
+      "title": "Fiverr Help — How Fiverr works for freelancers (14-day clearing)",
+      "url": "https://help.fiverr.com/hc/en-us/articles/34069565843985-How-Fiverr-works-for-freelancers",
       "read_date": "2026-12-18"
     },
     {
       "id": "s6",
-      "title": "خطوط عربي مجانية من Google Fonts",
-      "url": "https://fonts.google.com/?subset=arabic",
+      "title": "Fiverr Help — Withdrawing your earnings & managing payout methods",
+      "url": "https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods",
       "read_date": "2026-12-18"
     },
     {
       "id": "s7",
-      "title": "Meta Blueprint (تعليم مجاني من ميتا)",
-      "url": "https://www.facebook.com/business/learn",
+      "title": "مستقل — الأسئلة الشائعة (الرسوم والحد الأدنى للمشروع)",
+      "url": "https://mostaql.com/p/fees",
       "read_date": "2026-12-18"
     },
     {
       "id": "s8",
-      "title": "HubSpot Academy (كورسات مجانية بالإنجليزي)",
-      "url": "https://academy.hubspot.com",
+      "title": "مركز مساعدة مستقل — عمولة الموقع",
+      "url": "https://support.mostaql.com/freelancers-fees",
       "read_date": "2026-12-18"
     },
     {
       "id": "s9",
-      "title": "منصة مهارة-تك من ITI",
-      "url": "https://maharatech.gov.eg",
+      "title": "مركز مساعدة مستقل — سحب الأرباح",
+      "url": "https://support.mostaql.com/how-to-withdraw-profits",
       "read_date": "2026-12-18"
     },
     {
       "id": "s10",
-      "title": "freeCodeCamp",
-      "url": "https://www.freecodecamp.org/learn",
+      "title": "خمسات — كيف يعمل موقع خمسات",
+      "url": "https://khamsat.com/how",
       "read_date": "2026-12-18"
     },
     {
       "id": "s11",
-      "title": "MDN — تعلّم تطوير الويب",
-      "url": "https://developer.mozilla.org/en-US/docs/Learn",
+      "title": "مركز مساعدة خمسات — سحب الأرباح",
+      "url": "https://support.khamsat.com/withdraw-profits",
       "read_date": "2026-12-18"
     },
     {
       "id": "s12",
-      "title": "Learn WordPress",
-      "url": "https://learn.wordpress.org",
+      "title": "Freelancer.com — Fees and Charges",
+      "url": "https://www.freelancer.com/feesandcharges",
       "read_date": "2026-12-18"
+    },
+    {
+      "id": "s13",
+      "title": "PeoplePerHour Support — Freelancer commission fees",
+      "url": "https://support.peopleperhour.com/hc/en-us/articles/205218337-Freelancer-commission-fees",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s14",
+      "title": "Ureed.com — Financial Information for Freelancers",
+      "url": "https://public.ureed.com/freelancing/financials",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s15",
+      "title": "TELUS Digital AI Community — Quality Assurance Rater, Arabic (Egypt) job post",
+      "url": "https://www.telusinternational.ai/cmp/contributor/jobs/available/128947",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s16",
+      "title": "Outlier — Arabic (Egypt) Freelance Writer opportunity",
+      "url": "https://app.outlier.ai/expert/opportunities/4421862005",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s17",
+      "title": "Outlier — FAQ (payments)",
+      "url": "https://outlier.ai/faq",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s18",
+      "title": "CrowdGen by Appen — Data Labeling Specialist, Egypt",
+      "url": "https://crowdgen.com/coffee-en-eg",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s19",
+      "title": "Payoneer — Pricing",
+      "url": "https://www.payoneer.com/pricing/",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s21",
+      "title": "SIS — More than 10,800 Participants in ITIDA Gigs Program",
+      "url": "https://sis.gov.eg/en/media-center/news/more-than-10-800-participants-in-itida-gigs-program",
+      "read_date": "2026-12-18",
+      "check_note_ar": "الفحص الآلي يوم 2026-12-18 ما ردّش — ما اتأكدش"
+    },
+    {
+      "id": "s22",
+      "title": "ITIDA — Future Work is Digital",
+      "url": "https://itida.gov.eg/English/Programs/future-work-is-digital/pages/default.aspx",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s23",
+      "title": "MCIT — ICT Minister attends graduation of over 156,000 DEG trainees in 2025 (5 Apr 2026)",
+      "url": "https://mcit.gov.eg/en/Media_Center/Press_Room/Press_Releases/99082",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s24",
+      "title": "MCIT — Youth Enablement for Freelancing",
+      "url": "https://mcit.gov.eg/en/Human_Capacity/MCIT/Youth_Enablement_for_Freelancing",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s46",
+      "title": "مهارات من Google — الدورات والأدوات",
+      "url": "https://grow.google/intl/mena/courses-and-tools",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s47",
+      "title": "Learn WordPress — Beginner WordPress User course",
+      "url": "https://learn.wordpress.org/course/beginner-wordpress-user/",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s48",
+      "title": "Canva Design School — courses",
+      "url": "https://www.canva.com/design-school/courses",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s49",
+      "title": "خمسات — التصنيفات",
+      "url": "https://khamsat.com/categories",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s50",
+      "title": "مستقل — التصنيفات",
+      "url": "https://mostaql.com/categories",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s51",
+      "title": "خمسات — نتائج بحث خدمات إدخال بيانات (أسعار تبدأ من 5$)",
+      "url": "https://khamsat.com/services/%D8%A5%D8%AF%D8%AE%D8%A7%D9%84",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s52",
+      "title": "Outlier — Flexible Working Guidelines (eligible countries)",
+      "url": "https://outlier.ai/legal/flexible-working-guidelines",
+      "read_date": "2026-12-18"
+    },
+    {
+      "id": "s53",
+      "title": "Toloka/Mindrift — Annotator page (payments via Payoneer or Tipalti/PayPal)",
+      "url": "https://toloka.ai/annotator_apply",
+      "read_date": "2026-12-18",
+      "check_note_ar": "الفحص الآلي يوم 2026-12-18 رجّع 404 (الصفحة مش موجودة) — ما تعتمدش عليه لحد ما يتراجع"
     }
   ],
   "fields": [
     {
-      "id": "data-excel",
-      "name_ar": "إدخال بيانات وExcel",
-      "summary_ar": "ترتيب البيانات وتنظيفها وعمل جداول وتقارير بسيطة للمحلات والمكاتب والشركات الصغيرة.",
-      "good_for_ar": "اللي بيحب الدقة والترتيب، وعنده صبر على التفاصيل.",
+      "id": "excel-data-entry",
+      "name_ar": "إكسل وإدخال البيانات",
+      "summary_ar": "تنظيم جداول، إدخال وتنظيف بيانات، تقارير بسيطة ولوحات متابعة. مناسب لأي خريج معه لابتوب، ومطلوب في تصنيف «دعم، مساعدة وإدخال بيانات» على مستقل وتصنيف «بيانات» على خمسات.",
       "skills": [
         {
-          "name_ar": "كتابة سريعة ودقيقة بالعربي والإنجليزي",
-          "level": "core"
+          "name_ar": "الكتابة السريعة الدقيقة وتنظيم الملفات",
+          "level": "basic"
         },
         {
-          "name_ar": "أساسيات Excel أو Google Sheets: جداول، فرز، فلترة، تنسيق",
-          "level": "core"
+          "name_ar": "تنسيق الجداول والفرز والتصفية",
+          "level": "basic"
         },
         {
-          "name_ar": "معادلات أساسية: SUM و AVERAGE و IF و XLOOKUP (أو VLOOKUP)",
-          "level": "core"
+          "name_ar": "الدوال الأساسية (SUM, IF, VLOOKUP/XLOOKUP)",
+          "level": "intermediate"
         },
         {
-          "name_ar": "تنظيف البيانات: شيل التكرار، وحّد التواريخ والأسامي، صلّح المسافات",
-          "level": "core"
+          "name_ar": "تنظيف البيانات وإزالة التكرار",
+          "level": "intermediate"
         },
         {
-          "name_ar": "Pivot Table وشارت بسيط لتلخيص البيانات",
-          "level": "core"
+          "name_ar": "الجداول المحورية والرسوم البيانية",
+          "level": "intermediate"
         },
         {
-          "name_ar": "التعامل مع ملفات CSV وتحويل جدول من PDF وتراجعه بإيدك",
-          "level": "core"
+          "name_ar": "Google Sheets والعمل المشترك",
+          "level": "basic"
         }
       ],
       "starter_projects": [
         {
-          "title_ar": "تنظيف شيت عملاء",
-          "brief_ar": "اعمل شيت فيه أسامي وتليفونات وتواريخ بأخطاء متعمدة (تكرار، كتابة مختلفة، تواريخ ملخبطة) — بداتا من تأليفك مش ناس حقيقيين — ونضّفه.",
-          "deliverable_ar": "ملف «قبل» وملف «بعد» + شرح الخطوات في نص صفحة.",
-          "hours": null
+          "title_ar": "تنظيف قائمة عملاء وهمية",
+          "deliverable_ar": "ملف إكسل قبل/بعد مع شرح الخطوات في ورقة منفصلة",
+          "hours": 4
         },
         {
-          "title_ar": "داشبورد مبيعات لمحل",
-          "brief_ar": "جدول مبيعات شهر (داتا تجريبية ومكتوب عليها كده) واعمل منه Pivot Table وشارتين.",
-          "deliverable_ar": "ملف Excel فيه شيت الداتا وشيت الداشبورد + صورة للداشبورد.",
-          "hours": null
+          "title_ar": "لوحة متابعة مبيعات شهرية",
+          "deliverable_ar": "ملف إكسل فيه جدول محوري و3 رسوم بيانية وصفحة ملخص",
+          "hours": 6
         },
         {
-          "title_ar": "تحويل فاتورة PDF لجدول",
-          "brief_ar": "خد فاتورة أو كشف PDF عام (مش بتاع حد) وحوّله لجدول مرتب وراجعه سطر سطر.",
-          "deliverable_ar": "الجدول + ملاحظة بالأخطاء اللي لقيتها وصلحتها.",
-          "hours": null
+          "title_ar": "تحويل بيانات PDF إلى جدول منظم",
+          "deliverable_ar": "جدول نظيف + فيديو قصير يشرح الطريقة",
+          "hours": 3
         }
       ],
       "where_to_find_work": [
         {
-          "name": "محلات ومكاتب وعيادات في منطقتك محتاجة حد يرتب حساباتها أو مخزونها",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "مستقل (Mostaql)",
+          "url": "https://mostaql.com/",
+          "notes_ar": "منصة مشاريع عربية: أقل ميزانية مشروع 25$، والعمولة تُخصم من المستقل ونسبتها حسب نوع العضوية (أمثلة الموقع: 15% و20%). الأرباح تُعلَّق 14 يوم عمل، السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s7",
+            "s8",
+            "s9"
+          ]
         },
         {
-          "name": "منصات العمل الحر العربية: مستقل وخمسات",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "خمسات (Khamsat)",
+          "url": "https://khamsat.com/",
+          "notes_ar": "سوق خدمات عربي: الخدمة تبدأ من 5$ والعمولة 1$ عن كل 5$ تُقتطع من البائع. الأرباح تُعلَّق 14 يوم عمل، ثم السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s10",
+            "s11"
+          ]
         },
         {
-          "name": "منصات عالمية زي Upwork (محتاجة إنجليزي)",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "Upwork",
+          "url": "https://www.upwork.com/",
+          "notes_ar": "رسوم المستقل من 0% إلى 15% حسب العقد وتظهر قبل التقديم. التقديم بـ Connects سعر الواحد 0.15$ والعضوية الأساسية تعطي 10 شهريًا. خيار Direct to Wallet يذكر لمصر محافظ Vodafone Cash وOrange Cash وEtisalat Cash ومحافظ ميزة، لكن الإتاحة تختلف حسب أهلية الحساب، والرسوم تظهر قبل التأكيد.",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ]
         },
         {
-          "name": "جروبات الشغل على فيسبوك ولينكدإن (بحذر)",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "Freelancer.com",
+          "url": "https://www.freelancer.com/",
+          "notes_ar": "رسوم المستقل 10% أو 5$ أيهما أكبر في مشاريع السعر الثابت، و10% في المشاريع بالساعة.",
+          "source_ids": [
+            "s12"
+          ]
         }
       ],
-      "pay_evidence": [],
-      "first_gig_checklist_ar": [
-        "عندي ملف «قبل/بعد» لتنظيف بيانات",
-        "أقدر أعمل Pivot Table من غير ما أرجع لشرح",
-        "مش بحط بيانات ناس حقيقيين في البورتفوليو بتاعي"
+      "pay_evidence": [
+        {
+          "claim_ar": "خدمات «إدخال بيانات» على خمسات معروضة بأسعار تبدأ من 5$ (سعر بداية لا متوسط دخل).",
+          "source_ids": [
+            "s51"
+          ]
+        },
+        {
+          "claim_ar": "أقل ميزانية لمشروع على مستقل 25$، وتُخصم منها عمولة المستقل حسب العضوية (أمثلة الموقع: 15% و20%).",
+          "source_ids": [
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "claim_ar": "وزارة الاتصالات: أكثر من 29,000 متدرب من مبادرات «أجيال مصر الرقمية» حصلوا على أعمال عبر منصات العمل الحر (رقم إجمالي، لا يحدد الدخل).",
+          "source_ids": [
+            "s23"
+          ]
+        }
       ],
-      "warnings_ar": [
-        "إعلانات «إدخال بيانات من البيت» اللي بتطلب رسوم تسجيل أو فلوس مقدم: نصب.",
-        "متاخدش ملفات فيها بيانات شخصية لناس من غير ما صاحب الشغل يكون مسؤول عنها قدامك."
+      "first_gig_checklist_ar": [
+        "جهّز 3 نماذج أعمال (قبل/بعد) من بيانات وهمية، لا تستخدم بيانات عملاء حقيقية",
+        "اكتب وصف خدمة واحد واضح: ماذا تستلم، ماذا تسلّم، ومدة التسليم",
+        "افتح حسابًا على خمسات أو مستقل بنفسك وأكمل توثيق الهوية",
+        "احسب سعرك بعد العمولة قبل ما ترسل العرض",
+        "اتفق على كل شيء داخل المنصة ولا تقبل الدفع خارجها",
+        "بعد التسليم اطلب تقييمًا مكتوبًا واحتفظ بصورة منه كدليل على أول دخل"
       ],
       "source_ids": [
-        "s1",
-        "s2",
-        "s3"
+        "s46",
+        "s24",
+        "s50",
+        "s49",
+        "s51"
       ]
     },
     {
       "id": "graphic-design",
-      "name_ar": "تصميم جرافيك",
-      "summary_ar": "تصميم بوستات ولوجوهات ومنيوهات وكروت للمحلات والصفحات والمبادرات.",
-      "good_for_ar": "اللي عنده ذوق وبيحب الشكل، ومستعد يتعلم القواعد مش بس الأدوات.",
+      "name_ar": "التصميم الجرافيكي",
+      "summary_ar": "تصميم منشورات سوشيال ميديا، شعارات بسيطة، هويات بصرية، وعروض تقديمية. يبدأ بأدوات مجانية مثل Canva ثم يتطور. «التصميم» تصنيف رئيسي على خمسات ومستقل.",
       "skills": [
         {
-          "name_ar": "مبادئ التصميم: المحاذاة، التباين، المسافات، ترتيب الأهمية",
-          "level": "core"
+          "name_ar": "أساسيات التصميم: الخط واللون والمسافات",
+          "level": "basic"
         },
         {
-          "name_ar": "اختيار الخطوط العربي وتنسيقها",
-          "level": "core"
+          "name_ar": "Canva وقوالبها",
+          "level": "basic"
         },
         {
-          "name_ar": "الألوان واختيار باليتة بسيطة",
-          "level": "core"
+          "name_ar": "تصميم منشورات بمقاسات المنصات المختلفة",
+          "level": "basic"
         },
         {
-          "name_ar": "Canva للبداية، وبعدين Figma أو Photoshop / Illustrator",
-          "level": "core"
+          "name_ar": "تصميم هوية بصرية بسيطة (شعار + ألوان + خطوط)",
+          "level": "intermediate"
         },
         {
-          "name_ar": "مقاسات بوستات السوشيال والمطبوعات",
-          "level": "core"
-        },
-        {
-          "name_ar": "تسليم الملفات صح: PNG و PDF للطباعة وملف المصدر",
-          "level": "core"
-        },
-        {
-          "name_ar": "احترام رخص الصور والخطوط",
-          "level": "core"
+          "name_ar": "أداة احترافية (مثل Photoshop أو Illustrator أو Affinity)",
+          "level": "intermediate"
         }
       ],
       "starter_projects": [
         {
-          "title_ar": "هوية بسيطة لمحل محلي",
-          "brief_ar": "اختار محل وهمي (أو حقيقي بإذن صاحبه) واعمله لوجو و3 بوستات وكارت.",
-          "deliverable_ar": "لوحة واحدة فيها كل التصميمات + سطرين عن الفكرة.",
-          "hours": null
+          "title_ar": "9 منشورات لمحل محلي في المحافظة",
+          "deliverable_ar": "ملف PDF أو صور + نسخة قابلة للتعديل",
+          "hours": 8
         },
         {
-          "title_ar": "إعادة تصميم منيو",
-          "brief_ar": "خد منيو كافيه أو مطعم مكتوب بشكل ملخبط وأعد ترتيبه وتصميمه.",
-          "deliverable_ar": "صورة «قبل» و«بعد» + ملف PDF جاهز للطباعة.",
-          "hours": null
+          "title_ar": "هوية بصرية لمشروع وهمي",
+          "deliverable_ar": "شعار + لوحة ألوان + نموذج كارت وصفحة دليل استخدام",
+          "hours": 10
         },
         {
-          "title_ar": "حملة 5 أيام لمبادرة",
-          "brief_ar": "صمم 5 بوستات متناسقة لحملة توعية أو مبادرة شبابية.",
-          "deliverable_ar": "الـ5 بوستات بنفس الهوية + شرح قصير للفكرة.",
-          "hours": null
+          "title_ar": "إعادة تصميم إعلان ضعيف",
+          "deliverable_ar": "صورة قبل/بعد مع شرح أسباب التعديل",
+          "hours": 3
         }
       ],
       "where_to_find_work": [
         {
-          "name": "محلات وصفحات في منطقتك من غير تصميمات ثابتة",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "خمسات (Khamsat)",
+          "url": "https://khamsat.com/",
+          "notes_ar": "سوق خدمات عربي: الخدمة تبدأ من 5$ والعمولة 1$ عن كل 5$ تُقتطع من البائع. الأرباح تُعلَّق 14 يوم عمل، ثم السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s10",
+            "s11"
+          ]
         },
         {
-          "name": "خمسات ومستقل",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "مستقل (Mostaql)",
+          "url": "https://mostaql.com/",
+          "notes_ar": "منصة مشاريع عربية: أقل ميزانية مشروع 25$، والعمولة تُخصم من المستقل ونسبتها حسب نوع العضوية (أمثلة الموقع: 15% و20%). الأرباح تُعلَّق 14 يوم عمل، السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s7",
+            "s8",
+            "s9"
+          ]
         },
         {
-          "name": "Behance كمكان تعرض فيه شغلك",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "Fiverr",
+          "url": "https://www.fiverr.com/",
+          "notes_ar": "المستقل يحصل على 80% من قيمة الطلب، والأموال تمر بفترة تصفية 14 يومًا. السحب: PayPal بدون رسوم (حد أدنى 1$)، تحويل بنكي عبر Payoneer برسوم 1$ (حد أدنى 20$)، أو حساب Payoneer برسوم 3$ (حد أدنى 10$). تحويل رصيد Payoneer إلى حساب بنكي مع تحويل عملة يكلّف بين 1.2% و4% حسب الدولة.",
+          "source_ids": [
+            "s4",
+            "s5",
+            "s6",
+            "s19"
+          ]
         },
         {
-          "name": "Fiverr و Upwork (محتاجين إنجليزي)",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "PeoplePerHour",
+          "url": "https://www.peopleperhour.com/",
+          "notes_ar": "رسوم المستقل 20% حتى 250 جنيه إسترليني مع نفس العميل، ثم 7.5%، ثم 3.5% فوق 5000 جنيه إسترليني.",
+          "source_ids": [
+            "s13"
+          ]
+        },
+        {
+          "name": "Upwork",
+          "url": "https://www.upwork.com/",
+          "notes_ar": "رسوم المستقل من 0% إلى 15% حسب العقد وتظهر قبل التقديم. التقديم بـ Connects سعر الواحد 0.15$ والعضوية الأساسية تعطي 10 شهريًا. خيار Direct to Wallet يذكر لمصر محافظ Vodafone Cash وOrange Cash وEtisalat Cash ومحافظ ميزة، لكن الإتاحة تختلف حسب أهلية الحساب، والرسوم تظهر قبل التأكيد.",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ]
         }
       ],
-      "pay_evidence": [],
-      "first_gig_checklist_ar": [
-        "عندي 3 تصميمات معروضة في لينك واحد (Behance أو درايف)",
-        "أعرف أسلّم الملف بالمقاس والصيغة الصح للمكان اللي هيتنشر فيه",
-        "كل الصور والخطوط اللي بستخدمها مسموح استخدامها"
+      "pay_evidence": [
+        {
+          "claim_ar": "على خمسات تُعرض الخدمات بأسعار تبدأ من 5$ وتُقتطع عمولة 1$ عن كل 5$ (سعر بداية وليس متوسط دخل).",
+          "source_ids": [
+            "s10"
+          ]
+        },
+        {
+          "claim_ar": "أقل ميزانية لمشروع على مستقل 25$، وتُخصم منها عمولة المستقل حسب العضوية (أمثلة الموقع: 15% و20%).",
+          "source_ids": [
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "claim_ar": "وزارة الاتصالات: أكثر من 29,000 متدرب من مبادرات «أجيال مصر الرقمية» حصلوا على أعمال عبر منصات العمل الحر (رقم إجمالي، لا يحدد الدخل).",
+          "source_ids": [
+            "s23"
+          ]
+        }
       ],
-      "warnings_ar": [
-        "ما تحطش تصميم مش بتاعك في البورتفوليو، حتى لو عدّلت فيه.",
-        "اتفق على عدد التعديلات قبل ما تبدأ."
+      "first_gig_checklist_ar": [
+        "اعرض 6–9 تصميمات في معرض أعمال واحد مرتب",
+        "استخدم صورًا وخطوطًا مسموح باستخدامها تجاريًا فقط",
+        "حدّد عدد التعديلات المسموح بها في وصف الخدمة",
+        "ابدأ بخدمة صغيرة محددة (مثلًا 3 منشورات) بدل «كل أنواع التصميم»",
+        "سلّم الملف المفتوح فقط لو اتفقت على ذلك مسبقًا",
+        "اطلب تقييمًا واحتفظ بإثبات الدفع داخل المنصة"
       ],
       "source_ids": [
-        "s4",
-        "s5",
-        "s6"
+        "s48",
+        "s24",
+        "s49",
+        "s50"
       ]
     },
     {
-      "id": "social-media",
-      "name_ar": "إدارة سوشيال ميديا وكتابة محتوى",
-      "summary_ar": "إدارة صفحات المحلات والعيادات والمبادرات: خطة محتوى، كتابة بوستات، رد على الرسايل، وتقرير شهري.",
-      "good_for_ar": "اللي بيكتب كويس وبيفهم الناس، ومنظم في المواعيد.",
+      "id": "social-media-management",
+      "name_ar": "إدارة حسابات التواصل الاجتماعي",
+      "summary_ar": "تخطيط محتوى شهري، كتابة منشورات، جدولة النشر، الرد على التعليقات، وتقارير أداء بسيطة. «إدارة حسابات التواصل الاجتماعي» مهارة لها مشاريع مفتوحة على مستقل، والتسويق الرقمي مسار في برامج الدولة.",
       "skills": [
         {
-          "name_ar": "كتابة بوست واضح بالعامية أو الفصحى حسب الجمهور",
-          "level": "core"
+          "name_ar": "كتابة منشورات عربية بلهجة العميل",
+          "level": "basic"
         },
         {
-          "name_ar": "خطة محتوى شهرية (أفكار + مواعيد نشر)",
-          "level": "core"
+          "name_ar": "تقويم محتوى شهري",
+          "level": "basic"
         },
         {
-          "name_ar": "جدولة البوستات من Meta Business Suite",
-          "level": "core"
+          "name_ar": "أدوات الجدولة الرسمية للمنصات",
+          "level": "basic"
         },
         {
-          "name_ar": "قراءة الإحصائيات الأساسية: الوصول، التفاعل، الرسايل",
-          "level": "core"
+          "name_ar": "قراءة إحصاءات الصفحة وكتابة تقرير شهري",
+          "level": "intermediate"
         },
         {
-          "name_ar": "الرد على التعليقات والرسايل بأسلوب محترم",
-          "level": "core"
-        },
-        {
-          "name_ar": "أساسيات الإعلانات الممولة — من غير ما تصرف فلوس عميل غير بموافقته المكتوبة",
-          "level": "core"
-        },
-        {
-          "name_ar": "تصميم بسيط على Canva",
-          "level": "core"
+          "name_ar": "أساسيات الإعلانات الممولة",
+          "level": "intermediate"
         }
       ],
       "starter_projects": [
         {
-          "title_ar": "خطة محتوى شهر",
-          "brief_ar": "اختار محل أو عيادة في منطقتك (أو نشاط وهمي ومكتوب إنه وهمي) واعمله خطة شهر.",
-          "deliverable_ar": "جدول فيه التاريخ والفكرة ونص البوست ونوعه.",
-          "hours": null
+          "title_ar": "خطة محتوى شهر لمطعم أو صيدلية محلية",
+          "deliverable_ar": "جدول 30 يوم + 6 منشورات جاهزة",
+          "hours": 8
         },
         {
-          "title_ar": "10 بوستات جاهزة",
-          "brief_ar": "اكتب وصمم 10 بوستات من الخطة.",
-          "deliverable_ar": "البوستات كصور + النصوص في ملف واحد.",
-          "hours": null
+          "title_ar": "تحليل صفحة منافس",
+          "deliverable_ar": "تقرير صفحتين: ما الذي ينجح ولماذا",
+          "hours": 4
         },
         {
-          "title_ar": "تقرير صفحة صغيرة",
-          "brief_ar": "لو بتدير صفحة فعلًا (بتاعتك أو بإذن صاحبها)، اعمل تقرير شهر من الإحصائيات اللي في الصفحة نفسها.",
-          "deliverable_ar": "تقرير صفحة واحدة، وكل رقم فيه مكتوب جنبه جاي منين.",
-          "hours": null
+          "title_ar": "إدارة صفحة جمعية أو نشاط طلابي لأسبوعين",
+          "deliverable_ar": "تقرير قبل/بعد بأرقام الصفحة (بإذن صاحبها)",
+          "hours": 10
         }
       ],
       "where_to_find_work": [
         {
-          "name": "صفحات المحلات والعيادات والمراكز في منطقتك",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "مستقل (Mostaql)",
+          "url": "https://mostaql.com/",
+          "notes_ar": "منصة مشاريع عربية: أقل ميزانية مشروع 25$، والعمولة تُخصم من المستقل ونسبتها حسب نوع العضوية (أمثلة الموقع: 15% و20%). الأرباح تُعلَّق 14 يوم عمل، السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s7",
+            "s8",
+            "s9"
+          ]
         },
         {
-          "name": "خمسات ومستقل",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "خمسات (Khamsat)",
+          "url": "https://khamsat.com/",
+          "notes_ar": "سوق خدمات عربي: الخدمة تبدأ من 5$ والعمولة 1$ عن كل 5$ تُقتطع من البائع. الأرباح تُعلَّق 14 يوم عمل، ثم السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s10",
+            "s11"
+          ]
         },
         {
-          "name": "المبادرات والجمعيات اللي محتاجة حد ينظم صفحتها",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "Upwork",
+          "url": "https://www.upwork.com/",
+          "notes_ar": "رسوم المستقل من 0% إلى 15% حسب العقد وتظهر قبل التقديم. التقديم بـ Connects سعر الواحد 0.15$ والعضوية الأساسية تعطي 10 شهريًا. خيار Direct to Wallet يذكر لمصر محافظ Vodafone Cash وOrange Cash وEtisalat Cash ومحافظ ميزة، لكن الإتاحة تختلف حسب أهلية الحساب، والرسوم تظهر قبل التأكيد.",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "name": "أريد (Ureed.com)",
+          "url": "https://ureed.com/",
+          "notes_ar": "منصة عربية للمستقلين، رسوم خدمة 20% على كل معاملة.",
+          "source_ids": [
+            "s14"
+          ]
         }
       ],
-      "pay_evidence": [],
-      "first_gig_checklist_ar": [
-        "عندي خطة محتوى مكتوبة كمثال أوريها للعميل",
-        "أعرف أطلّع تقرير من إحصائيات الصفحة",
-        "أي رقم بقوله لعميل جاي من الإحصائيات، مش من دماغي"
+      "pay_evidence": [
+        {
+          "claim_ar": "أقل ميزانية لمشروع على مستقل 25$، وتُخصم منها عمولة المستقل حسب العضوية (أمثلة الموقع: 15% و20%).",
+          "source_ids": [
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "claim_ar": "برنامج ITIDA Gigs (3 شهور): المشاركون أنجزوا أكثر من 4,300 مهمة عمل حر بقيمة إجمالية تقارب 1.5 مليون دولار (رقم إجمالي لكل المجالات، ليس متوسط دخل فرد).",
+          "source_ids": [
+            "s21"
+          ]
+        },
+        {
+          "claim_ar": "وزارة الاتصالات: أكثر من 29,000 متدرب من مبادرات «أجيال مصر الرقمية» حصلوا على أعمال عبر منصات العمل الحر (رقم إجمالي، لا يحدد الدخل).",
+          "source_ids": [
+            "s23"
+          ]
+        }
       ],
-      "warnings_ar": [
-        "ما توعدش عميل بعدد متابعين أو مبيعات معين.",
-        "ما تشتريش متابعين أو لايكات وهمية، دي بتبوّظ الصفحة."
+      "first_gig_checklist_ar": [
+        "اطلب من صاحب الصفحة إذنًا مكتوبًا قبل عرض أرقامها في معرض أعمالك",
+        "لا تطلب كلمة سر الصفحة؛ اطلب صلاحية محرر أو مدير من إعدادات المنصة",
+        "اكتب في العرض عدد المنشورات أسبوعيًا ومن يدفع ميزانية الإعلانات",
+        "قدّم تقريرًا مختصرًا في نهاية كل أسبوع",
+        "اتفق على الدفع عبر منصة العمل الحر أو بعقد مكتوب لو العميل محلي"
       ],
       "source_ids": [
-        "s7",
-        "s3"
+        "s46",
+        "s22",
+        "s24",
+        "s50"
       ]
     },
     {
-      "id": "customer-support",
-      "name_ar": "خدمة عملاء أونلاين",
-      "summary_ar": "الرد على العملاء بالشات أو الإيميل أو التليفون لمتاجر أونلاين وشركات.",
-      "good_for_ar": "اللي صبور وبيعرف يتكلم بهدوء، وبيكتب ردود واضحة.",
+      "id": "customer-support-chat",
+      "name_ar": "خدمة العملاء بالشات والبريد",
+      "summary_ar": "الرد على استفسارات العملاء كتابةً، متابعة الطلبات، وتحديث سجل العملاء. «خدمة العملاء» و«مساعد افتراضي» مهارات مدرجة في تصنيف «دعم، مساعدة وإدخال بيانات» على مستقل.",
       "skills": [
         {
-          "name_ar": "كتابة ردود مهذبة وواضحة وقصيرة",
-          "level": "core"
+          "name_ar": "كتابة ردود مهذبة وواضحة بالعربية والإنجليزية",
+          "level": "basic"
         },
         {
-          "name_ar": "تهدئة العميل الزعلان وحل المشكلة خطوة خطوة",
-          "level": "core"
+          "name_ar": "سرعة الكتابة واستخدام قوالب الردود",
+          "level": "basic"
         },
         {
-          "name_ar": "إنجليزي للمحادثة لو هتشتغل مع شركات برا",
-          "level": "core"
+          "name_ar": "التعامل مع العميل الغاضب وتصعيد المشكلات",
+          "level": "intermediate"
         },
         {
-          "name_ar": "فهم فكرة أنظمة التذاكر والشات (زي Zendesk و Freshdesk)",
-          "level": "core"
-        },
-        {
-          "name_ar": "تسجيل المشاكل في Google Sheets بشكل مرتب",
-          "level": "core"
-        },
-        {
-          "name_ar": "كتابة سريعة",
-          "level": "core"
+          "name_ar": "أساسيات أنظمة إدارة علاقات العملاء (CRM) وجداول المتابعة",
+          "level": "intermediate"
         }
       ],
       "starter_projects": [
         {
-          "title_ar": "مكتبة ردود جاهزة",
-          "brief_ar": "اكتب 20 رد جاهز لأكتر أسئلة متجر أونلاين (الشحن، الاسترجاع، المقاسات، التأخير).",
-          "deliverable_ar": "ملف فيه السؤال والرد، بالعربي (وبالإنجليزي لو تقدر).",
-          "hours": null
+          "title_ar": "دليل ردود جاهزة لمتجر إلكتروني",
+          "deliverable_ar": "ملف فيه 25 سؤالًا شائعًا وردودها",
+          "hours": 5
         },
         {
-          "title_ar": "مكالمة تمثيلية",
-          "brief_ar": "سجّل مكالمة تمثيل مع صاحبك هو العميل الزعلان وإنت بترد، وبعدين قيّم نفسك.",
-          "deliverable_ar": "التسجيل (بموافقة صاحبك) + تقييم مكتوب: عملت إيه كويس وإيه هتحسنه.",
-          "hours": null
+          "title_ar": "محاكاة محادثات صعبة",
+          "deliverable_ar": "5 محادثات مكتوبة مع تحليل قصير لكل رد",
+          "hours": 3
         },
         {
-          "title_ar": "صفحة أسئلة شائعة",
-          "brief_ar": "اعمل صفحة أسئلة شائعة لمحل أو صفحة في منطقتك.",
-          "deliverable_ar": "ملف أو صفحة فيها من 10 لـ15 سؤال وجواب.",
-          "hours": null
+          "title_ar": "جدول متابعة طلبات",
+          "deliverable_ar": "Google Sheet بحالة كل طلب وتنبيه للمتأخر",
+          "hours": 3
         }
       ],
       "where_to_find_work": [
         {
-          "name": "شركات الكول سنتر وخدمة العملاء في مصر (فيه شغل أونلاين من البيت)",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "مستقل (Mostaql)",
+          "url": "https://mostaql.com/",
+          "notes_ar": "منصة مشاريع عربية: أقل ميزانية مشروع 25$، والعمولة تُخصم من المستقل ونسبتها حسب نوع العضوية (أمثلة الموقع: 15% و20%). الأرباح تُعلَّق 14 يوم عمل، السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s7",
+            "s8",
+            "s9"
+          ]
         },
         {
-          "name": "المتاجر الأونلاين الصغيرة اللي محتاجة حد يرد على الرسايل",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "Upwork",
+          "url": "https://www.upwork.com/",
+          "notes_ar": "رسوم المستقل من 0% إلى 15% حسب العقد وتظهر قبل التقديم. التقديم بـ Connects سعر الواحد 0.15$ والعضوية الأساسية تعطي 10 شهريًا. خيار Direct to Wallet يذكر لمصر محافظ Vodafone Cash وOrange Cash وEtisalat Cash ومحافظ ميزة، لكن الإتاحة تختلف حسب أهلية الحساب، والرسوم تظهر قبل التأكيد.",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ]
         },
         {
-          "name": "LinkedIn Jobs و Upwork",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "أريد (Ureed.com)",
+          "url": "https://ureed.com/",
+          "notes_ar": "منصة عربية للمستقلين، رسوم خدمة 20% على كل معاملة.",
+          "source_ids": [
+            "s14"
+          ]
         }
       ],
-      "pay_evidence": [],
-      "first_gig_checklist_ar": [
-        "عندي مكتبة ردود جاهزة كمثال",
-        "جربت مكالمة تمثيلية وقيّمت نفسي",
-        "عندي نت ثابت ومكان هادي لو الشغل من البيت"
+      "pay_evidence": [
+        {
+          "claim_ar": "أقل ميزانية لمشروع على مستقل 25$، وتُخصم منها عمولة المستقل حسب العضوية (أمثلة الموقع: 15% و20%).",
+          "source_ids": [
+            "s7",
+            "s8"
+          ]
+        }
       ],
-      "warnings_ar": [
-        "أي شركة تطلب منك فلوس «تدريب» أو «تأمين» قبل ما تشتغل: اسأل كويس قبل ما تدفع أي حاجة."
+      "first_gig_checklist_ar": [
+        "حدّد ساعات توفرك بوضوح لأن الدعم يحتاج التزامًا بمواعيد",
+        "اقرأ شروط الإقامة في الإعلان (بعض المشاريع تشترط التواجد في بلد العميل)",
+        "لا تستخدم رقمك الشخصي إلا لو اتفقت على ذلك؛ اطلب حسابًا من العميل",
+        "احفظ أي بيانات عملاء داخل أدوات العميل فقط ولا تنقلها لجهازك",
+        "اطلب تقييمًا مكتوبًا بعد أول أسبوع عمل"
       ],
       "source_ids": [
-        "s8",
-        "s3",
-        "s9"
+        "s50",
+        "s46"
       ]
     },
     {
-      "id": "basic-web",
-      "name_ar": "مواقع ويب بسيطة",
-      "summary_ar": "عمل صفحات هبوط ومواقع تعريفية بسيطة للمحلات والعيادات والأشخاص.",
-      "good_for_ar": "اللي بيحب يجرب ويصلّح لحد ما الحاجة تشتغل.",
+      "id": "wordpress-basic",
+      "name_ar": "مواقع ووردبريس الأساسية",
+      "summary_ar": "إنشاء موقع تعريفي بسيط أو صفحة هبوط بووردبريس بدون برمجة: تثبيت قالب، إضافة صفحات، نماذج تواصل. «إنشاء موقع ووردبريس» تصنيف موجود على خمسات، وتطوير الويب مسار في برامج الدولة.",
       "skills": [
         {
-          "name_ar": "HTML و CSS",
-          "level": "core"
+          "name_ar": "لوحة تحكم ووردبريس والفرق بين المقالات والصفحات",
+          "level": "basic"
         },
         {
-          "name_ar": "تصميم بيشتغل على الموبايل (Responsive)",
-          "level": "core"
+          "name_ar": "تثبيت القوالب والإضافات",
+          "level": "basic"
         },
         {
-          "name_ar": "اتجاه الصفحة من اليمين للشمال (RTL) للمواقع العربي",
-          "level": "core"
+          "name_ar": "محرر المكوّنات (Block Editor) والقوالب الجاهزة",
+          "level": "basic"
         },
         {
-          "name_ar": "أساسيات JavaScript",
-          "level": "core"
+          "name_ar": "النطاق والاستضافة والنسخ الاحتياطي",
+          "level": "intermediate"
         },
         {
-          "name_ar": "WordPress: تركيب قالب وعمل صفحات",
-          "level": "core"
-        },
-        {
-          "name_ar": "نشر موقع ببلاش على GitHub Pages",
-          "level": "core"
+          "name_ar": "تحسين السرعة وأساسيات SEO",
+          "level": "intermediate"
         }
       ],
       "starter_projects": [
         {
-          "title_ar": "صفحة هبوط لمحل",
-          "brief_ar": "صفحة واحدة لمحل فيها مين هو، وبيبيع إيه، والعنوان، وزرار واتساب.",
-          "deliverable_ar": "لينك منشور شغال + صورة من الموبايل.",
-          "hours": null
+          "title_ar": "موقع تعريفي من 4 صفحات لنشاط محلي",
+          "deliverable_ar": "موقع تجريبي (WordPress Playground أو استضافة مجانية) + فيديو جولة",
+          "hours": 10
         },
         {
-          "title_ar": "موقع البورتفوليو بتاعك",
-          "brief_ar": "موقع صغير فيه شغلك وطريقة التواصل معاك، منشور على GitHub Pages.",
-          "deliverable_ar": "لينك شغال.",
-          "hours": null
+          "title_ar": "صفحة هبوط لدورة تدريبية",
+          "deliverable_ar": "صفحة واحدة بنموذج تسجيل",
+          "hours": 5
         },
         {
-          "title_ar": "موقع WordPress تعريفي",
-          "brief_ar": "موقع لعيادة أو مكتب (وهمي ومكتوب إنه وهمي) فيه 4 صفحات.",
-          "deliverable_ar": "لينك أو صور للصفحات + شرح إنت عملت إيه.",
-          "hours": null
+          "title_ar": "دليل تسليم للعميل",
+          "deliverable_ar": "PDF يشرح للعميل تعديل المحتوى بنفسه",
+          "hours": 2
         }
       ],
       "where_to_find_work": [
         {
-          "name": "محلات وعيادات في منطقتك من غير موقع",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "خمسات (Khamsat)",
+          "url": "https://khamsat.com/",
+          "notes_ar": "سوق خدمات عربي: الخدمة تبدأ من 5$ والعمولة 1$ عن كل 5$ تُقتطع من البائع. الأرباح تُعلَّق 14 يوم عمل، ثم السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s10",
+            "s11"
+          ]
         },
         {
-          "name": "مستقل وخمسات",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "مستقل (Mostaql)",
+          "url": "https://mostaql.com/",
+          "notes_ar": "منصة مشاريع عربية: أقل ميزانية مشروع 25$، والعمولة تُخصم من المستقل ونسبتها حسب نوع العضوية (أمثلة الموقع: 15% و20%). الأرباح تُعلَّق 14 يوم عمل، السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s7",
+            "s8",
+            "s9"
+          ]
         },
         {
-          "name": "Upwork (محتاج إنجليزي)",
-          "url": null,
-          "notes_ar": "",
-          "source_ids": []
+          "name": "Fiverr",
+          "url": "https://www.fiverr.com/",
+          "notes_ar": "المستقل يحصل على 80% من قيمة الطلب، والأموال تمر بفترة تصفية 14 يومًا. السحب: PayPal بدون رسوم (حد أدنى 1$)، تحويل بنكي عبر Payoneer برسوم 1$ (حد أدنى 20$)، أو حساب Payoneer برسوم 3$ (حد أدنى 10$). تحويل رصيد Payoneer إلى حساب بنكي مع تحويل عملة يكلّف بين 1.2% و4% حسب الدولة.",
+          "source_ids": [
+            "s4",
+            "s5",
+            "s6",
+            "s19"
+          ]
+        },
+        {
+          "name": "Upwork",
+          "url": "https://www.upwork.com/",
+          "notes_ar": "رسوم المستقل من 0% إلى 15% حسب العقد وتظهر قبل التقديم. التقديم بـ Connects سعر الواحد 0.15$ والعضوية الأساسية تعطي 10 شهريًا. خيار Direct to Wallet يذكر لمصر محافظ Vodafone Cash وOrange Cash وEtisalat Cash ومحافظ ميزة، لكن الإتاحة تختلف حسب أهلية الحساب، والرسوم تظهر قبل التأكيد.",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "name": "Freelancer.com",
+          "url": "https://www.freelancer.com/",
+          "notes_ar": "رسوم المستقل 10% أو 5$ أيهما أكبر في مشاريع السعر الثابت، و10% في المشاريع بالساعة.",
+          "source_ids": [
+            "s12"
+          ]
         }
       ],
-      "pay_evidence": [],
-      "first_gig_checklist_ar": [
-        "عندي موقع منشور بلينك شغال",
-        "الموقع بيظهر كويس على الموبايل",
-        "أعرف أكتب للعميل هعمل إيه بالظبط وهسلّم إمتى قبل ما أبدأ"
+      "pay_evidence": [
+        {
+          "claim_ar": "على خمسات تُعرض الخدمات بأسعار تبدأ من 5$ وتُقتطع عمولة 1$ عن كل 5$ (سعر بداية وليس متوسط دخل).",
+          "source_ids": [
+            "s10"
+          ]
+        },
+        {
+          "claim_ar": "أقل ميزانية لمشروع على مستقل 25$، وتُخصم منها عمولة المستقل حسب العضوية (أمثلة الموقع: 15% و20%).",
+          "source_ids": [
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "claim_ar": "برنامج ITIDA Gigs (3 شهور): المشاركون أنجزوا أكثر من 4,300 مهمة عمل حر بقيمة إجمالية تقارب 1.5 مليون دولار (رقم إجمالي لكل المجالات، ليس متوسط دخل فرد).",
+          "source_ids": [
+            "s21"
+          ]
+        }
       ],
-      "warnings_ar": [
-        "ما تاخدش باسوردات العميل على الشات؛ خليه يضيفك كمستخدم بصلاحيات.",
-        "اتفق على مين بيدفع الدومين والاستضافة من الأول."
+      "first_gig_checklist_ar": [
+        "تدرّب على موقع تجريبي قبل أي عمل على موقع عميل",
+        "خذ نسخة احتياطية قبل أي تعديل على موقع عميل",
+        "لا تطلب كلمة سر العميل في الشات؛ اطلب إنشاء حساب مستخدم لك بصلاحية محددة",
+        "وضّح من يدفع الاستضافة والنطاق والإضافات المدفوعة",
+        "سلّم دليل استخدام قصير مع الموقع"
       ],
       "source_ids": [
-        "s10",
-        "s11",
-        "s12",
-        "s9"
+        "s47",
+        "s22",
+        "s24",
+        "s49"
+      ]
+    },
+    {
+      "id": "video-editing",
+      "name_ar": "مونتاج الفيديو القصير",
+      "summary_ar": "مونتاج فيديوهات قصيرة (ريلز وتيك توك) وترجمة نصية على الفيديو، ويمكن البدء من الموبايل. «مونتاج فيديوهات قصيرة» من الخدمات الشائعة على خمسات و«مونتاج فيديو» مهارة على مستقل.",
+      "skills": [
+        {
+          "name_ar": "قص ودمج اللقطات وضبط الصوت",
+          "level": "basic"
+        },
+        {
+          "name_ar": "إضافة نصوص وترجمة على الفيديو",
+          "level": "basic"
+        },
+        {
+          "name_ar": "مقاسات المنصات (عمودي/أفقي)",
+          "level": "basic"
+        },
+        {
+          "name_ar": "تصحيح الألوان والانتقالات",
+          "level": "intermediate"
+        },
+        {
+          "name_ar": "كتابة سكريبت قصير وهيكل أول 3 ثوانٍ",
+          "level": "intermediate"
+        }
+      ],
+      "starter_projects": [
+        {
+          "title_ar": "3 ريلز لنشاط محلي من لقطات موبايل",
+          "deliverable_ar": "3 فيديوهات عمودية مع ترجمة نصية",
+          "hours": 6
+        },
+        {
+          "title_ar": "تحويل محاضرة طويلة لمقاطع قصيرة",
+          "deliverable_ar": "5 مقاطع أقل من دقيقة",
+          "hours": 5
+        },
+        {
+          "title_ar": "فيديو قبل/بعد",
+          "deliverable_ar": "مقطع يعرض الخام والنسخة النهائية",
+          "hours": 2
+        }
+      ],
+      "where_to_find_work": [
+        {
+          "name": "خمسات (Khamsat)",
+          "url": "https://khamsat.com/",
+          "notes_ar": "سوق خدمات عربي: الخدمة تبدأ من 5$ والعمولة 1$ عن كل 5$ تُقتطع من البائع. الأرباح تُعلَّق 14 يوم عمل، ثم السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s10",
+            "s11"
+          ]
+        },
+        {
+          "name": "مستقل (Mostaql)",
+          "url": "https://mostaql.com/",
+          "notes_ar": "منصة مشاريع عربية: أقل ميزانية مشروع 25$، والعمولة تُخصم من المستقل ونسبتها حسب نوع العضوية (أمثلة الموقع: 15% و20%). الأرباح تُعلَّق 14 يوم عمل، السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s7",
+            "s8",
+            "s9"
+          ]
+        },
+        {
+          "name": "Fiverr",
+          "url": "https://www.fiverr.com/",
+          "notes_ar": "المستقل يحصل على 80% من قيمة الطلب، والأموال تمر بفترة تصفية 14 يومًا. السحب: PayPal بدون رسوم (حد أدنى 1$)، تحويل بنكي عبر Payoneer برسوم 1$ (حد أدنى 20$)، أو حساب Payoneer برسوم 3$ (حد أدنى 10$). تحويل رصيد Payoneer إلى حساب بنكي مع تحويل عملة يكلّف بين 1.2% و4% حسب الدولة.",
+          "source_ids": [
+            "s4",
+            "s5",
+            "s6",
+            "s19"
+          ]
+        },
+        {
+          "name": "Upwork",
+          "url": "https://www.upwork.com/",
+          "notes_ar": "رسوم المستقل من 0% إلى 15% حسب العقد وتظهر قبل التقديم. التقديم بـ Connects سعر الواحد 0.15$ والعضوية الأساسية تعطي 10 شهريًا. خيار Direct to Wallet يذكر لمصر محافظ Vodafone Cash وOrange Cash وEtisalat Cash ومحافظ ميزة، لكن الإتاحة تختلف حسب أهلية الحساب، والرسوم تظهر قبل التأكيد.",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "pay_evidence": [
+        {
+          "claim_ar": "على خمسات تُعرض الخدمات بأسعار تبدأ من 5$ وتُقتطع عمولة 1$ عن كل 5$ (سعر بداية وليس متوسط دخل).",
+          "source_ids": [
+            "s10"
+          ]
+        },
+        {
+          "claim_ar": "أقل ميزانية لمشروع على مستقل 25$، وتُخصم منها عمولة المستقل حسب العضوية (أمثلة الموقع: 15% و20%).",
+          "source_ids": [
+            "s7",
+            "s8"
+          ]
+        }
+      ],
+      "first_gig_checklist_ar": [
+        "استخدم موسيقى ومقاطع مسموح باستخدامها فقط",
+        "اتفق على عدد التعديلات وصيغة التسليم ومقاس الفيديو",
+        "أرسل نسخة معاينة بعلامة مائية قبل التسليم النهائي لو العميل خارج المنصة",
+        "احتفظ بملفات المشروع حتى يؤكد العميل الاستلام",
+        "اطلب تقييمًا داخل المنصة"
+      ],
+      "source_ids": [
+        "s48",
+        "s49",
+        "s50"
+      ]
+    },
+    {
+      "id": "arabic-content-translation",
+      "name_ar": "كتابة المحتوى العربي والترجمة",
+      "summary_ar": "كتابة مقالات ومنشورات ووصف منتجات بالعربية، وترجمة بين العربية والإنجليزية، وتدقيق لغوي. «كتابة وترجمة» تصنيف رئيسي على خمسات ومستقل، ومنصات تدريب الذكاء الاصطناعي تطلب كتّابًا باللهجة المصرية.",
+      "skills": [
+        {
+          "name_ar": "إملاء وقواعد عربية سليمة",
+          "level": "basic"
+        },
+        {
+          "name_ar": "الكتابة بالفصحى وبالعامية المصرية حسب الجمهور",
+          "level": "basic"
+        },
+        {
+          "name_ar": "ترجمة عامة عربي ↔ إنجليزي",
+          "level": "intermediate"
+        },
+        {
+          "name_ar": "البحث والتحقق من المعلومات قبل الكتابة",
+          "level": "intermediate"
+        },
+        {
+          "name_ar": "أساسيات كتابة المحتوى لمحركات البحث",
+          "level": "intermediate"
+        }
+      ],
+      "starter_projects": [
+        {
+          "title_ar": "3 مقالات قصيرة عن مجال تعرفه",
+          "deliverable_ar": "3 مقالات 500 كلمة بمصادرها",
+          "hours": 6
+        },
+        {
+          "title_ar": "ترجمة صفحة «من نحن» لشركة",
+          "deliverable_ar": "النص الأصلي والمترجم جنبًا إلى جنب",
+          "hours": 3
+        },
+        {
+          "title_ar": "وصف 10 منتجات لمتجر",
+          "deliverable_ar": "ملف وصف منتجات جاهز للنشر",
+          "hours": 4
+        }
+      ],
+      "where_to_find_work": [
+        {
+          "name": "خمسات (Khamsat)",
+          "url": "https://khamsat.com/",
+          "notes_ar": "سوق خدمات عربي: الخدمة تبدأ من 5$ والعمولة 1$ عن كل 5$ تُقتطع من البائع. الأرباح تُعلَّق 14 يوم عمل، ثم السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s10",
+            "s11"
+          ]
+        },
+        {
+          "name": "مستقل (Mostaql)",
+          "url": "https://mostaql.com/",
+          "notes_ar": "منصة مشاريع عربية: أقل ميزانية مشروع 25$، والعمولة تُخصم من المستقل ونسبتها حسب نوع العضوية (أمثلة الموقع: 15% و20%). الأرباح تُعلَّق 14 يوم عمل، السحب عبر باي بال من 25$ أو حوالة بنكية متاحة لمصر من 250$.",
+          "source_ids": [
+            "s7",
+            "s8",
+            "s9"
+          ]
+        },
+        {
+          "name": "أريد (Ureed.com)",
+          "url": "https://ureed.com/",
+          "notes_ar": "منصة عربية للمستقلين، رسوم خدمة 20% على كل معاملة.",
+          "source_ids": [
+            "s14"
+          ]
+        },
+        {
+          "name": "Upwork",
+          "url": "https://www.upwork.com/",
+          "notes_ar": "رسوم المستقل من 0% إلى 15% حسب العقد وتظهر قبل التقديم. التقديم بـ Connects سعر الواحد 0.15$ والعضوية الأساسية تعطي 10 شهريًا. خيار Direct to Wallet يذكر لمصر محافظ Vodafone Cash وOrange Cash وEtisalat Cash ومحافظ ميزة، لكن الإتاحة تختلف حسب أهلية الحساب، والرسوم تظهر قبل التأكيد.",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "name": "Outlier",
+          "url": "https://outlier.ai/",
+          "notes_ar": "مصر ضمن الدول المسموح العمل منها. الدفع أسبوعيًا عبر PayPal أو Airtm أو تحويل ACH.",
+          "source_ids": [
+            "s16",
+            "s17",
+            "s52"
+          ]
+        }
+      ],
+      "pay_evidence": [
+        {
+          "claim_ar": "Outlier: متوسط أجر العمل الأساسي لكتّاب العربية المصرية 7.50$ في الساعة، ويختلف حسب الخبرة والمشروع.",
+          "source_ids": [
+            "s16"
+          ]
+        },
+        {
+          "claim_ar": "على خمسات تُعرض الخدمات بأسعار تبدأ من 5$ وتُقتطع عمولة 1$ عن كل 5$ (سعر بداية وليس متوسط دخل).",
+          "source_ids": [
+            "s10"
+          ]
+        },
+        {
+          "claim_ar": "أقل ميزانية لمشروع على مستقل 25$، وتُخصم منها عمولة المستقل حسب العضوية (أمثلة الموقع: 15% و20%).",
+          "source_ids": [
+            "s7",
+            "s8"
+          ]
+        }
+      ],
+      "first_gig_checklist_ar": [
+        "لا تنسخ من الإنترنت؛ كل نماذج أعمالك يجب أن تكون من كتابتك",
+        "لا تستخدم أدوات الذكاء الاصطناعي في مهام تمنع ذلك صراحة",
+        "اتفق على عدد الكلمات والموعد وعدد التعديلات",
+        "راجع النص مرتين قبل التسليم",
+        "اطلب تقييمًا داخل المنصة"
+      ],
+      "source_ids": [
+        "s49",
+        "s50",
+        "s16"
+      ]
+    },
+    {
+      "id": "ai-data-annotation",
+      "name_ar": "وسم البيانات وتقييم ردود الذكاء الاصطناعي",
+      "summary_ar": "تقييم ردود نماذج الذكاء الاصطناعي، وسم الصور والنصوص، ومراجعة الجودة باللغة العربية. يعتمد على الدقة واتباع الإرشادات أكثر من الخبرة التقنية، وتوجد إعلانات مفتوحة لمصر بأجر بالساعة على منصات دولية.",
+      "skills": [
+        {
+          "name_ar": "قراءة إرشادات طويلة والالتزام بها",
+          "level": "basic"
+        },
+        {
+          "name_ar": "الدقة والانتباه للتفاصيل",
+          "level": "basic"
+        },
+        {
+          "name_ar": "إنجليزية قراءة وكتابة جيدة",
+          "level": "basic"
+        },
+        {
+          "name_ar": "البحث والتحقق من صحة المعلومات",
+          "level": "intermediate"
+        },
+        {
+          "name_ar": "كتابة تبرير مختصر لكل تقييم",
+          "level": "intermediate"
+        }
+      ],
+      "starter_projects": [
+        {
+          "title_ar": "مقارنة ردّين لنموذج ذكاء اصطناعي",
+          "deliverable_ar": "10 مقارنات مع تبرير مكتوب لكل اختيار",
+          "hours": 3
+        },
+        {
+          "title_ar": "وسم مجموعة صور صغيرة",
+          "deliverable_ar": "جدول وسوم لـ 50 صورة مع دليل الوسم المستخدم",
+          "hours": 3
+        },
+        {
+          "title_ar": "التحقق من حقائق نص عربي",
+          "deliverable_ar": "تقرير يحدد الجمل الخاطئة ومصدر التصحيح",
+          "hours": 2
+        }
+      ],
+      "where_to_find_work": [
+        {
+          "name": "TELUS Digital AI Community",
+          "url": "https://www.telusinternational.ai/",
+          "notes_ar": "إعلان وظيفة مقيّم جودة بالعربية (مصر): عمل حر عن بعد، 10–20 ساعة أسبوعيًا، يشترط الإقامة في مصر آخر 5 سنوات متصلة وإجادة العربية والإنجليزية. الإعلان قد يُغلق في أي وقت.",
+          "source_ids": [
+            "s15"
+          ]
+        },
+        {
+          "name": "Outlier",
+          "url": "https://outlier.ai/",
+          "notes_ar": "مصر ضمن الدول المسموح العمل منها. الدفع أسبوعيًا عبر PayPal أو Airtm أو تحويل ACH.",
+          "source_ids": [
+            "s16",
+            "s17",
+            "s52"
+          ]
+        },
+        {
+          "name": "CrowdGen by Appen",
+          "url": "https://crowdgen.com/",
+          "notes_ar": "إعلان منشور في 2025 لمشروع وسم بيانات للمقيمين في مصر يتطلب إنجليزية جيدة وحتى 20 ساعة أسبوعيًا، والسحب عبر PayPal أو Payoneer أو Airtm وغيرها.",
+          "source_ids": [
+            "s18"
+          ]
+        },
+        {
+          "name": "Mindrift (Toloka سابقًا)",
+          "url": "https://mindrift.toloka.ai/",
+          "notes_ar": "مهام تقييم ووسم بيانات؛ الدفع عبر Payoneer أو Tipalti (PayPal) مرتين شهريًا. تحقّق من شروط الأهلية لكل مشروع.",
+          "source_ids": [
+            "s53"
+          ]
+        }
+      ],
+      "pay_evidence": [
+        {
+          "claim_ar": "TELUS Digital: إعلان مقيّم جودة بالعربية (مصر) بأجر 8$ في الساعة، والدفع على المهام المنجزة.",
+          "source_ids": [
+            "s15"
+          ]
+        },
+        {
+          "claim_ar": "Outlier: متوسط 7.50$ في الساعة لكتّاب العربية المصرية في العمل الأساسي.",
+          "source_ids": [
+            "s16"
+          ]
+        },
+        {
+          "claim_ar": "CrowdGen by Appen: إعلان (2025) لمشروع وسم بيانات للمقيمين في مصر بأجر 2$ في الساعة.",
+          "source_ids": [
+            "s18"
+          ]
+        }
+      ],
+      "first_gig_checklist_ar": [
+        "قدّم فقط من صفحات الشركة الرسمية، ولا تدفع أي رسوم لأي وسيط مقابل «قبولك»",
+        "جهّز سيرة ذاتية بالإنجليزية وحساب LinkedIn لأن بعض المنصات تطلبهما",
+        "ذاكر دليل الاختبار قبل اختبار التأهيل لأن الفرصة قد لا تتكرر",
+        "افتح وسيلة استلام مدعومة (PayPal أو Payoneer أو Airtm حسب المنصة) بنفسك",
+        "التزم بمنع مشاركة بيانات المهام مع أي شخص"
+      ],
+      "source_ids": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s52",
+        "s53"
       ]
     }
-  ]
+  ],
+  "note_ar": "المحتوى من تيم البحث في hatrix-team (فرع awel-shoghlana-research، commit 8a0c0a1، ملف docs/awel-shoghlana/library/fields.json). كل رقم عن الفلوس معاه مصدر وتاريخ قراية. ملاحظات الفحص الآلي للينكات اتضافت هنا في check_note_ar."
 }

@@ -145,7 +145,8 @@ export function validateFieldsJson(input: unknown): string[] {
       if (!isRecord(w) || !isStr(w.name)) return err(q, "missing name");
       if (w.url !== null && w.url !== undefined && w.url !== "" && !(isStr(w.url) && HTTP_RE.test(w.url))) err(q, "url must start with http(s)://");
       checkRefs(q, w.source_ids ?? [], false);
-      if (isStr(w.notes_ar) && DIGIT_RE.test(w.notes_ar)) err(q, "number without a source in notes_ar (move it to pay_evidence)");
+      const hasSource = Array.isArray(w.source_ids) && w.source_ids.length > 0;
+      if (isStr(w.notes_ar) && DIGIT_RE.test(w.notes_ar) && !hasSource) err(q, "number without a source in notes_ar");
     });
 
     if (!Array.isArray(f.pay_evidence)) err(p, "pay_evidence must be an array (may be empty)");

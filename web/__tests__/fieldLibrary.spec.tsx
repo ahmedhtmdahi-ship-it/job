@@ -31,6 +31,14 @@ describe("field library schema v1", () => {
     expect(() => parseFieldsJson(bad)).toThrow(InvalidLibraryError);
   });
 
+  it("allows numbers in a where-to-find-work note only when that entry has a source", () => {
+    const d = clone(defaultData) as Record<string, any>;
+    d.fields[0].where_to_find_work = [{ name: "منصة", notes_ar: "عمولة 20%", source_ids: [] }];
+    expect(validateFieldsJson(d).some((p) => p.includes("number without a source in notes_ar"))).toBe(true);
+    d.fields[0].where_to_find_work[0].source_ids = [d.sources[0].id];
+    expect(validateFieldsJson(d)).toEqual([]);
+  });
+
   it("rejects non-object and wrong version input", () => {
     expect(validateFieldsJson(null)).toEqual(["root: not a JSON object"]);
     expect(validateFieldsJson({ ...clone(defaultData), version: 2 })).toContain("version: must be 1");
@@ -69,7 +77,8 @@ describe("FieldLibraryView", () => {
     const section = container.querySelector("section")!;
     expect(section.getAttribute("dir")).toBe("rtl");
     for (const f of lib.fields) expect(screen.getByTestId(`field-${f.id}`)).toBeTruthy();
-    expect(screen.getAllByText(/اتقرا \d{4}-\d{2}-\d{2}/).length).toBeGreaterThan(0);
+    expect(container.querySelectorAll("bdi").length).toBeGreaterThan(0);
+    expect(container.querySelector("bdi")!.textContent).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     const first = lib.sources[0];
     const links = screen.getAllByRole("link", { name: first.title });
     expect(links[0].getAttribute("href")).toBe(first.url);

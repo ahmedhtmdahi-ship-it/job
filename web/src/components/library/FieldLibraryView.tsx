@@ -1,5 +1,11 @@
 import type { FieldLibrary, LibrarySource } from "@/lib/library";
 
+function hoursAr(n: number): string {
+  if (n === 1) return "ساعة";
+  if (n === 2) return "ساعتين";
+  return `${n} ${n >= 3 && n <= 10 ? "ساعات" : "ساعة"}`;
+}
+
 function SourceLink({ source }: { source: LibrarySource }) {
   return (
     <span>
@@ -11,7 +17,9 @@ function SourceLink({ source }: { source: LibrarySource }) {
       >
         {source.title}
       </a>{" "}
-      <span className="text-muted-foreground text-sm">(اتقرا {source.read_date})</span>
+      <span className="text-muted-foreground text-sm">
+        (اتقرا <bdi dir="ltr">{source.read_date}</bdi>)
+      </span>
       {source.check_note_ar ? (
         <span className="text-muted-foreground text-sm"> — {source.check_note_ar}</span>
       ) : null}
@@ -68,7 +76,7 @@ export default function FieldLibraryView({ library }: { library: FieldLibrary })
                   <strong>{p.title}</strong>
                   {p.brief ? <p>{p.brief}</p> : null}
                   <p className="text-muted-foreground">تسلّم إيه: {p.deliverable}</p>
-                  {p.hours ? <p className="text-muted-foreground text-sm">وقت تقريبي من المصدر: {p.hours} ساعة</p> : null}
+                  {p.hours ? <p className="text-muted-foreground text-sm">تقدير الوقت (من تيم البحث، مش مقاس): {hoursAr(p.hours)}</p> : null}
                 </li>
               ))}
             </ul>
