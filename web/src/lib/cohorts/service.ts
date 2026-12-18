@@ -26,12 +26,14 @@ export function newInviteCode(): string {
 
 export async function createCohort(
   ownerUserId: string,
-  input: { institutionId?: string; institutionName?: string; cohortName: string; graduationDate: string },
+  input: { institutionId?: string; institutionName?: string; cohortName: string; startDate: string; graduationDate?: string | null },
 ) {
   // E1: read the email from the database, not the session, and deny by default.
   const owner = await db.user.findUnique({ where: { id: ownerUserId }, select: { email: true } });
   if (!canCreateInstitution(owner?.email)) throw new Error("forbidden");
-  if (!ISO.test(input.graduationDate)) throw new Error("badDate");
+  if (!ISO.test(input.startDate)) throw new Error("badDate");
+  const graduation = input.graduationDate ? input.graduationDate : null;
+  if (graduation && (!ISO.test(graduation) || graduation < input.startDate)) throw new Error("badDate");
   const name = input.cohortName.trim();
   if (!name) throw new Error("badName");
   let institutionId = input.institutionId;
@@ -49,7 +51,8 @@ export async function createCohort(
     data: {
       institutionId,
       name,
-      graduationDate: new Date(`${input.graduationDate}T00:00:00Z`),
+      startDate: new Date(`${input.startDate}T00:00:00Z`),
+      graduationDate: graduation ? new Date(`${graduation}T00:00:00Z`) : null,
       inviteCode: newInviteCode(),
     },
   });
@@ -81,7 +84,8 @@ export type CohortReport = {
   institutionId: string;
   cohortName: string;
   institutionName: string;
-  graduationDate: string;
+  startDate: string;
+  graduationDate: string | null;
   asOf: string;
   enrolled: number;
   payout: CohortPayout;
@@ -97,6 +101,7 @@ export async function cohortReport(ownerUserId: string, cohortId: string, asOf: 
     select: {
       id: true,
       name: true,
+      startDate: true,
       graduationDate: true,
       institutionId: true,
       institution: { select: { name: true } },
@@ -127,7 +132,8 @@ export async function cohortReport(ownerUserId: string, cohortId: string, asOf: 
     },
   });
   if (!cohort) throw new Error("notFound");
-  const graduation = toIsoDay(cohort.graduationDate)!;
+  // F1: every learner's 30/60/90-day window starts at the cohort start date.
+  const start = toIsoDay(cohort.startDate)!;
 
   const members = cohort.enrollments.map((e) => {
     const outcomes: OutcomeInput[] = e.user.proposals.map((p) => ({
@@ -143,7 +149,7 @@ export async function cohortReport(ownerUserId: string, cohortId: string, asOf: 
     return {
       enrollment: e,
       furthest: furthestStage(outcomes, asOf),
-      member: toCohortMember({ id: e.userId, enrolledAt: graduation, consent: e.consentCounted }, outcomes, asOf),
+      member: toCohortMember({ id: e.userId, enrolledAt: start, consent: e.consentCounted }, outcomes, asOf),
     };
   });
 
@@ -169,7 +175,8 @@ export async function cohortReport(ownerUserId: string, cohortId: string, asOf: 
     institutionId: cohort.institutionId,
     cohortName: cohort.name,
     institutionName: cohort.institution.name,
-    graduationDate: graduation,
+    startDate: start,
+    graduationDate: toIsoDay(cohort.graduationDate),
     asOf,
     enrolled: cohort.enrollments.length,
     payout,
@@ -209,7 +216,7 @@ export async function myCohorts(userId: string) {
         name: true,
         cohorts: {
           orderBy: { createdAt: "desc" },
-          select: { id: true, name: true, graduationDate: true, inviteCode: true, _count: { select: { enrollments: true } } },
+          select: { id: true, name: true, startDate: true, graduationDate: true, inviteCode: true, _count: { select: { enrollments: true } } },
         },
       },
     }),
@@ -219,7 +226,7 @@ export async function myCohorts(userId: string) {
       select: {
         consentCounted: true,
         consentNameSharing: true,
-        cohort: { select: { id: true, name: true, graduationDate: true, institution: { select: { name: true } } } },
+        cohort: { select: { id: true, name: true, startDate: true, graduationDate: true, institution: { select: { name: true } } } },
       },
     }),
   ]);
@@ -231,7 +238,8 @@ export async function myCohorts(userId: string) {
         institutionId: inst.id,
         institutionName: inst.name,
         name: c.name,
-        graduationDate: toIsoDay(c.graduationDate)!,
+        startDate: toIsoDay(c.startDate)!,
+        graduationDate: toIsoDay(c.graduationDate),
         inviteCode: c.inviteCode,
         enrolled: c._count.enrollments,
       })),
@@ -240,7 +248,8 @@ export async function myCohorts(userId: string) {
       cohortId: e.cohort.id,
       name: e.cohort.name,
       institutionName: e.cohort.institution.name,
-      graduationDate: toIsoDay(e.cohort.graduationDate)!,
+      startDate: toIsoDay(e.cohort.startDate)!,
+      graduationDate: toIsoDay(e.cohort.graduationDate),
       counted: e.consentCounted,
       shareName: e.consentNameSharing,
     })),
@@ -294,12 +303,13 @@ export function cohortReportCsv(report: CohortReport): string {
   const rows: Array<Array<string | number | null>> = [
     ["institution", report.institutionName],
     ["cohort", report.cohortName],
-    ["graduation_date", report.graduationDate],
+    ["start_date", report.startDate],
+    ["end_date", report.graduationDate],
     ["as_of", report.asOf],
     ["counted_learners", report.payout.size],
     ["note", "Counts only. Learners are counted only with their consent. Groups under 5 are suppressed. Payment amounts are never exported."],
     [],
-    ["window_days", "eligible", "verified_first_paid", "rate"],
+    ["window_days_from_start", "eligible", "verified_first_paid", "rate"],
   ];
   for (const [key, days] of [["d30", 30], ["d60", 60], ["d90", 90]] as const) {
     rows.push(

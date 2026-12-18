@@ -19,6 +19,7 @@ export default function CohortsHub({ data }: { data: Data }) {
   const [shareName, setShareName] = useState(false);
   const [instName, setInstName] = useState("");
   const [cohortName, setCohortName] = useState("");
+  const [startDate, setStartDate] = useState("");
   const [graduationDate, setGraduationDate] = useState("");
 
   const run = (action: () => Promise<{ ok: boolean; error: string | null }>, okKey: string) =>
@@ -76,7 +77,7 @@ export default function CohortsHub({ data }: { data: Data }) {
             {data.joined.map((j) => (
               <li key={j.cohortId} className="flex flex-wrap items-center justify-between gap-2 rounded border p-3">
                 <span>
-                  <strong>{j.name}</strong> — {j.institutionName} ({j.graduationDate}) · {t(j.counted ? "countedYes" : "countedNo")} · {t(j.shareName ? "nameYes" : "nameNo")}
+                  <strong>{j.name}</strong> — {j.institutionName} (<bdi dir="ltr">{j.startDate}</bdi>) · {t(j.counted ? "countedYes" : "countedNo")} · {t(j.shareName ? "nameYes" : "nameNo")}
                 </span>
                 <Button type="button" variant="outline" className="min-h-11" disabled={pending} onClick={() => run(() => leaveCohortAction(j.cohortId), "left")}>
                   {t("leave")}
@@ -92,7 +93,7 @@ export default function CohortsHub({ data }: { data: Data }) {
         className="space-y-3 rounded-lg border p-4"
         onSubmit={(e) => {
           e.preventDefault();
-          run(() => createCohortAction({ institutionName: instName, cohortName, graduationDate }), "created");
+          run(() => createCohortAction({ institutionName: instName, cohortName, startDate, graduationDate: graduationDate || null }), "created");
         }}
       >
         <h2 className="text-lg font-semibold">{t("institutionTitle")}</h2>
@@ -105,8 +106,13 @@ export default function CohortsHub({ data }: { data: Data }) {
           <input className={input} value={cohortName} onChange={(e) => setCohortName(e.target.value)} required maxLength={120} />
         </label>
         <div className="space-y-1">
+          <label htmlFor="cohort-start" className="block font-medium">{t("startDate")}</label>
+          <input id="cohort-start" type="date" className={input} value={startDate} onChange={(e) => setStartDate(e.target.value)} required aria-describedby="cohort-start-hint" />
+          <p id="cohort-start-hint" className="text-muted-foreground text-sm">{t("startHint")}</p>
+        </div>
+        <div className="space-y-1">
           <label htmlFor="cohort-graduation" className="block font-medium">{t("graduationDate")}</label>
-          <input id="cohort-graduation" type="date" className={input} value={graduationDate} onChange={(e) => setGraduationDate(e.target.value)} required aria-describedby="cohort-graduation-hint" />
+          <input id="cohort-graduation" type="date" className={input} value={graduationDate} min={startDate || undefined} onChange={(e) => setGraduationDate(e.target.value)} aria-describedby="cohort-graduation-hint" />
           <p id="cohort-graduation-hint" className="text-muted-foreground text-sm">{t("graduationHint")}</p>
         </div>
         <Button type="submit" disabled={pending} className="min-h-11">{t("create")}</Button>
@@ -122,7 +128,7 @@ export default function CohortsHub({ data }: { data: Data }) {
             {data.running.map((c) => (
               <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded border p-3">
                 <span>
-                  <strong>{c.name}</strong> — {c.institutionName} ({c.graduationDate}) · {c.enrolled} {t("enrolled")} ·{" "}
+                  <strong>{c.name}</strong> — {c.institutionName} (<bdi dir="ltr">{c.startDate}</bdi>) · {c.enrolled} {t("enrolled")} ·{" "}
                   {t("inviteCode")}: <code dir="ltr" className="font-mono">{c.inviteCode}</code>
                 </span>
                 <Link className="inline-flex min-h-11 items-center underline" href={`/dashboard/reports/cohort/${c.id}`}>

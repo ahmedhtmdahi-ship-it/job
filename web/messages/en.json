@@ -2013,6 +2013,8 @@
     "error_failed": "Not saved. Try again."
   },
   "cohorts": {
+    "startHint": "30, 60 and 90-day rates count from this day, so payments during training count.",
+    "startDate": "Cohort start date",
     "error_forbidden": "This account is not allowed to create cohorts. If you are an institution, ask the app owner to add your email.",
     "creatorOnly": "Creating cohorts is limited to institution accounts added by the app owner.",
     "funnelTitle": "How far they got (counted learners)",
@@ -2044,8 +2046,8 @@
     "institutionTitle": "I'm an institution: create a cohort",
     "institutionName": "Institution name",
     "cohortName": "Cohort name",
-    "graduationDate": "Training end date",
-    "graduationHint": "30, 60 and 90-day rates are counted from this date.",
+    "graduationDate": "Training end date (optional)",
+    "graduationHint": "For reference only. Counting starts from the start date.",
     "create": "Create cohort",
     "created": "Cohort created. Send the code to your learners.",
     "myRunning": "Cohorts I run",

@@ -14,7 +14,7 @@ import CohortsHub from "@/components/cohorts/CohortsHub";
 
 const data = {
   canCreate: true,
-  running: [{ id: "c1", institutionId: "i1", institutionName: "مركز", name: "دفعة 1", graduationDate: "2026-09-01", inviteCode: "ABCD234567", enrolled: 7 }],
+  running: [{ id: "c1", institutionId: "i1", institutionName: "مركز", name: "دفعة 1", startDate: "2026-09-01", graduationDate: null, inviteCode: "ABCD234567", enrolled: 7 }],
   joined: [],
 };
 

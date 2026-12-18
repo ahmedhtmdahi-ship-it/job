@@ -42,7 +42,7 @@ describe("cohort service", () => {
   it("E1: createCohort is refused for accounts not on the allowlist (email read from the DB)", async () => {
     vi.stubEnv("INSTITUTION_CREATOR_EMAILS", "boss@centre.test");
     mocks.db.user.findUnique.mockResolvedValue({ email: "learner@x.test" });
-    await expect(createCohort("u1", { institutionName: "X", cohortName: "A", graduationDate: "2026-09-01" })).rejects.toThrow("forbidden");
+    await expect(createCohort("u1", { institutionName: "X", cohortName: "A", startDate: "2026-09-01" })).rejects.toThrow("forbidden");
     expect(mocks.db.institution.create).not.toHaveBeenCalled();
     expect(mocks.db.user.findUnique).toHaveBeenCalledWith({ where: { id: "u1" }, select: { email: true } });
     vi.unstubAllEnvs();
@@ -53,7 +53,7 @@ describe("cohort service", () => {
     mocks.db.user.findUnique.mockResolvedValue({ email: "Boss@Centre.test" });
     mocks.db.institution.findFirst.mockResolvedValue({ id: "inst-existing" });
     mocks.db.cohort.create.mockResolvedValue({ id: "c1" });
-    await createCohort("u1", { institutionName: "مركز", cohortName: "A", graduationDate: "2026-09-01" });
+    await createCohort("u1", { institutionName: "مركز", cohortName: "A", startDate: "2026-09-01" });
     expect(mocks.db.institution.create).not.toHaveBeenCalled();
     expect(mocks.db.cohort.create.mock.calls[0][0].data.institutionId).toBe("inst-existing");
     vi.unstubAllEnvs();
@@ -63,9 +63,9 @@ describe("cohort service", () => {
     vi.stubEnv("INSTITUTION_CREATOR_EMAILS", "bob@x.test");
     mocks.db.user.findUnique.mockResolvedValue({ email: "bob@x.test" });
     mocks.db.institution.findFirst.mockResolvedValue(null);
-    await expect(createCohort("bob", { institutionId: "inst", cohortName: "A", graduationDate: "2026-09-01" })).rejects.toThrow("notFound");
+    await expect(createCohort("bob", { institutionId: "inst", cohortName: "A", startDate: "2026-09-01" })).rejects.toThrow("notFound");
     expect(mocks.db.institution.findFirst).toHaveBeenCalledWith({ where: { id: "inst", ownerUserId: "bob" } });
-    await expect(createCohort("bob", { institutionName: "X", cohortName: "A", graduationDate: "1/9/2026" })).rejects.toThrow("badDate");
+    await expect(createCohort("bob", { institutionName: "X", cohortName: "A", startDate: "1/9/2026" })).rejects.toThrow("badDate");
     vi.unstubAllEnvs();
   });
 
@@ -80,7 +80,7 @@ describe("cohort service", () => {
 
   it("cohortReport is owner-scoped and returns counts, never amounts", async () => {
     mocks.db.cohort.findFirst.mockResolvedValue({
-      id: "c1", institutionId: "i1", name: "Cohort", graduationDate: new Date("2026-09-01T00:00:00Z"), institution: { name: "Inst" },
+      id: "c1", institutionId: "i1", name: "Cohort", startDate: new Date("2026-09-01T00:00:00Z"), graduationDate: null, institution: { name: "Inst" },
       enrollments: [
         enrollment(1, true, true, [paidProposal("2026-09-20")]),
         enrollment(2, true, false, [paidProposal("2026-10-20")]),
@@ -104,7 +104,7 @@ describe("cohort service", () => {
 
   it("suppresses everything, names included, under 5 counted learners", async () => {
     mocks.db.cohort.findFirst.mockResolvedValue({
-      id: "c1", institutionId: "i1", name: "Cohort", graduationDate: new Date("2026-09-01T00:00:00Z"), institution: { name: "Inst" },
+      id: "c1", institutionId: "i1", name: "Cohort", startDate: new Date("2026-09-01T00:00:00Z"), graduationDate: null, institution: { name: "Inst" },
       enrollments: [enrollment(1, true, true, [paidProposal("2026-09-20")]), enrollment(2, true, true)],
     });
     const r = await cohortReport("owner", "c1", "2026-12-18");
@@ -119,7 +119,7 @@ describe("cohort service", () => {
     const interviewed = { appliedAt: new Date("2026-09-02T10:00:00Z"), outcome: { respondedAt: new Date("2026-09-04T00:00:00Z"), interviewedAt: new Date("2026-09-06T00:00:00Z"), hiredAt: null, paidAt: null, paidAmount: null, paidCurrency: null, verificationMethod: null } };
     const badPaid = { appliedAt: new Date("2026-09-02T10:00:00Z"), outcome: { respondedAt: null, interviewedAt: null, hiredAt: null, paidAt: new Date("2026-08-01T00:00:00Z"), paidAmount: 5, paidCurrency: "EGP", verificationMethod: "receipt" } };
     mocks.db.cohort.findFirst.mockResolvedValue({
-      id: "c1", institutionId: "i1", name: "Cohort", graduationDate: new Date("2026-09-01T00:00:00Z"), institution: { name: "Inst" },
+      id: "c1", institutionId: "i1", name: "Cohort", startDate: new Date("2026-09-01T00:00:00Z"), graduationDate: null, institution: { name: "Inst" },
       enrollments: [
         enrollment(1, true, false, [paidProposal("2026-09-20")]),
         enrollment(2, true, false, [interviewed, applied]),
@@ -133,6 +133,41 @@ describe("cohort service", () => {
     expect(r.funnel).toEqual({ applied: 3, responded: 2, interviewed: 2, hired: 1, paid: 1 });
   });
 
+  it("F1: windows count from the cohort start — a payment during a 6-week pilot counts", async () => {
+    // pilot started 2026-11-01, still running (no end date); learner 1 paid on day 19, learner 2 exactly on day 30
+    const during = (paidAt: string) => ({
+      appliedAt: new Date("2026-11-03T10:00:00Z"),
+      outcome: { respondedAt: null, interviewedAt: null, hiredAt: new Date("2026-11-05T00:00:00Z"), paidAt: new Date(`${paidAt}T00:00:00Z`), paidAmount: 100, paidCurrency: "EGP", verificationMethod: "receipt" },
+    });
+    mocks.db.cohort.findFirst.mockResolvedValue({
+      id: "c2", institutionId: "i1", name: "Pilot", startDate: new Date("2026-11-01T00:00:00Z"), graduationDate: null, institution: { name: "Inst" },
+      enrollments: [
+        enrollment(1, true, false, [during("2026-11-20")]),
+        enrollment(2, true, false, [during("2026-12-01")]), // day 30 exactly
+        enrollment(3, true, false, [during("2026-12-02")]), // day 31: outside the 30-day window
+        enrollment(4, true, false),
+        enrollment(5, true, false),
+      ],
+    });
+    const r = await cohortReport("owner", "c2", "2026-12-18"); // day 47
+    expect(r.startDate).toBe("2026-11-01");
+    expect(r.graduationDate).toBeNull();
+    expect(r.payout.eligible).toEqual({ d30: 5, d60: 0, d90: 0 });
+    expect(r.payout.paid.d30).toBe(2);
+    expect(r.payout.rate.d60).toBeNull(); // not available yet, not zero
+  });
+
+  it("F1: createCohort needs a start date; the end date is optional but cannot be before the start", async () => {
+    vi.stubEnv("INSTITUTION_CREATOR_EMAILS", "boss@centre.test");
+    mocks.db.user.findUnique.mockResolvedValue({ email: "boss@centre.test" });
+    mocks.db.institution.findFirst.mockResolvedValue({ id: "i1" });
+    mocks.db.cohort.create.mockResolvedValue({ id: "c1" });
+    await createCohort("u1", { institutionName: "X", cohortName: "A", startDate: "2026-11-01" });
+    expect(mocks.db.cohort.create.mock.calls[0][0].data).toMatchObject({ startDate: new Date("2026-11-01T00:00:00Z"), graduationDate: null });
+    await expect(createCohort("u1", { institutionName: "X", cohortName: "A", startDate: "2026-11-01", graduationDate: "2026-10-01" })).rejects.toThrow("badDate");
+    vi.unstubAllEnvs();
+  });
+
   it("another user's cohort is notFound", async () => {
     mocks.db.cohort.findFirst.mockResolvedValue(null);
     await expect(cohortReport("mallory", "c1", "2026-12-18")).rejects.toThrow("notFound");
@@ -140,7 +175,7 @@ describe("cohort service", () => {
 
   it("viewCohortReport writes counts (not learner data) to the audit log", async () => {
     mocks.db.cohort.findFirst.mockResolvedValue({
-      id: "c1", institutionId: "i1", name: "Cohort", graduationDate: new Date("2026-09-01T00:00:00Z"), institution: { name: "Inst" },
+      id: "c1", institutionId: "i1", name: "Cohort", startDate: new Date("2026-09-01T00:00:00Z"), graduationDate: null, institution: { name: "Inst" },
       enrollments: [1, 2, 3, 4, 5].map((i) => enrollment(i, true, i === 1, i === 1 ? [paidProposal("2026-09-20")] : [])),
     });
     await viewCohortReport("owner", "c1", "2026-12-18", "export_csv");
@@ -159,7 +194,7 @@ describe("cohort service", () => {
 describe("funder CSV export", () => {
   const base = {
     cohortId: "c1", institutionId: "i1", cohortName: "=HYPERLINK(\"x\")", institutionName: "مركز \"تجريبي\"",
-    graduationDate: "2026-09-01", asOf: "2026-12-18", enrolled: 6,
+    startDate: "2026-09-01", graduationDate: null, asOf: "2026-12-18", enrolled: 6,
     roster: [{ name: "Learner 1", stage: "paid" as const }],
   };
 

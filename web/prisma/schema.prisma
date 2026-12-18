@@ -893,13 +893,14 @@ model Institution {
   @@index([ownerUserId])
 }
 
-/// M5: a cohort; 30/60/90-day windows are counted from graduationDate.
+/// M5: a cohort; 30/60/90-day windows are counted from startDate (F1). graduationDate is an optional second reference.
 model Cohort {
   id String @id @default(uuid())
   institutionId String
   institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
   name String
-  graduationDate DateTime
+  startDate DateTime
+  graduationDate DateTime?
   inviteCode String @unique
   enrollments CohortEnrollment[]
   createdAt DateTime @default(now())

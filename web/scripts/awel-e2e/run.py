@@ -40,7 +40,7 @@ with sync_playwright() as p:
     ok("cohorts page renders Arabic heading", page.get_by_role("heading", name="الدفعات", exact=True).is_visible())
     page.get_by_label("اسم الهيئة", exact=True).fill("مركز تدريب تجريبي")
     page.get_by_label("اسم الدفعة", exact=True).fill("دفعة تجريبية ديسمبر")
-    page.get_by_label("تاريخ نهاية التدريب", exact=True).fill("2026-09-01")
+    page.get_by_label("تاريخ بداية الدفعة", exact=True).fill("2026-09-01")
     page.get_by_role("button", name="اعمل الدفعة").click()
     expect(page.get_by_text("الدفعة اتعملت")).to_be_visible(timeout=60000)
     page.wait_for_timeout(1500)

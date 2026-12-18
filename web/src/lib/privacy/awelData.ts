@@ -20,7 +20,7 @@ export async function exportAwelData(userId: string) {
       where: { userId },
       select: {
         consentCounted: true, consentNameSharing: true, joinedAt: true,
-        cohort: { select: { name: true, graduationDate: true, institution: { select: { name: true } } } },
+        cohort: { select: { name: true, startDate: true, graduationDate: true, institution: { select: { name: true } } } },
       },
     }),
     db.fieldProgress.findMany({ where: { userId }, select: { fieldId: true, checked: true, updatedAt: true } }),

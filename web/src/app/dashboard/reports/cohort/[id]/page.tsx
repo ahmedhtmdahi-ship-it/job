@@ -25,6 +25,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
     <div dir="rtl">
       <CohortReport demo={false} cohortName={`${report.cohortName} — ${report.institutionName}`} asOf={report.asOf} result={report.payout} labels={labels}/>
       <section className="space-y-2 px-6 pb-6">
+        <p className="text-sm">{c('startDate')}: <bdi dir="ltr">{report.startDate}</bdi>{report.graduationDate ? <> · {c('graduationDate')}: <bdi dir="ltr">{report.graduationDate}</bdi></> : null}</p>
         <p className="text-sm">{c('enrolledLabel')}: {report.enrolled}</p>
         <h2 className="text-lg font-semibold">{c('rosterTitle')}</h2>
         {report.roster.length===0 ? <p className="text-muted-foreground">{c('empty')}</p> : (

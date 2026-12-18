@@ -18,7 +18,7 @@ export async function getMyCohorts() {
 export async function createCohortAction(raw: unknown): Promise<Result> {
   const user = await requireUser();
   const parsed = z
-    .object({ institutionName: z.string().trim().min(1).max(120), cohortName: z.string().trim().min(1).max(120), graduationDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })
+    .object({ institutionName: z.string().trim().min(1).max(120), cohortName: z.string().trim().min(1).max(120), startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), graduationDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional().or(z.literal("").transform(() => null)) })
     .safeParse(raw);
   if (!parsed.success) return { ok: false, error: "invalid" };
   try {
