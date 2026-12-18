@@ -884,6 +884,7 @@ model Institution {
   owner User @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
   name String
   cohorts Cohort[]
+  auditLog InstitutionAuditLog[]
   createdAt DateTime @default(now())
   @@index([ownerUserId])
 }
@@ -924,4 +925,19 @@ model FieldProgress {
   checked String[]
   updatedAt DateTime @updatedAt
   @@unique([userId, fieldId])
+}
+
+/// E6: every time an institution reads or exports cohort data. No learner data is stored here, only counts.
+model InstitutionAuditLog {
+  id String @id @default(uuid())
+  institutionId String
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  cohortId String
+  actorUserId String
+  action String
+  suppressed Boolean
+  countedLearners Int
+  namesShown Int
+  createdAt DateTime @default(now())
+  @@index([institutionId, createdAt])
 }

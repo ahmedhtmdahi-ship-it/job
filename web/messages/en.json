@@ -1995,6 +1995,13 @@
     "error_failed": "Not saved. Try again."
   },
   "cohorts": {
+    "exportCsv": "Download funder report (CSV — counts only)",
+    "auditTitle": "Cohort access log",
+    "audit_view_report": "Opened report",
+    "audit_export_csv": "Downloaded CSV",
+    "auditSuppressed": "numbers were suppressed",
+    "auditCounts": "counted: {counted} · names shown: {names}",
+    "privacyLink": "How we protect your data",
     "dataTitle": "Your Awel Shoghlana data",
     "dataNote": "Download a copy of your outcomes, cohorts and readiness checklists, or delete them. Deleting removes you from every institution's report right away and cannot be undone.",
     "download": "Download my data",

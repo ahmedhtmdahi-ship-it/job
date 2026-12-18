@@ -5,11 +5,12 @@ const mocks = vi.hoisted(() => ({
     institution: { findFirst: vi.fn(), create: vi.fn() },
     cohort: { create: vi.fn(), findUnique: vi.fn(), findFirst: vi.fn() },
     cohortEnrollment: { upsert: vi.fn(), deleteMany: vi.fn() },
+    institutionAuditLog: { create: vi.fn(), findMany: vi.fn() },
   },
 }));
 vi.mock("@/lib/db", () => ({ default: mocks.db }));
 
-import { cohortReport, createCohort, joinCohort, newInviteCode } from "@/lib/cohorts/service";
+import { auditTrail, cohortReport, cohortReportCsv, createCohort, joinCohort, newInviteCode, viewCohortReport } from "@/lib/cohorts/service";
 
 const paidProposal = (paidAt: string) => ({
   appliedAt: new Date("2026-09-02T10:00:00Z"),
@@ -46,7 +47,7 @@ describe("cohort service", () => {
 
   it("cohortReport is owner-scoped and returns counts, never amounts", async () => {
     mocks.db.cohort.findFirst.mockResolvedValue({
-      id: "c1", name: "Cohort", graduationDate: new Date("2026-09-01T00:00:00Z"), institution: { name: "Inst" },
+      id: "c1", institutionId: "i1", name: "Cohort", graduationDate: new Date("2026-09-01T00:00:00Z"), institution: { name: "Inst" },
       enrollments: [
         enrollment(1, true, true, [paidProposal("2026-09-20")]),
         enrollment(2, true, false, [paidProposal("2026-10-20")]),
@@ -68,7 +69,7 @@ describe("cohort service", () => {
 
   it("suppresses everything, names included, under 5 counted learners", async () => {
     mocks.db.cohort.findFirst.mockResolvedValue({
-      id: "c1", name: "Cohort", graduationDate: new Date("2026-09-01T00:00:00Z"), institution: { name: "Inst" },
+      id: "c1", institutionId: "i1", name: "Cohort", graduationDate: new Date("2026-09-01T00:00:00Z"), institution: { name: "Inst" },
       enrollments: [enrollment(1, true, true, [paidProposal("2026-09-20")]), enrollment(2, true, true)],
     });
     const r = await cohortReport("owner", "c1", "2026-12-18");
@@ -80,5 +81,51 @@ describe("cohort service", () => {
   it("another user's cohort is notFound", async () => {
     mocks.db.cohort.findFirst.mockResolvedValue(null);
     await expect(cohortReport("mallory", "c1", "2026-12-18")).rejects.toThrow("notFound");
+  });
+
+  it("viewCohortReport writes counts (not learner data) to the audit log", async () => {
+    mocks.db.cohort.findFirst.mockResolvedValue({
+      id: "c1", institutionId: "i1", name: "Cohort", graduationDate: new Date("2026-09-01T00:00:00Z"), institution: { name: "Inst" },
+      enrollments: [1, 2, 3, 4, 5].map((i) => enrollment(i, true, i === 1, i === 1 ? [paidProposal("2026-09-20")] : [])),
+    });
+    await viewCohortReport("owner", "c1", "2026-12-18", "export_csv");
+    expect(mocks.db.institutionAuditLog.create).toHaveBeenCalledWith({
+      data: { institutionId: "i1", cohortId: "c1", actorUserId: "owner", action: "export_csv", suppressed: false, countedLearners: 5, namesShown: 1 },
+    });
+  });
+
+  it("auditTrail is owner-scoped", async () => {
+    mocks.db.institutionAuditLog.findMany.mockResolvedValue([]);
+    await auditTrail("owner", "c1");
+    expect(mocks.db.institutionAuditLog.findMany.mock.calls[0][0].where).toEqual({ cohortId: "c1", institution: { ownerUserId: "owner" } });
+  });
+});
+
+describe("funder CSV export", () => {
+  const base = {
+    cohortId: "c1", institutionId: "i1", cohortName: "=HYPERLINK(\"x\")", institutionName: "مركز \"تجريبي\"",
+    graduationDate: "2026-09-01", asOf: "2026-12-18", enrolled: 6,
+    roster: [{ name: "Learner 1", stage: "paid" as const }],
+  };
+
+  it("exports counts and rates only, quoted, with formula injection neutralised", () => {
+    const csv = cohortReportCsv({
+      ...base,
+      payout: { size: 5, suppressed: false, eligible: { d30: 5, d60: 5, d90: 5 }, paid: { d30: 1, d60: 2, d90: 2 }, rate: { d30: 0.2, d60: 0.4, d90: 0.4 } },
+    });
+    expect(csv).toContain('"30","5","1","0.2"');
+    expect(csv).toContain('"cohort","\'=HYPERLINK(""x"")"');
+    expect(csv).toContain('"institution","مركز ""تجريبي"""');
+    expect(csv).not.toContain("Learner 1");
+  });
+
+  it("suppressed cohorts export no numbers per window", () => {
+    const csv = cohortReportCsv({
+      ...base,
+      roster: [],
+      payout: { size: 3, suppressed: true, eligible: { d30: 3, d60: 3, d90: 3 }, paid: { d30: null, d60: null, d90: null }, rate: { d30: null, d60: null, d90: null } },
+    });
+    expect(csv).toContain('"30","SUPPRESSED (n<5)","SUPPRESSED (n<5)","SUPPRESSED (n<5)"');
+    expect(csv.split("\r\n").filter((l) => l.startsWith('"60"'))[0]).not.toMatch(/"3"/);
   });
 });

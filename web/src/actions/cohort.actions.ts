@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "./shared";
-import { cohortReport, createCohort, joinCohort, leaveCohort, myCohorts } from "@/lib/cohorts/service";
+import { auditTrail, cohortReportCsv, createCohort, joinCohort, leaveCohort, myCohorts, viewCohortReport } from "@/lib/cohorts/service";
 import { deleteAwelData, exportAwelData } from "@/lib/privacy/awelData";
 
 const id = z.string().min(1).max(100);
@@ -50,9 +50,27 @@ export async function leaveCohortAction(cohortId: string): Promise<Result> {
   return { ok: true, error: null };
 }
 
+const today = () => new Date().toISOString().slice(0, 10);
+
+/** Owner-only; every call is written to the institution audit log. */
 export async function getCohortReport(cohortId: string) {
   const user = await requireUser();
-  return cohortReport(user.id, id.parse(cohortId), new Date().toISOString().slice(0, 10));
+  return viewCohortReport(user.id, id.parse(cohortId), today());
+}
+
+export async function exportCohortCsv(cohortId: string): Promise<{ ok: true; csv: string; filename: string } | { ok: false; error: string }> {
+  const user = await requireUser();
+  try {
+    const report = await viewCohortReport(user.id, id.parse(cohortId), today(), "export_csv");
+    return { ok: true, csv: cohortReportCsv(report), filename: `cohort-report-${report.asOf}.csv` };
+  } catch (e) {
+    return fail(e) as { ok: false; error: string };
+  }
+}
+
+export async function getAuditTrail(cohortId: string) {
+  const user = await requireUser();
+  return auditTrail(user.id, id.parse(cohortId));
 }
 
 export async function exportMyAwelData() {

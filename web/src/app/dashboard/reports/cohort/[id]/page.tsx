@@ -1,7 +1,8 @@
 import {getTranslations} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import CohortReport, {type CohortReportLabels} from '@/components/reports/CohortReport';
-import {getCohortReport} from '@/actions/cohort.actions';
+import {getAuditTrail, getCohortReport} from '@/actions/cohort.actions';
+import ExportCsvButton from '@/components/cohorts/ExportCsvButton';
 
 export async function generateMetadata(){const t=await getTranslations('cohortReport');return {title:t('title')};}
 
@@ -13,6 +14,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
   let report;
   try { report=await getCohortReport(id); }
   catch(error){ if(error instanceof Error && error.message==='notFound') notFound(); throw error; }
+  const trail=await getAuditTrail(id);
   const labels: CohortReportLabels = {
     title:t('title'),cohortLabel:t('cohortLabel'),asOfLabel:t('asOfLabel'),sizeLabel:t('sizeLabel'),window:t('window'),
     eligible:t('eligible'),paid:t('paid'),rate:t('rate'),d30:t('d30'),d60:t('d60'),d90:t('d90'),
@@ -29,6 +31,15 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
             {report.roster.map((r,i)=><li key={`${r.name}-${i}`}>{r.name} — {c(`stage_${r.stage}`)}</li>)}
           </ul>
         )}
+        <ExportCsvButton cohortId={report.cohortId}/>
+        <h2 className="text-lg font-semibold">{c('auditTitle')}</h2>
+        <ul className="text-muted-foreground list-disc ps-5 text-sm" data-testid="audit-trail">
+          {trail.map((a,i)=>(
+            <li key={i}>
+              <bdi dir="ltr">{a.createdAt.toISOString().slice(0,16).replace('T',' ')}</bdi> UTC — {c(`audit_${a.action}`)} — {a.suppressed?c('auditSuppressed'):c('auditCounts',{counted:a.countedLearners,names:a.namesShown})}
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

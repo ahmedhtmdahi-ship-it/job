@@ -58,6 +58,13 @@ describe.skipIf(!url)("M4 + M5 on a real database", () => {
     expect(report.roster).toEqual([{ name: `Fictional ${users[0]}`, stage: "paid" }]);
     await expect(service.cohortReport(users[1], cohort.id, "2026-12-18")).rejects.toThrow("notFound");
 
+    // E6: viewing writes an audit row with counts only; the DB refuses "names shown" on a suppressed report
+    await service.viewCohortReport(users[5], cohort.id, "2026-12-18");
+    const logs = await db.institutionAuditLog.findMany({ where: { cohortId: cohort.id } });
+    expect(logs.map((l) => [l.action, l.suppressed, l.countedLearners, l.namesShown])).toEqual([["view_report", false, 5, 1]]);
+    await expect(db.institutionAuditLog.create({ data: { institutionId: logs[0].institutionId, cohortId: cohort.id, actorUserId: users[5], action: "view_report", suppressed: true, countedLearners: 3, namesShown: 1 } })).rejects.toThrow();
+    await expect(db.institutionAuditLog.create({ data: { institutionId: logs[0].institutionId, cohortId: cohort.id, actorUserId: users[5], action: "delete_everything", suppressed: false, countedLearners: 5, namesShown: 0 } })).rejects.toThrow();
+
     // a learner leaving drops the cohort under the threshold => everything is suppressed
     await service.leaveCohort(users[4], cohort.id);
     const after = await service.cohortReport(users[5], cohort.id, "2026-12-18");

@@ -72,6 +72,7 @@ export async function leaveCohort(userId: string, cohortId: string) {
 
 export type CohortReport = {
   cohortId: string;
+  institutionId: string;
   cohortName: string;
   institutionName: string;
   graduationDate: string;
@@ -89,6 +90,7 @@ export async function cohortReport(ownerUserId: string, cohortId: string, asOf: 
       id: true,
       name: true,
       graduationDate: true,
+      institutionId: true,
       institution: { select: { name: true } },
       enrollments: {
         select: {
@@ -145,6 +147,7 @@ export async function cohortReport(ownerUserId: string, cohortId: string, asOf: 
 
   return {
     cohortId: cohort.id,
+    institutionId: cohort.institutionId,
     cohortName: cohort.name,
     institutionName: cohort.institution.name,
     graduationDate: graduation,
@@ -201,4 +204,68 @@ export async function myCohorts(userId: string) {
       shareName: e.consentNameSharing,
     })),
   };
+}
+
+export type AuditAction = "view_report" | "export_csv";
+
+/** E6: log an institution's access. Stores counts only, never learner data. */
+export async function recordAccess(actorUserId: string, report: CohortReport, action: AuditAction) {
+  await db.institutionAuditLog.create({
+    data: {
+      institutionId: report.institutionId,
+      cohortId: report.cohortId,
+      actorUserId,
+      action,
+      suppressed: report.payout.suppressed,
+      countedLearners: report.payout.size,
+      namesShown: report.roster.length,
+    },
+  });
+}
+
+/** Owner-only report that is also written to the audit log. */
+export async function viewCohortReport(ownerUserId: string, cohortId: string, asOf: string, action: AuditAction = "view_report") {
+  const report = await cohortReport(ownerUserId, cohortId, asOf);
+  await recordAccess(ownerUserId, report, action);
+  return report;
+}
+
+export async function auditTrail(ownerUserId: string, cohortId: string, take = 20) {
+  return db.institutionAuditLog.findMany({
+    where: { cohortId, institution: { ownerUserId } },
+    orderBy: { createdAt: "desc" },
+    take,
+    select: { action: true, suppressed: true, countedLearners: true, namesShown: true, createdAt: true },
+  });
+}
+
+function csvCell(v: string | number | null): string {
+  const s = v === null ? "" : String(v);
+  // neutralise spreadsheet formulas and quote everything
+  const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+/**
+ * E3: funder export. Aggregates only; suppressed cells say SUPPRESSED (n<5). No names, no amounts.
+ */
+export function cohortReportCsv(report: CohortReport): string {
+  const rows: Array<Array<string | number | null>> = [
+    ["institution", report.institutionName],
+    ["cohort", report.cohortName],
+    ["graduation_date", report.graduationDate],
+    ["as_of", report.asOf],
+    ["counted_learners", report.payout.size],
+    ["note", "Counts only. Learners are counted only with their consent. Groups under 5 are suppressed. Payment amounts are never exported."],
+    [],
+    ["window_days", "eligible", "verified_first_paid", "rate"],
+  ];
+  for (const [key, days] of [["d30", 30], ["d60", 60], ["d90", 90]] as const) {
+    rows.push(
+      report.payout.suppressed
+        ? [days, "SUPPRESSED (n<5)", "SUPPRESSED (n<5)", "SUPPRESSED (n<5)"]
+        : [days, report.payout.eligible[key], report.payout.paid[key], report.payout.rate[key]],
+    );
+  }
+  return rows.map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
