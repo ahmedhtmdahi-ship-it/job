@@ -4,6 +4,7 @@ const mocks = vi.hoisted(() => ({
   db: {
     outcome: { findMany: vi.fn(), deleteMany: vi.fn() },
     cohortEnrollment: { findMany: vi.fn(), deleteMany: vi.fn() },
+    fieldProgress: { findMany: vi.fn(), deleteMany: vi.fn() },
     $transaction: vi.fn(),
   },
 }));
@@ -18,7 +19,9 @@ describe("learner data export / delete (M8 part)", () => {
     mocks.db.cohortEnrollment.findMany.mockResolvedValue([{ consentCounted: true }]);
     mocks.db.outcome.deleteMany.mockReturnValue("o");
     mocks.db.cohortEnrollment.deleteMany.mockReturnValue("e");
-    mocks.db.$transaction.mockResolvedValue([{ count: 2 }, { count: 1 }]);
+    mocks.db.fieldProgress.findMany.mockResolvedValue([{ fieldId: "x", checked: ["g-field"] }]);
+    mocks.db.fieldProgress.deleteMany.mockReturnValue("f");
+    mocks.db.$transaction.mockResolvedValue([{ count: 2 }, { count: 1 }, { count: 3 }]);
   });
 
   it("exports only the signed-in user's outcomes and enrollments", async () => {
@@ -27,13 +30,16 @@ describe("learner data export / delete (M8 part)", () => {
     expect(mocks.db.cohortEnrollment.findMany.mock.calls[0][0].where).toEqual({ userId: "alice" });
     expect(data.outcomes).toEqual([{ paidAmount: 300 }]);
     expect(data.cohortEnrollments).toEqual([{ consentCounted: true }]);
+    expect(data.fieldProgress).toEqual([{ fieldId: "x", checked: ["g-field"] }]);
+    expect(mocks.db.fieldProgress.findMany.mock.calls[0][0].where).toEqual({ userId: "alice" });
     expect(typeof data.exportedAt).toBe("string");
   });
 
   it("deletes both kinds of records for that user in one transaction", async () => {
-    expect(await deleteAwelData("alice")).toEqual({ outcomes: 2, cohortEnrollments: 1 });
+    expect(await deleteAwelData("alice")).toEqual({ outcomes: 2, cohortEnrollments: 1, fieldProgress: 3 });
     expect(mocks.db.outcome.deleteMany).toHaveBeenCalledWith({ where: { userId: "alice" } });
     expect(mocks.db.cohortEnrollment.deleteMany).toHaveBeenCalledWith({ where: { userId: "alice" } });
-    expect(mocks.db.$transaction).toHaveBeenCalledWith(["o", "e"]);
+    expect(mocks.db.fieldProgress.deleteMany).toHaveBeenCalledWith({ where: { userId: "alice" } });
+    expect(mocks.db.$transaction).toHaveBeenCalledWith(["o", "e", "f"]);
   });
 });

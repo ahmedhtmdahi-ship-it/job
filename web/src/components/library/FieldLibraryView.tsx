@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { FieldLibrary, LibrarySource } from "@/lib/library";
 
 function hoursAr(n: number): string {
@@ -40,7 +41,7 @@ function SourceList({ sources }: { sources: LibrarySource[] }) {
   );
 }
 
-export default function FieldLibraryView({ library }: { library: FieldLibrary }) {
+export default function FieldLibraryView({ library, open = false }: { library: FieldLibrary; open?: boolean }) {
   return (
     <section dir="rtl" lang="ar" className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6">
       <header className="space-y-1">
@@ -56,10 +57,15 @@ export default function FieldLibraryView({ library }: { library: FieldLibrary })
       </header>
 
       {library.fields.map((f) => (
-        <details key={f.id} className="rounded-lg border bg-card p-4" data-testid={`field-${f.id}`}>
+        <details key={f.id} className="rounded-lg border bg-card p-4" data-testid={`field-${f.id}`} open={open || undefined}>
           <summary className="min-h-11 cursor-pointer text-lg font-semibold">{f.name}</summary>
           <div className="mt-3 space-y-3">
             <p>{f.summary}</p>
+            {open ? null : (
+              <Link href={`/dashboard/library/${f.id}`} className="inline-flex min-h-11 items-center font-medium underline underline-offset-2">
+                اختار المجال ده وتابع جاهزيتك
+              </Link>
+            )}
             {f.goodFor ? <p className="text-muted-foreground">مناسب لـ: {f.goodFor}</p> : null}
 
             <h2 className="font-semibold">المهارات</h2>

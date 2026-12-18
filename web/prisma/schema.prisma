@@ -17,6 +17,7 @@ model User {
   outcomes Outcome[]
   institutions Institution[]
   cohortEnrollments CohortEnrollment[]
+  fieldProgress FieldProgress[]
   proposalPriceFloors ProposalPriceFloor[]
   opportunities Opportunity[]
   sourceRuns SourceRun[]
@@ -912,4 +913,15 @@ model CohortEnrollment {
   joinedAt DateTime @default(now())
   @@unique([cohortId, userId])
   @@index([userId])
+}
+
+/// First-gig readiness: which checklist items a learner ticked for a field of the library.
+model FieldProgress {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fieldId String
+  checked String[]
+  updatedAt DateTime @updatedAt
+  @@unique([userId, fieldId])
 }
