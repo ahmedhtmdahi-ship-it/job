@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import FieldLibraryView from "@/components/library/FieldLibraryView";
 import ReadinessChecklist from "@/components/library/ReadinessChecklist";
+import IdeasPanel from "@/components/library/IdeasPanel";
 import { getReadiness } from "@/actions/readiness.actions";
 import { getFieldLibrary } from "@/lib/library";
 
@@ -15,6 +16,7 @@ export default async function Page({ params }: { params: Promise<{ fieldId: stri
   return (
     <div className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6">
       <ReadinessChecklist field={field} initial={initial} />
+      <IdeasPanel fieldId={field.id} />
       <FieldLibraryView library={{ ...library, fields: [field] }} open />
     </div>
   );

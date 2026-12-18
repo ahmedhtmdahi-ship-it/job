@@ -10,6 +10,7 @@ export const AI_USAGE_FEATURES = {
   resume_review: uiMessage("mf38927362ffa"),
   cover_letter: uiMessage("md9adba2207cb"),
   resume_import: uiMessage("mf12822f97a31"),
+  field_ideas: uiMessage("mfie1d1dea5001"),
 } as const;
 
 export type AiUsageFeature = keyof typeof AI_USAGE_FEATURES;
