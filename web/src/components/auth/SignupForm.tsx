@@ -19,6 +19,7 @@ import { useRouter } from "next/navigation";
 import { SignupFormSchema } from "@/models/signupForm.schema";
 import Loading from "../Loading";
 import { Eye, EyeOff } from "lucide-react";
+import Link from "next/link";
 
 function SignupForm() {
   const tr = useT();
@@ -153,6 +154,9 @@ function SignupForm() {
               <p className="text-sm text-red-500">{tr(errorMessage)}</p>
             )}
           </div>
+          <Link href="/privacy" className="block text-center text-sm underline underline-offset-2">
+            {tr("mae1f0000a001")}
+          </Link>
         </div>
       </form>
     </Form>

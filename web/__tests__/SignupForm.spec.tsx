@@ -184,4 +184,9 @@ describe("SignupForm Component", () => {
       expect(mockPush).toHaveBeenCalledWith("/dashboard");
     });
   });
+
+  it("links to the privacy page", () => {
+    render(<SignupForm />);
+    expect(screen.getByRole("link", { name: "How we protect your data" }).getAttribute("href")).toBe("/privacy");
+  });
 });
