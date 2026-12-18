@@ -102,19 +102,19 @@ export default function StartFlow({
             }}
           >
             <div className="space-y-1">
-              <label htmlFor="start-code" className="block font-medium">كود الدفعة (من الهيئة اللي بتدربك)</label>
+              <label htmlFor="start-code" className="block font-medium">كود الدفعة (من المؤسسة اللي بتدربك)</label>
               <input id="start-code" className={input} dir="ltr" autoComplete="off" minLength={4} maxLength={20} required value={code} onChange={(e) => setCode(e.target.value)} />
             </div>
             <label className="flex min-h-11 items-start gap-2">
               <input type="checkbox" className="mt-1 size-5" checked={counted || shareName} onChange={(e) => { setCounted(e.target.checked); if (!e.target.checked) setShareName(false); }} />
-              <span>موافق إن الهيئة تحسبني في أرقام الدفعة (أعداد بس)</span>
+              <span>موافق إن المؤسسة تحسبني في أرقام الدفعة (أعداد بس)</span>
             </label>
             <label className="flex min-h-11 items-start gap-2">
               <input type="checkbox" className="mt-1 size-5" checked={shareName} onChange={(e) => setShareName(e.target.checked)} />
               <span>وموافق كمان إن اسمي يظهر جنب نتيجتي</span>
             </label>
             <p className="text-muted-foreground text-sm">
-              الافتراضي إنك مش محسوب واسمك مش ظاهر. المبلغ اللي هتقبضه عمره ما بيظهر للهيئة.{" "}
+              الافتراضي إنك مش محسوب واسمك مش ظاهر. المبلغ اللي هتقبضه عمره ما بيظهر للمؤسسة.{" "}
               <Link href="/privacy" className="underline underline-offset-2">إزاي بنحمي بياناتك</Link>
             </p>
             <Button type="submit" className="min-h-11" disabled={pending}>انضم</Button>

@@ -25,13 +25,13 @@ describe("CohortsHub", () => {
   it("privacy by default: both consent boxes start unchecked; sharing a name ticks counting too", async () => {
     mocks.join.mockResolvedValue({ ok: true, error: null });
     render(<CohortsHub data={data} />);
-    const counted = screen.getByLabelText("موافق إن الهيئة تحسبني في أرقام الدفعة (أعداد بس)") as HTMLInputElement;
-    const share = screen.getByLabelText("وموافق كمان إن اسمي يظهر جنب نتيجتي") as HTMLInputElement;
+    const counted = screen.getByLabelText("موافق إن المؤسسة تحسبني في أرقام الدفعة (أعداد بس، من غير اسمي)") as HTMLInputElement;
+    const share = screen.getByLabelText("وموافق كمان إن المؤسسة تشوف اسمي وهل قبضت ولا لأ (من غير المبلغ)") as HTMLInputElement;
     expect(counted.checked).toBe(false);
     expect(share.checked).toBe(false);
     fireEvent.click(share);
     expect(counted.checked).toBe(true);
-    fireEvent.change(screen.getByLabelText("كود الدفعة"), { target: { value: "abcd234567" } });
+    fireEvent.change(screen.getByLabelText("كود الدفعة (من المؤسسة)"), { target: { value: "abcd234567" } });
     fireEvent.click(screen.getByRole("button", { name: "انضم" }));
     await waitFor(() => expect(mocks.join).toHaveBeenCalledWith({ inviteCode: "abcd234567", counted: true, shareName: true }));
     expect(await screen.findByRole("status")).toBeTruthy();
@@ -40,16 +40,16 @@ describe("CohortsHub", () => {
   it("shows an Arabic error for an unknown code", async () => {
     mocks.join.mockResolvedValue({ ok: false, error: "notFound" });
     render(<CohortsHub data={data} />);
-    fireEvent.change(screen.getByLabelText("كود الدفعة"), { target: { value: "WRONG1" } });
+    fireEvent.change(screen.getByLabelText("كود الدفعة (من المؤسسة)"), { target: { value: "WRONG1" } });
     fireEvent.click(screen.getByRole("button", { name: "انضم" }));
-    expect((await screen.findByRole("alert")).textContent).toBe("الكود ده مش موجود.");
+    expect((await screen.findByRole("alert")).textContent).toBe("الكود ده مش موجود. اتأكد من الحروف والأرقام، أو اطلبه تاني من المؤسسة.");
     expect(mocks.refresh).not.toHaveBeenCalled();
   });
 
   it("lists cohorts the user runs with their invite code and a report link", () => {
     render(<CohortsHub data={data} />);
     expect(screen.getByText("ABCD234567")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "التقرير" }).getAttribute("href")).toBe("/dashboard/reports/cohort/c1");
+    expect(screen.getByRole("link", { name: "افتح التقرير" }).getAttribute("href")).toBe("/dashboard/reports/cohort/c1");
   });
 
   it("deleting data asks first and only calls the action after confirmation", async () => {
@@ -60,14 +60,14 @@ describe("CohortsHub", () => {
     expect(mocks.deleteData).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "امسح متابعتي ودفعاتي" }));
     await waitFor(() => expect(mocks.deleteData).toHaveBeenCalledWith("DELETE"));
-    expect((await screen.findByRole("status")).textContent).toBe("اتمسحت.");
+    expect((await screen.findByRole("status")).textContent).toBe("اتمسحت بياناتك.");
     confirm.mockRestore();
   });
 
   it("hides the create-cohort form for accounts that are not institution creators", () => {
     render(<CohortsHub data={{ ...data, canCreate: false }} />);
     expect(screen.queryByRole("button", { name: "اعمل الدفعة" })).toBeNull();
-    expect(screen.getByText("عمل الدفعات متاح لحسابات الهيئات اللي صاحب التطبيق ضافها بس.")).toBeTruthy();
+    expect(screen.getByText("عمل الدفعات متاح لحسابات المؤسسات اللي صاحب التطبيق ضافها بس.")).toBeTruthy();
   });
 
   it("F2: shows the learner's consent history", () => {

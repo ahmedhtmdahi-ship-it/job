@@ -36,9 +36,9 @@ describe("E3 first-run StartFlow", () => {
   it("step 3: consent is off by default; joining sends the learner's explicit choices", async () => {
     mocks.join.mockResolvedValue({ ok: true, error: null });
     render(<StartFlow started={[]} joinedCount={0} />);
-    const counted = screen.getByLabelText("موافق إن الهيئة تحسبني في أرقام الدفعة (أعداد بس)") as HTMLInputElement;
+    const counted = screen.getByLabelText("موافق إن المؤسسة تحسبني في أرقام الدفعة (أعداد بس)") as HTMLInputElement;
     expect(counted.checked).toBe(false);
-    fireEvent.change(screen.getByLabelText("كود الدفعة (من الهيئة اللي بتدربك)"), { target: { value: "ABCD234567" } });
+    fireEvent.change(screen.getByLabelText("كود الدفعة (من المؤسسة اللي بتدربك)"), { target: { value: "ABCD234567" } });
     fireEvent.click(counted);
     fireEvent.click(screen.getByRole("button", { name: "انضم" }));
     await waitFor(() => expect(mocks.join).toHaveBeenCalledWith({ inviteCode: "ABCD234567", counted: true, shareName: false }));
@@ -48,7 +48,7 @@ describe("E3 first-run StartFlow", () => {
   it("an unknown code shows an Arabic error", async () => {
     mocks.join.mockResolvedValue({ ok: false, error: "notFound" });
     render(<StartFlow started={[]} joinedCount={0} />);
-    fireEvent.change(screen.getByLabelText("كود الدفعة (من الهيئة اللي بتدربك)"), { target: { value: "WRONG1" } });
+    fireEvent.change(screen.getByLabelText("كود الدفعة (من المؤسسة اللي بتدربك)"), { target: { value: "WRONG1" } });
     fireEvent.click(screen.getByRole("button", { name: "انضم" }));
     expect((await screen.findByRole("alert")).textContent).toBe("الكود ده مش موجود.");
   });

@@ -34,7 +34,7 @@ describe("OutcomeTracker", () => {
     expect(screen.queryByText("المبلغ")).toBeNull();
     fireEvent.change(screen.getByLabelText("قبضت أول فلوس"), { target: { value: "2026-10-20" } });
     expect(screen.getByText("المبلغ")).toBeTruthy();
-    expect(screen.getByLabelText("القبض اتأكد إزاي؟")).toBeTruthy();
+    expect(screen.getByLabelText("عندك إيه يثبت إنك قبضت؟")).toBeTruthy();
   });
 
   it("shows the server's rule errors in Arabic and does not refresh", async () => {
@@ -43,7 +43,7 @@ describe("OutcomeTracker", () => {
     fireEvent.change(screen.getByLabelText("قبضت أول فلوس"), { target: { value: "2026-09-01" } });
     fireEvent.click(screen.getByRole("button", { name: "احفظ" }));
     await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
-    expect(screen.getByText("التواريخ لازم تمشي بالترتيب.")).toBeTruthy();
+    expect(screen.getByText("التواريخ لازم تمشي بالترتيب: التقديم ← الرد ← الانترفيو ← الاتفاق ← القبض.")).toBeTruthy();
     expect(screen.getByText("المبلغ لازم يبقى أكبر من صفر.")).toBeTruthy();
     expect(mocks.refresh).not.toHaveBeenCalled();
   });
@@ -51,10 +51,10 @@ describe("OutcomeTracker", () => {
   it("sends only owner-entered fields with the current version, and marks a verified payment", async () => {
     mocks.writeOutcome.mockResolvedValue({ ok: true });
     renderTracker({ ...empty, hiredAt: "2026-10-05", paidAt: "2026-10-20", paidAmount: 300, paidCurrency: "EGP", verificationMethod: "receipt", version: 2 });
-    expect(screen.getByText("قبض متأكد منه")).toBeTruthy();
+    expect(screen.getByText("قبض عليه دليل")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "احفظ" }));
     await waitFor(() => expect(mocks.refresh).toHaveBeenCalled());
     expect(mocks.writeOutcome).toHaveBeenCalledWith(expect.objectContaining({ opportunityId: "opp", version: 2, paidAmount: 300, verificationMethod: "receipt" }));
-    expect(screen.getByRole("status").textContent).toBe("اتحفظ");
+    expect(screen.getByRole("status").textContent).toBe("اتحفظ.");
   });
 });
