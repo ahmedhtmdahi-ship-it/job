@@ -14,6 +14,7 @@ datasource db {
 
 model User {
   proposals Proposal[]
+  outcomes Outcome[]
   proposalPriceFloors ProposalPriceFloor[]
   opportunities Opportunity[]
   sourceRuns SourceRun[]
@@ -833,6 +834,7 @@ model Proposal {
   appliedAt DateTime?
   jobId String? @unique
   job Job? @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  outcome Outcome?
   aiCalls AiCall[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -848,4 +850,26 @@ model ProposalPriceFloor {
   currency String @default("USD")
   updatedAt DateTime @updatedAt
   @@unique([userId, platform])
+}
+
+/// M4: what happened after the user applied (applied date lives on Proposal.appliedAt).
+/// "paid" only counts with an amount > 0 and a verification method; institutions never see the amount.
+model Outcome {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  proposalId String @unique
+  proposal Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+  respondedAt DateTime?
+  interviewedAt DateTime?
+  hiredAt DateTime?
+  paidAt DateTime?
+  paidAmount Float?
+  paidCurrency String?
+  verificationMethod String?
+  verificationNote String @default("")
+  version Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([userId, paidAt])
 }
