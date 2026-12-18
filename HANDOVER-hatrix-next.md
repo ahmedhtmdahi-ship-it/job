@@ -70,7 +70,7 @@ $ npx prisma migrate diff --from-url <db> --to-schema-datamodel prisma/schema.pr
       Tests  3795 passed | 12 skipped (3807)
 EXIT 0
 ```
-- **بعد التعديل** (النتيجة النهائية في القسم 3ب تحت).
+- **بعد التعديل:** شوف القسم 3ب تحت.
 - الاختبارات الجديدة لوحدها:
 ```
 __tests__/fieldLibrary.spec.tsx   7 tests  ✓
@@ -113,7 +113,13 @@ PASS library shows sourced pay evidence
 **مكتبة تيم البحث:** الملف `docs/awel-shoghlana/library/fields.json` من hatrix-team (فرع `awel-shoghlana-research`، commit `8a0c0a1`) **عدّى الفحص** (0 أخطاء) بعد ما قاعدة الأرقام اتظبطت: الرقم في ملاحظة «تلاقي شغل فين» مسموح بس لو المكان ده معاه مصدر. وكل الأرقام عندهم كان ليها مصادر. فحص لينكات الـ31 مصدر بـ curl يوم 2026-12-18: 17 رجّعوا 200، و3 رجّعوا 302، و9 رجّعوا 403 (Upwork وFiverr وPeopleperhour وPayoneer وCanva، وغالبًا دي حماية ضد البوتات)، و**s53 (toloka.ai/annotator_apply) رجّع 404**، و**s21 (sis.gov.eg) ما ردّش**. الاتنين الأخيرين اتعلّم عليهم في الواجهة (`check_note_ar`)، ولازم تيم البحث يراجعهم. **ما اتغيّرش أي حاجة في hatrix-team.**
 
 ### 3ب) النتيجة النهائية للاختبارات كلها
-(بتتكتب تحت بعد ما التشغيل الأخير يخلص)
+`npx vitest run --reporter=dot --maxWorkers=2` على آخر كود (commit `549fb98`، ومفيش كود اتغيّر بعده):
+```
+ Test Files  323 passed | 2 skipped (325)
+      Tests  3833 passed | 13 skipped (3846)
+EXIT 0
+```
+يعني 3795 قديمة + 38 جديدة = 3833، ومفيش ولا اختبار قديم وقع. الـ skip الزيادة هو اختبار Postgres الحقيقي (`cohorts.db.spec.ts`)، لأنه بيتعمله skip من غير `TEST_DATABASE_URL`. ولما اتشغّل لوحده بالمتغير ده نجح: `Tests 1 passed (1)`.
 
 ## 4) اللي **لسه ناقص**
 - **M6.0 / M6.1** (معالج البورتفوليو ودراسة الحالة): الكود عند GLM ومش على GitHub.
