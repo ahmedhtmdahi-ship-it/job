@@ -62,7 +62,10 @@ export default function CohortsHub({ data }: { data: Data }) {
           <input type="checkbox" className="mt-1 size-5" checked={shareName} onChange={(e) => setShareName(e.target.checked)} />
           <span>{t("shareName")}</span>
         </label>
-        <p className="text-muted-foreground text-sm">{t("privacyNote")}</p>
+        <p className="text-muted-foreground text-sm">
+          {t("privacyNote")}{" "}
+          <Link href="/privacy" className="underline underline-offset-2">{t("privacyLink")}</Link>
+        </p>
         <Button type="submit" disabled={pending} className="min-h-11">{t("join")}</Button>
       </form>
 
