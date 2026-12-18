@@ -14,6 +14,7 @@ import CohortsHub from "@/components/cohorts/CohortsHub";
 
 const data = {
   canCreate: true,
+  consentHistory: [{ cohortId: "c1", cohortName: "دفعة 1", kind: "counted", value: true, method: "join", formVersion: "consent-v1-draft-2026-12-18", createdAt: "2026-12-18T10:00:00.000Z" }],
   running: [{ id: "c1", institutionId: "i1", institutionName: "مركز", name: "دفعة 1", startDate: "2026-09-01", graduationDate: null, inviteCode: "ABCD234567", enrolled: 7 }],
   joined: [],
 };
@@ -67,5 +68,10 @@ describe("CohortsHub", () => {
     render(<CohortsHub data={{ ...data, canCreate: false }} />);
     expect(screen.queryByRole("button", { name: "اعمل الدفعة" })).toBeNull();
     expect(screen.getByText("عمل الدفعات متاح لحسابات الهيئات اللي صاحب التطبيق ضافها بس.")).toBeTruthy();
+  });
+
+  it("F2: shows the learner's consent history", () => {
+    render(<CohortsHub data={data} />);
+    expect(screen.getByTestId("consent-history").textContent).toContain("دفعة 1 — إنك تتحسب في الأرقام: وافقت (لما انضميت)");
   });
 });

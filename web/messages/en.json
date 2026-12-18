@@ -2013,6 +2013,15 @@
     "error_failed": "Not saved. Try again."
   },
   "cohorts": {
+    "consentHistoryTitle": "Your consent history",
+    "consent_counted": "Being counted in the numbers",
+    "consent_nameSharing": "Showing your name",
+    "consentYes": "agreed",
+    "consentNo": "not agreed",
+    "consentMethod_join": "when you joined",
+    "consentMethod_update": "you changed it",
+    "consentMethod_leave": "when you left the cohort",
+    "consentMethod_delete_data": "when you deleted your data",
     "startHint": "30, 60 and 90-day rates count from this day, so payments during training count.",
     "startDate": "Cohort start date",
     "error_forbidden": "This account is not allowed to create cohorts. If you are an institution, ask the app owner to add your email.",

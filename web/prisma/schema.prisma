@@ -20,6 +20,7 @@ model User {
   fieldProgress FieldProgress[]
   portfolioEntries PortfolioEntry[]
   portfolioProfile PortfolioProfile?
+  consentEvents ConsentEvent[]
   proposalPriceFloors ProposalPriceFloor[]
   opportunities Opportunity[]
   sourceRuns SourceRun[]
@@ -972,4 +973,21 @@ model PortfolioProfile {
   displayName String
   isPublic Boolean @default(false)
   updatedAt DateTime @updatedAt
+}
+
+/// F2: append-only consent history. A row per given/changed consent; never updated (DB trigger),
+/// deleted only with the user's account (cascade). Kept when a learner leaves a cohort.
+model ConsentEvent {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cohortId String
+  enrollmentId String?
+  kind String
+  value Boolean
+  method String
+  formVersion String
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+  @@index([cohortId])
 }

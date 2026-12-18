@@ -75,6 +75,13 @@ describe.skipIf(!url)("M4 + M5 on a real database", () => {
     expect(after.payout.suppressed).toBe(true);
     expect(after.roster).toEqual([]);
 
+    // F2: consent history is append-only and survives leaving / deleting data
+    const events = await db.consentEvent.findMany({ where: { userId: users[0] }, orderBy: { createdAt: "asc" } });
+    expect(events.map((e) => [e.kind, e.value, e.method])).toEqual([["counted", true, "join"], ["nameSharing", true, "join"]]);
+    await expect(db.consentEvent.update({ where: { id: events[0].id }, data: { value: false } })).rejects.toThrow(/append-only/);
+    const leftEvents = await db.consentEvent.findMany({ where: { userId: users[4], method: "leave" } });
+    expect(leftEvents.map((e) => [e.kind, e.value])).toEqual([["counted", false]]);
+
     // a learner downloads, then deletes, their records
     const exported = await privacy.exportAwelData(users[0]);
     expect(exported.outcomes).toHaveLength(1);
@@ -82,5 +89,8 @@ describe.skipIf(!url)("M4 + M5 on a real database", () => {
     expect(await privacy.deleteAwelData(users[0])).toEqual({ outcomes: 1, cohortEnrollments: 1, fieldProgress: 0 });
     expect(await db.outcome.count({ where: { userId: users[0] } })).toBe(0);
     expect(await db.outcome.count({ where: { userId: users[1] } })).toBe(1);
+    expect(exported.consentEvents.length).toBe(2);
+    const afterDelete = await db.consentEvent.findMany({ where: { userId: users[0] }, orderBy: { createdAt: "asc" } });
+    expect(afterDelete.map((e) => [e.kind, e.value, e.method])).toEqual([["counted", true, "join"], ["nameSharing", true, "join"], ["counted", false, "delete_data"], ["nameSharing", false, "delete_data"]]);
   });
 });

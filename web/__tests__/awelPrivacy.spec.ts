@@ -4,6 +4,7 @@ const mocks = vi.hoisted(() => ({
   db: {
     outcome: { findMany: vi.fn(), deleteMany: vi.fn() },
     cohortEnrollment: { findMany: vi.fn(), deleteMany: vi.fn() },
+    consentEvent: { findMany: vi.fn(), createMany: vi.fn() },
     fieldProgress: { findMany: vi.fn(), deleteMany: vi.fn() },
     $transaction: vi.fn(),
   },
@@ -21,7 +22,9 @@ describe("learner data export / delete (M8 part)", () => {
     mocks.db.cohortEnrollment.deleteMany.mockReturnValue("e");
     mocks.db.fieldProgress.findMany.mockResolvedValue([{ fieldId: "x", checked: ["g-field"] }]);
     mocks.db.fieldProgress.deleteMany.mockReturnValue("f");
-    mocks.db.$transaction.mockResolvedValue([{ count: 2 }, { count: 1 }, { count: 3 }]);
+    mocks.db.consentEvent.findMany.mockResolvedValue([]);
+    mocks.db.consentEvent.createMany.mockReturnValue("c");
+    mocks.db.$transaction.mockResolvedValue([{ count: 0 }, { count: 2 }, { count: 1 }, { count: 3 }]);
   });
 
   it("exports only the signed-in user's outcomes and enrollments", async () => {
@@ -40,6 +43,6 @@ describe("learner data export / delete (M8 part)", () => {
     expect(mocks.db.outcome.deleteMany).toHaveBeenCalledWith({ where: { userId: "alice" } });
     expect(mocks.db.cohortEnrollment.deleteMany).toHaveBeenCalledWith({ where: { userId: "alice" } });
     expect(mocks.db.fieldProgress.deleteMany).toHaveBeenCalledWith({ where: { userId: "alice" } });
-    expect(mocks.db.$transaction).toHaveBeenCalledWith(["o", "e", "f"]);
+    expect(mocks.db.$transaction).toHaveBeenCalledWith(["c", "o", "e", "f"]);
   });
 });

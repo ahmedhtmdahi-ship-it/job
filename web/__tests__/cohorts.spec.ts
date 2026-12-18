@@ -5,14 +5,16 @@ const mocks = vi.hoisted(() => ({
     institution: { findFirst: vi.fn(), create: vi.fn() },
     user: { findUnique: vi.fn() },
     cohort: { create: vi.fn(), findUnique: vi.fn(), findFirst: vi.fn() },
-    cohortEnrollment: { upsert: vi.fn(), deleteMany: vi.fn() },
+    cohortEnrollment: { upsert: vi.fn(), deleteMany: vi.fn(), findUnique: vi.fn() },
+    consentEvent: { createMany: vi.fn(), findMany: vi.fn() },
+    $transaction: vi.fn(),
     institutionAuditLog: { create: vi.fn(), findMany: vi.fn() },
   },
 }));
 vi.mock("@/lib/db", () => ({ default: mocks.db }));
 
 import { canCreateInstitution, institutionCreatorEmails } from "@/lib/cohorts/roles";
-import { auditTrail, cohortReport, cohortReportCsv, createCohort, joinCohort, newInviteCode, viewCohortReport } from "@/lib/cohorts/service";
+import { auditTrail, cohortReport, cohortReportCsv, consentEventRows, CONSENT_FORM_VERSION, createCohort, joinCohort, leaveCohort, newInviteCode, viewCohortReport } from "@/lib/cohorts/service";
 
 const paidProposal = (paidAt: string) => ({
   appliedAt: new Date("2026-09-02T10:00:00Z"),
@@ -70,12 +72,20 @@ describe("cohort service", () => {
   });
 
   it("joinCohort: privacy by default, and sharing a name implies being counted", async () => {
+    mocks.db.$transaction.mockImplementation(async (fn: (tx: unknown) => unknown) => fn(mocks.db));
+    mocks.db.cohortEnrollment.findUnique.mockResolvedValue(null);
+    mocks.db.cohortEnrollment.upsert.mockResolvedValue({ id: "en1" });
     mocks.db.cohort.findUnique.mockResolvedValue({ id: "c1" });
     await joinCohort("alice", " abcd ", { counted: false, shareName: true });
     expect(mocks.db.cohort.findUnique).toHaveBeenCalledWith({ where: { inviteCode: "ABCD" } });
     expect(mocks.db.cohortEnrollment.upsert).toHaveBeenCalledWith(expect.objectContaining({
       create: { cohortId: "c1", userId: "alice", consentCounted: true, consentNameSharing: true },
     }));
+    // F2: first join logs both consents
+    expect(mocks.db.consentEvent.createMany.mock.calls[0][0].data.map((r: { kind: string; value: boolean; method: string }) => [r.kind, r.value, r.method])).toEqual([
+      ["counted", true, "join"],
+      ["nameSharing", true, "join"],
+    ]);
   });
 
   it("cohortReport is owner-scoped and returns counts, never amounts", async () => {
@@ -166,6 +176,22 @@ describe("cohort service", () => {
     expect(mocks.db.cohort.create.mock.calls[0][0].data).toMatchObject({ startDate: new Date("2026-11-01T00:00:00Z"), graduationDate: null });
     await expect(createCohort("u1", { institutionName: "X", cohortName: "A", startDate: "2026-11-01", graduationDate: "2026-10-01" })).rejects.toThrow("badDate");
     vi.unstubAllEnvs();
+  });
+
+  it("F2: consentEventRows logs only new or changed values, with the form version", () => {
+    const before = { consentCounted: true, consentNameSharing: false };
+    expect(consentEventRows("u", "c", "e", before, before, "update")).toEqual([]);
+    const rows = consentEventRows("u", "c", "e", before, { consentCounted: true, consentNameSharing: true }, "update");
+    expect(rows).toEqual([{ userId: "u", cohortId: "c", enrollmentId: "e", kind: "nameSharing", value: true, method: "update", formVersion: CONSENT_FORM_VERSION }]);
+  });
+
+  it("F2: leaving logs withdrawals for consents that were on, then removes the enrollment", async () => {
+    mocks.db.$transaction.mockImplementation(async (fn: (tx: unknown) => unknown) => fn(mocks.db));
+    mocks.db.cohortEnrollment.findUnique.mockResolvedValue({ id: "en1", consentCounted: true, consentNameSharing: false });
+    mocks.db.cohortEnrollment.deleteMany.mockResolvedValue({ count: 1 });
+    await leaveCohort("alice", "c1");
+    expect(mocks.db.consentEvent.createMany.mock.calls[0][0].data.map((r: { kind: string; value: boolean; method: string }) => [r.kind, r.value, r.method])).toEqual([["counted", false, "leave"]]);
+    expect(mocks.db.cohortEnrollment.deleteMany).toHaveBeenCalledWith({ where: { cohortId: "c1", userId: "alice" } });
   });
 
   it("another user's cohort is notFound", async () => {

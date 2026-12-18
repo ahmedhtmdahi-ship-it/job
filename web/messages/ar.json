@@ -2013,6 +2013,15 @@
     "error_failed": "ما اتحفظش. جرّب تاني."
   },
   "cohorts": {
+    "consentHistoryTitle": "سجل موافقاتك",
+    "consent_counted": "إنك تتحسب في الأرقام",
+    "consent_nameSharing": "إن اسمك يظهر",
+    "consentYes": "وافقت",
+    "consentNo": "مش موافق",
+    "consentMethod_join": "لما انضميت",
+    "consentMethod_update": "غيّرت اختيارك",
+    "consentMethod_leave": "لما خرجت من الدفعة",
+    "consentMethod_delete_data": "لما مسحت بياناتك",
     "startHint": "نسب 30 و60 و90 يوم بتتحسب من اليوم ده، فأي قبض أثناء التدريب بيتحسب.",
     "startDate": "تاريخ بداية الدفعة",
     "error_forbidden": "الحساب ده مش مسموح له يعمل دفعات. لو إنت هيئة، كلّم صاحب التطبيق يضيف إيميلك.",

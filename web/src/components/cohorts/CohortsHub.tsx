@@ -139,7 +139,20 @@ export default function CohortsHub({ data }: { data: Data }) {
           </ul>
         )}
       </div>
-          <div className="space-y-2 rounded-lg border p-4">
+          <div className="space-y-2">
+        <h2 className="text-lg font-semibold">{t("consentHistoryTitle")}</h2>
+        {data.consentHistory.length === 0 ? <p className="text-muted-foreground">{t("empty")}</p> : (
+          <ul className="list-disc space-y-1 ps-5 text-sm" data-testid="consent-history">
+            {data.consentHistory.map((h, i) => (
+              <li key={i}>
+                <bdi dir="ltr">{h.createdAt.slice(0, 16).replace("T", " ")}</bdi> UTC — {h.cohortName ?? "—"} — {t(`consent_${h.kind}`)}: {t(h.value ? "consentYes" : "consentNo")} ({t(`consentMethod_${h.method}`)})
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="space-y-2 rounded-lg border p-4">
         <h2 className="text-lg font-semibold">{t("dataTitle")}</h2>
         <p className="text-muted-foreground text-sm">{t("dataNote")}</p>
         <div className="flex flex-wrap gap-2">

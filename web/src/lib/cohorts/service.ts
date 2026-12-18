@@ -59,6 +59,32 @@ export async function createCohort(
 }
 
 /** Learner joins (or updates their choices). Name sharing implies being counted. */
+/** Version of the consent wording shown when a learner joins or changes consent (privacy page is still a draft). */
+export const CONSENT_FORM_VERSION = "consent-v1-draft-2026-12-18";
+
+type ConsentMethod = "join" | "update" | "leave" | "delete_data";
+
+/** F2: rows for every consent value that is new or changed. Append-only; never updated. */
+export function consentEventRows(
+  userId: string,
+  cohortId: string,
+  enrollmentId: string | null,
+  before: { consentCounted: boolean; consentNameSharing: boolean } | null,
+  after: { consentCounted: boolean; consentNameSharing: boolean },
+  method: ConsentMethod,
+) {
+  const rows: Array<{ userId: string; cohortId: string; enrollmentId: string | null; kind: "counted" | "nameSharing"; value: boolean; method: ConsentMethod; formVersion: string }> = [];
+  const pairs = [
+    ["counted", before?.consentCounted, after.consentCounted],
+    ["nameSharing", before?.consentNameSharing, after.consentNameSharing],
+  ] as const;
+  for (const [kind, prev, next] of pairs) {
+    if (prev === undefined || prev !== next) rows.push({ userId, cohortId, enrollmentId, kind, value: next, method, formVersion: CONSENT_FORM_VERSION });
+  }
+  return rows;
+}
+
+/** Learner joins (or updates their choices). Name sharing implies being counted. Consent changes are logged. */
 export async function joinCohort(
   userId: string,
   inviteCode: string,
@@ -68,15 +94,37 @@ export async function joinCohort(
   if (!cohort) throw new Error("notFound");
   const consentCounted = consent.counted === true || consent.shareName === true;
   const consentNameSharing = consent.shareName === true;
-  return db.cohortEnrollment.upsert({
-    where: { cohortId_userId: { cohortId: cohort.id, userId } },
-    create: { cohortId: cohort.id, userId, consentCounted, consentNameSharing },
-    update: { consentCounted, consentNameSharing },
+  return db.$transaction(async (tx) => {
+    const before = await tx.cohortEnrollment.findUnique({ where: { cohortId_userId: { cohortId: cohort.id, userId } } });
+    const enrollment = await tx.cohortEnrollment.upsert({
+      where: { cohortId_userId: { cohortId: cohort.id, userId } },
+      create: { cohortId: cohort.id, userId, consentCounted, consentNameSharing },
+      update: { consentCounted, consentNameSharing },
+    });
+    const rows = consentEventRows(userId, cohort.id, enrollment.id, before, { consentCounted, consentNameSharing }, before ? "update" : "join");
+    if (rows.length) await tx.consentEvent.createMany({ data: rows });
+    return enrollment;
   });
 }
 
 export async function leaveCohort(userId: string, cohortId: string) {
-  return db.cohortEnrollment.deleteMany({ where: { cohortId, userId } });
+  return db.$transaction(async (tx) => {
+    const before = await tx.cohortEnrollment.findUnique({ where: { cohortId_userId: { cohortId, userId } } });
+    if (!before) return { count: 0 };
+    const rows = consentEventRows(userId, cohortId, before.id, before, { consentCounted: false, consentNameSharing: false }, "leave");
+    if (rows.length) await tx.consentEvent.createMany({ data: rows });
+    return tx.cohortEnrollment.deleteMany({ where: { cohortId, userId } });
+  });
+}
+
+/** The learner's own consent history, newest first. */
+export async function consentHistory(userId: string, take = 50) {
+  return db.consentEvent.findMany({
+    where: { userId },
+    orderBy: { createdAt: "desc" },
+    take,
+    select: { cohortId: true, kind: true, value: true, method: true, formVersion: true, createdAt: true },
+  });
 }
 
 export type CohortReport = {
@@ -207,6 +255,11 @@ function furthestStage(outcomes: OutcomeInput[], today: string): number {
 export async function myCohorts(userId: string) {
   const me = await db.user.findUnique({ where: { id: userId }, select: { email: true } });
   const canCreate = canCreateInstitution(me?.email);
+  const history = await consentHistory(userId);
+  const historyCohorts = history.length
+    ? await db.cohort.findMany({ where: { id: { in: [...new Set(history.map((h) => h.cohortId))] } }, select: { id: true, name: true } })
+    : [];
+  const cohortName = new Map(historyCohorts.map((c) => [c.id, c.name]));
   const [institutions, enrollments] = await Promise.all([
     db.institution.findMany({
       where: { ownerUserId: userId },
@@ -232,6 +285,7 @@ export async function myCohorts(userId: string) {
   ]);
   return {
     canCreate,
+    consentHistory: history.map((h) => ({ ...h, cohortName: cohortName.get(h.cohortId) ?? null, createdAt: h.createdAt.toISOString() })),
     running: institutions.flatMap((inst) =>
       inst.cohorts.map((c) => ({
         id: c.id,

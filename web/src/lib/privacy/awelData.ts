@@ -4,6 +4,7 @@
  * Deleting removes them from every cohort report immediately (reports are computed on read).
  */
 import db from "@/lib/db";
+import { consentEventRows } from "@/lib/cohorts/service";
 
 export async function exportAwelData(userId: string) {
   const [outcomes, enrollments, fieldProgress] = await Promise.all([
@@ -25,11 +26,22 @@ export async function exportAwelData(userId: string) {
     }),
     db.fieldProgress.findMany({ where: { userId }, select: { fieldId: true, checked: true, updatedAt: true } }),
   ]);
-  return { exportedAt: new Date().toISOString(), outcomes, cohortEnrollments: enrollments, fieldProgress };
+  const consentEvents = await db.consentEvent.findMany({
+    where: { userId },
+    orderBy: { createdAt: "asc" },
+    select: { cohortId: true, kind: true, value: true, method: true, formVersion: true, createdAt: true },
+  });
+  return { exportedAt: new Date().toISOString(), outcomes, cohortEnrollments: enrollments, fieldProgress, consentEvents };
 }
 
 export async function deleteAwelData(userId: string) {
-  const [outcomes, enrollments, progress] = await db.$transaction([
+  // F2: leaving every cohort is recorded as a consent withdrawal (history is kept until account deletion).
+  const enrolled = await db.cohortEnrollment.findMany({ where: { userId } });
+  const withdrawals = enrolled.flatMap((e) =>
+    consentEventRows(userId, e.cohortId, e.id, e, { consentCounted: false, consentNameSharing: false }, "delete_data"),
+  );
+  const [, outcomes, enrollments, progress] = await db.$transaction([
+    db.consentEvent.createMany({ data: withdrawals }),
     db.outcome.deleteMany({ where: { userId } }),
     db.cohortEnrollment.deleteMany({ where: { userId } }),
     db.fieldProgress.deleteMany({ where: { userId } }),
