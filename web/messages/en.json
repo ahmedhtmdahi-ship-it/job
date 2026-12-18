@@ -1946,5 +1946,22 @@
       "bayt": "Bayt",
       "paste": "Manual entry"
     }
+  },
+  "cohortReport": {
+    "title": "Paid Employment Cohort Report",
+    "cohortLabel": "Cohort",
+    "asOfLabel": "As of",
+    "sizeLabel": "Consenting cohort size",
+    "window": "Window",
+    "eligible": "Eligible",
+    "paid": "Paid",
+    "rate": "Rate",
+    "d30": "Within 30 days",
+    "d60": "Within 60 days",
+    "d90": "Within 90 days",
+    "suppressed": "The cohort is too small to show results in order to protect privacy",
+    "demoBanner": "Demo data for display only - does not represent real trainees",
+    "print": "Print report",
+    "notAvailable": "N/A"
   }
 }
