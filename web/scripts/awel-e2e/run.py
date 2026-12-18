@@ -103,14 +103,18 @@ with sync_playwright() as p:
     page.screenshot(path=f"{SHOTS}/cohort-report.png", full_page=True)
 
     # --- another user cannot read the report
+    n_before = len(errors)
     lp.goto(f"{BASE}/dashboard/reports/cohort/{cohort_id}", wait_until="networkidle", timeout=180000)
+    # the 404 response for a non-owner is the expected result, not a page error
+    errors[n_before:] = [e for e in errors[n_before:] if "status of 404" not in e]
     ok("non-owner gets not found", "غير موجود" in lp.locator("body").inner_text() and "متدرب تجريبي 1 — قبض" not in lp.locator("body").inner_text())
 
     # --- library page
     page.goto(f"{BASE}/dashboard/library", wait_until="networkidle", timeout=180000)
-    ok("library page lists 5 fields", page.locator("details[data-testid^='field-']").count() == 5)
-    page.locator("details[data-testid='field-data-excel'] summary").click()
-    ok("library shows sources with read dates", page.get_by_text("(اتقرا 2026-12-18)").first.is_visible())
+    ok("library page lists 8 fields", page.locator("details[data-testid^='field-']").count() == 8)
+    page.locator("details[data-testid='field-excel-data-entry'] summary").click()
+    ok("library shows sources with read dates", page.locator("details[open] bdi", has_text="2026-12-18").first.is_visible())
+    ok("library shows sourced pay evidence", page.get_by_text("الفلوس").first.is_visible() and page.locator("[data-testid=pay-evidence]").first.is_visible())
     page.screenshot(path=f"{SHOTS}/library.png", full_page=True)
     b.close()
 
