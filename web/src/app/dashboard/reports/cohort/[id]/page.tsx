@@ -11,6 +11,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
   const {id}=await params;
   const t=await getTranslations('cohortReport');
   const c=await getTranslations('cohorts');
+  const o=await getTranslations('outcomes');
   let report;
   try { report=await getCohortReport(id); }
   catch(error){ if(error instanceof Error && error.message==='notFound') notFound(); throw error; }
@@ -31,6 +32,17 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
             {report.roster.map((r,i)=><li key={`${r.name}-${i}`}>{r.name} — {c(`stage_${r.stage}`)}</li>)}
           </ul>
         )}
+        {report.funnel ? (
+          <>
+            <h2 className="text-lg font-semibold">{c('funnelTitle')}</h2>
+            <p className="text-muted-foreground text-sm">{c('funnelNote')}</p>
+            <ol className="list-decimal ps-5" data-testid="funnel">
+              {(['applied','responded','interviewed','hired','paid'] as const).map((st)=>(
+                <li key={st}>{o(`stage_${st}`)}: {report.funnel![st]}</li>
+              ))}
+            </ol>
+          </>
+        ) : null}
         <ExportCsvButton cohortId={report.cohortId}/>
         <h2 className="text-lg font-semibold">{c('auditTitle')}</h2>
         <ul className="text-muted-foreground list-disc ps-5 text-sm" data-testid="audit-trail">

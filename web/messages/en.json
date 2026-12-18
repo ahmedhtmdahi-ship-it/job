@@ -1997,6 +1997,8 @@
     "error_failed": "Not saved. Try again."
   },
   "cohorts": {
+    "funnelTitle": "How far they got (counted learners)",
+    "funnelNote": "Each stage includes everyone who reached it or a later one. Payment counts only when verified.",
     "exportCsv": "Download funder report (CSV — counts only)",
     "auditTitle": "Cohort access log",
     "audit_view_report": "Opened report",

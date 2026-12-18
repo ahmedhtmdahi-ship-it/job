@@ -64,6 +64,8 @@ describe("cohort service", () => {
     expect(r.payout.suppressed).toBe(false);
     expect(r.payout.paid).toEqual({ d30: 1, d60: 2, d90: 2 });
     expect(r.roster).toEqual([{ name: "Learner 1", stage: "paid" }]);
+    // learners 1 and 2 applied, were hired and verified paid; learner 6 is not counted
+    expect(r.funnel).toEqual({ applied: 2, responded: 2, interviewed: 2, hired: 2, paid: 2 }); // "reached this stage or a later one"
     expect(JSON.stringify(r)).not.toContain("500");
   });
 
@@ -76,6 +78,26 @@ describe("cohort service", () => {
     expect(r.payout.suppressed).toBe(true);
     expect(r.payout.paid).toEqual({ d30: null, d60: null, d90: null });
     expect(r.roster).toEqual([]);
+    expect(r.funnel).toBeNull();
+  });
+
+  it("funnel is cumulative, ignores rule-breaking outcomes and counts only consenting learners", async () => {
+    const applied = { appliedAt: new Date("2026-09-02T10:00:00Z"), outcome: null };
+    const interviewed = { appliedAt: new Date("2026-09-02T10:00:00Z"), outcome: { respondedAt: new Date("2026-09-04T00:00:00Z"), interviewedAt: new Date("2026-09-06T00:00:00Z"), hiredAt: null, paidAt: null, paidAmount: null, paidCurrency: null, verificationMethod: null } };
+    const badPaid = { appliedAt: new Date("2026-09-02T10:00:00Z"), outcome: { respondedAt: null, interviewedAt: null, hiredAt: null, paidAt: new Date("2026-08-01T00:00:00Z"), paidAmount: 5, paidCurrency: "EGP", verificationMethod: "receipt" } };
+    mocks.db.cohort.findFirst.mockResolvedValue({
+      id: "c1", institutionId: "i1", name: "Cohort", graduationDate: new Date("2026-09-01T00:00:00Z"), institution: { name: "Inst" },
+      enrollments: [
+        enrollment(1, true, false, [paidProposal("2026-09-20")]),
+        enrollment(2, true, false, [interviewed, applied]),
+        enrollment(3, true, false, [applied]),
+        enrollment(4, true, false, [badPaid]),
+        enrollment(5, true, false),
+        enrollment(6, false, false, [paidProposal("2026-09-20")]),
+      ],
+    });
+    const r = await cohortReport("owner", "c1", "2026-12-18");
+    expect(r.funnel).toEqual({ applied: 3, responded: 2, interviewed: 2, hired: 1, paid: 1 });
   });
 
   it("another user's cohort is notFound", async () => {
@@ -112,7 +134,9 @@ describe("funder CSV export", () => {
     const csv = cohortReportCsv({
       ...base,
       payout: { size: 5, suppressed: false, eligible: { d30: 5, d60: 5, d90: 5 }, paid: { d30: 1, d60: 2, d90: 2 }, rate: { d30: 0.2, d60: 0.4, d90: 0.4 } },
+      funnel: { applied: 4, responded: 3, interviewed: 2, hired: 2, paid: 2 },
     });
+    expect(csv).toContain('"hired","2"');
     expect(csv).toContain('"30","5","1","0.2"');
     expect(csv).toContain('"cohort","\'=HYPERLINK(""x"")"');
     expect(csv).toContain('"institution","مركز ""تجريبي"""');
@@ -124,7 +148,9 @@ describe("funder CSV export", () => {
       ...base,
       roster: [],
       payout: { size: 3, suppressed: true, eligible: { d30: 3, d60: 3, d90: 3 }, paid: { d30: null, d60: null, d90: null }, rate: { d30: null, d60: null, d90: null } },
+      funnel: null,
     });
+    expect(csv).toContain('"applied","SUPPRESSED (n<5)"');
     expect(csv).toContain('"30","SUPPRESSED (n<5)","SUPPRESSED (n<5)","SUPPRESSED (n<5)"');
     expect(csv.split("\r\n").filter((l) => l.startsWith('"60"'))[0]).not.toMatch(/"3"/);
   });

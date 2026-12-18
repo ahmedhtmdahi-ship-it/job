@@ -56,6 +56,8 @@ describe.skipIf(!url)("M4 + M5 on a real database", () => {
     expect(report.payout.size).toBe(5);
     expect(report.payout.paid).toEqual({ d30: 1, d60: 2, d90: 2 });
     expect(report.roster).toEqual([{ name: `Fictional ${users[0]}`, stage: "paid" }]);
+    // all 5 counted learners applied (seeded); 2 have verified pay; learner 2's invalid payment was refused
+    expect(report.funnel).toEqual({ applied: 5, responded: 2, interviewed: 2, hired: 2, paid: 2 });
     await expect(service.cohortReport(users[1], cohort.id, "2026-12-18")).rejects.toThrow("notFound");
 
     // E6: viewing writes an audit row with counts only; the DB refuses "names shown" on a suppressed report

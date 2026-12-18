@@ -11,7 +11,7 @@
 import { randomBytes } from "crypto";
 import db from "@/lib/db";
 import { cohortPayout, type CohortPayout } from "@/lib/metrics/cohort";
-import { toCohortMember, toIsoDay, type OutcomeInput } from "@/lib/outcomes/lifecycle";
+import { isVerifiedPaid, OUTCOME_STAGES, toCohortMember, toIsoDay, validateOutcome, type OutcomeInput, type OutcomeStage } from "@/lib/outcomes/lifecycle";
 
 export const MIN_COHORT = 5;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -80,6 +80,8 @@ export type CohortReport = {
   enrolled: number;
   payout: CohortPayout;
   roster: Array<{ name: string; stage: "paid" | "notPaid" }>;
+  /** Counted learners who reached each stage or a later one. Null when suppressed. */
+  funnel: Record<OutcomeStage, number> | null;
 };
 
 /** Only the institution owner can read it. Returns counts, plus names of learners who opted in. */
@@ -134,11 +136,22 @@ export async function cohortReport(ownerUserId: string, cohortId: string, asOf: 
     }));
     return {
       enrollment: e,
+      furthest: furthestStage(outcomes, asOf),
       member: toCohortMember({ id: e.userId, enrolledAt: graduation, consent: e.consentCounted }, outcomes, asOf),
     };
   });
 
   const payout = cohortPayout(members.map((m) => m.member), asOf, MIN_COHORT);
+  let funnel: CohortReport["funnel"] = null;
+  if (!payout.suppressed) {
+    funnel = { applied: 0, responded: 0, interviewed: 0, hired: 0, paid: 0 };
+    for (const m of members) {
+      if (!m.enrollment.consentCounted || m.furthest < 0) continue;
+      OUTCOME_STAGES.forEach((stage, i) => {
+        if (i <= m.furthest) funnel![stage] += 1;
+      });
+    }
+  }
   const roster = payout.suppressed
     ? []
     : members
@@ -155,7 +168,26 @@ export async function cohortReport(ownerUserId: string, cohortId: string, asOf: 
     enrolled: cohort.enrollments.length,
     payout,
     roster,
+    funnel,
   };
+}
+
+/**
+ * Index of the furthest stage reached across a learner's outcomes (-1 = none).
+ * Outcomes that break a rule are ignored; "paid" counts only when verified.
+ */
+function furthestStage(outcomes: OutcomeInput[], today: string): number {
+  let best = -1;
+  for (const o of outcomes) {
+    if (!o.appliedAt || validateOutcome(o, today).length) continue;
+    let idx = 0;
+    if (o.respondedAt) idx = 1;
+    if (o.interviewedAt) idx = 2;
+    if (o.hiredAt) idx = 3;
+    if (o.paidAt && isVerifiedPaid(o, today)) idx = 4;
+    best = Math.max(best, idx);
+  }
+  return best;
 }
 
 /** What the signed-in user sees on the cohorts page: cohorts they run, and cohorts they joined. */
@@ -266,6 +298,10 @@ export function cohortReportCsv(report: CohortReport): string {
         ? [days, "SUPPRESSED (n<5)", "SUPPRESSED (n<5)", "SUPPRESSED (n<5)"]
         : [days, report.payout.eligible[key], report.payout.paid[key], report.payout.rate[key]],
     );
+  }
+  rows.push([], ["stage", "counted_learners_reached"]);
+  for (const stage of OUTCOME_STAGES) {
+    rows.push([stage, report.funnel ? report.funnel[stage] : "SUPPRESSED (n<5)"]);
   }
   return rows.map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
