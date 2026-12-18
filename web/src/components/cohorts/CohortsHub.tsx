@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { createCohortAction, deleteMyAwelData, exportMyAwelData, joinCohortAction, leaveCohortAction, type getMyCohorts } from "@/actions/cohort.actions";
+import { createCohortAction, deleteMyAccount, deleteMyAwelData, exportMyAwelData, joinCohortAction, leaveCohortAction, type getMyCohorts } from "@/actions/cohort.actions";
 
 type Data = Awaited<ReturnType<typeof getMyCohorts>>;
 const input = "w-full min-h-11 rounded border bg-background p-2";
@@ -185,6 +185,29 @@ export default function CohortsHub({ data }: { data: Data }) {
             }}
           >
             {t("deleteData")}
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
+            className="min-h-11"
+            disabled={pending}
+            onClick={() => {
+              if (!window.confirm(t("deleteAccountConfirm"))) return;
+              start(async () => {
+                setNotice(null);
+                const r = await deleteMyAccount("DELETE");
+                if (r.ok) {
+                  window.location.href = "/signin";
+                  return;
+                }
+                setNotice({
+                  kind: "error",
+                  text: r.error === "ownsInstitution" ? t("deleteAccountOwner") : r.error === "legacyData" ? t("deleteAccountLegacy", { models: r.models.join("، ") }) : t("error_failed"),
+                });
+              });
+            }}
+          >
+            {t("deleteAccount")}
           </Button>
         </div>
       </div>

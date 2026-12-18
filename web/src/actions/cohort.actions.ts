@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireUser } from "./shared";
 import { auditTrail, cohortReportCsv, createCohort, joinCohort, leaveCohort, myCohorts, viewCohortReport } from "@/lib/cohorts/service";
 import { deleteAwelData, exportAwelData } from "@/lib/privacy/awelData";
+import { deleteAccount } from "@/lib/privacy/deleteAccount";
 
 const id = z.string().min(1).max(100);
 const refresh = () => revalidatePath("/dashboard/cohorts");
@@ -84,4 +85,10 @@ export async function deleteMyAwelData(confirmation: string): Promise<Result> {
   await deleteAwelData(user.id);
   refresh();
   return { ok: true, error: null };
+}
+
+export async function deleteMyAccount(confirmation: string) {
+  const user = await requireUser();
+  if (confirmation !== "DELETE") return { ok: false as const, error: "invalid" as const };
+  return deleteAccount(user.id);
 }

@@ -1,8 +1,8 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ join: vi.fn(), create: vi.fn(), leave: vi.fn(), refresh: vi.fn(), exportData: vi.fn(), deleteData: vi.fn() }));
-vi.mock("@/actions/cohort.actions", () => ({ joinCohortAction: mocks.join, createCohortAction: mocks.create, leaveCohortAction: mocks.leave, exportMyAwelData: mocks.exportData, deleteMyAwelData: mocks.deleteData }));
+const mocks = vi.hoisted(() => ({ join: vi.fn(), create: vi.fn(), leave: vi.fn(), refresh: vi.fn(), exportData: vi.fn(), deleteData: vi.fn(), deleteAccount: vi.fn() }));
+vi.mock("@/actions/cohort.actions", () => ({ joinCohortAction: mocks.join, createCohortAction: mocks.create, leaveCohortAction: mocks.leave, exportMyAwelData: mocks.exportData, deleteMyAwelData: mocks.deleteData, deleteMyAccount: mocks.deleteAccount }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: mocks.refresh }) }));
 vi.mock("next-intl", async (importOriginal) => {
   const intl = await importOriginal<typeof import("next-intl")>();
@@ -73,5 +73,17 @@ describe("CohortsHub", () => {
   it("F2: shows the learner's consent history", () => {
     render(<CohortsHub data={data} />);
     expect(screen.getByTestId("consent-history").textContent).toContain("دفعة 1 — إنك تتحسب في الأرقام: وافقت (لما انضميت)");
+  });
+
+  it("E5: account deletion asks first and explains why it was refused", async () => {
+    mocks.deleteAccount.mockResolvedValue({ ok: false, error: "legacyData", models: ["question"] });
+    const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+    render(<CohortsHub data={data} />);
+    fireEvent.click(screen.getByRole("button", { name: "امسح حسابي كله" }));
+    expect(mocks.deleteAccount).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "امسح حسابي كله" }));
+    await waitFor(() => expect(mocks.deleteAccount).toHaveBeenCalledWith("DELETE"));
+    expect((await screen.findByRole("alert")).textContent).toContain("question");
+    confirm.mockRestore();
   });
 });

@@ -2013,6 +2013,10 @@
     "error_failed": "Not saved. Try again."
   },
   "cohorts": {
+    "deleteAccount": "Delete my whole account",
+    "deleteAccountConfirm": "This deletes your whole account: outcomes, portfolio, cohorts, consent history, opportunities and proposals. It cannot be undone. Continue?",
+    "deleteAccountOwner": "You own an institution with cohorts. Hand it over or close it first.",
+    "deleteAccountLegacy": "Some older data is not deleted from here ({models}). Remove it from its pages first, or contact the app owner.",
     "printHeading": "Cohort outcome report for the funder",
     "printNote": "Aggregated counts only; no names or amounts. Learners are counted only with their consent, and any group of fewer than five is withheld. The 30, 60 and 90-day periods run from the cohort start date, and a payment counts only when verified.",
     "consentHistoryTitle": "Your consent history",
