@@ -106,7 +106,7 @@ describe("portfolio service", () => {
 
 describe("PortfolioBuilder", () => {
   beforeEach(() => vi.resetAllMocks());
-  const data = { entries: [], profile: { userId: "alice", slug: "p-abc", displayName: "A", isPublic: false, updatedAt: new Date() } };
+  const data = { entries: [], profile: { id: "pp1", userId: "alice", slug: "p-abc", displayName: "A", isPublic: false, updatedAt: new Date() } };
 
   it("shows template sections in Arabic and blocks an unsupported number before calling the server", async () => {
     render(<PortfolioBuilder data={data} initialFieldId={field.id} origin="http://localhost" />);

@@ -818,6 +818,8 @@ model SourceCache {
 
 
 model Proposal {
+  sentences Json @default("[]")
+  userConfirmed Boolean @default(false)
   id String @id @default(uuid())
   userId String
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -962,7 +964,8 @@ model PortfolioEntry {
 
 /// M6: opt-in public portfolio page at /p/[slug]. Off by default.
 model PortfolioProfile {
-  userId String @id
+  id String @id @default(uuid())
+  userId String @unique
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   slug String @unique
   displayName String

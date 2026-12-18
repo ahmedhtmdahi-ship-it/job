@@ -16,17 +16,21 @@ CREATE TABLE "PortfolioEntry" (
 
 -- CreateTable
 CREATE TABLE "PortfolioProfile" (
+    "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "slug" TEXT NOT NULL,
     "displayName" TEXT NOT NULL,
     "isPublic" BOOLEAN NOT NULL DEFAULT false,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    CONSTRAINT "PortfolioProfile_pkey" PRIMARY KEY ("userId")
+    CONSTRAINT "PortfolioProfile_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
 CREATE INDEX "PortfolioEntry_userId_updatedAt_idx" ON "PortfolioEntry"("userId", "updatedAt");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "PortfolioProfile_userId_key" ON "PortfolioProfile"("userId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "PortfolioProfile_slug_key" ON "PortfolioProfile"("slug");
