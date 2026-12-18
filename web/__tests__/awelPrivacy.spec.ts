@@ -5,6 +5,8 @@ const mocks = vi.hoisted(() => ({
     outcome: { findMany: vi.fn(), deleteMany: vi.fn() },
     cohortEnrollment: { findMany: vi.fn(), deleteMany: vi.fn() },
     consentEvent: { findMany: vi.fn(), createMany: vi.fn() },
+    portfolioEntry: { findMany: vi.fn(), deleteMany: vi.fn() },
+    portfolioProfile: { findUnique: vi.fn(), deleteMany: vi.fn() },
     fieldProgress: { findMany: vi.fn(), deleteMany: vi.fn() },
     $transaction: vi.fn(),
   },
@@ -24,7 +26,10 @@ describe("learner data export / delete (M8 part)", () => {
     mocks.db.fieldProgress.deleteMany.mockReturnValue("f");
     mocks.db.consentEvent.findMany.mockResolvedValue([]);
     mocks.db.consentEvent.createMany.mockReturnValue("c");
-    mocks.db.$transaction.mockResolvedValue([{ count: 0 }, { count: 2 }, { count: 1 }, { count: 3 }]);
+    mocks.db.portfolioEntry.findMany.mockResolvedValue([]);
+    mocks.db.portfolioEntry.deleteMany.mockReturnValue("pe");
+    mocks.db.portfolioProfile.deleteMany.mockReturnValue("pp");
+    mocks.db.$transaction.mockResolvedValue([{ count: 0 }, { count: 2 }, { count: 1 }, { count: 3 }, { count: 4 }, { count: 1 }]);
   });
 
   it("exports only the signed-in user's outcomes and enrollments", async () => {
@@ -39,10 +44,10 @@ describe("learner data export / delete (M8 part)", () => {
   });
 
   it("deletes both kinds of records for that user in one transaction", async () => {
-    expect(await deleteAwelData("alice")).toEqual({ outcomes: 2, cohortEnrollments: 1, fieldProgress: 3 });
+    expect(await deleteAwelData("alice")).toEqual({ outcomes: 2, cohortEnrollments: 1, fieldProgress: 3, portfolioEntries: 4 });
     expect(mocks.db.outcome.deleteMany).toHaveBeenCalledWith({ where: { userId: "alice" } });
     expect(mocks.db.cohortEnrollment.deleteMany).toHaveBeenCalledWith({ where: { userId: "alice" } });
     expect(mocks.db.fieldProgress.deleteMany).toHaveBeenCalledWith({ where: { userId: "alice" } });
-    expect(mocks.db.$transaction).toHaveBeenCalledWith(["c", "o", "e", "f"]);
+    expect(mocks.db.$transaction).toHaveBeenCalledWith(["c", "o", "e", "f", "pe", "pp"]);
   });
 });

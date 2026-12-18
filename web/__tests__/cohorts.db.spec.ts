@@ -86,7 +86,7 @@ describe.skipIf(!url)("M4 + M5 on a real database", () => {
     const exported = await privacy.exportAwelData(users[0]);
     expect(exported.outcomes).toHaveLength(1);
     expect(exported.cohortEnrollments).toHaveLength(1);
-    expect(await privacy.deleteAwelData(users[0])).toEqual({ outcomes: 1, cohortEnrollments: 1, fieldProgress: 0 });
+    expect(await privacy.deleteAwelData(users[0])).toEqual({ outcomes: 1, cohortEnrollments: 1, fieldProgress: 0, portfolioEntries: 0 });
     expect(await db.outcome.count({ where: { userId: users[0] } })).toBe(0);
     expect(await db.outcome.count({ where: { userId: users[1] } })).toBe(1);
     expect(exported.consentEvents.length).toBe(2);
