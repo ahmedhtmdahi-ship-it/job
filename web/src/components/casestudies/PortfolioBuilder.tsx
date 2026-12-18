@@ -43,6 +43,29 @@ export default function PortfolioBuilder({ data, initialFieldId, origin }: { dat
   const [notice, setNotice] = useState("");
   const [isPublic, setIsPublic] = useState(data.profile.isPublic);
   const [displayName, setDisplayName] = useState(data.profile.displayName);
+  // optimistic per-entry visibility so the checkbox answers immediately
+  const [publicIds, setPublicIds] = useState<Set<string>>(() => new Set(data.entries.filter((x) => x.isPublic).map((x) => x.id)));
+  const togglePublic = (entryId: string, on: boolean) => {
+    setPublicIds((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(entryId);
+      else next.delete(entryId);
+      return next;
+    });
+    start(async () => {
+      const r = await setPortfolioEntryPublic(entryId, on);
+      if (!r?.ok) {
+        setPublicIds((prev) => {
+          const next = new Set(prev);
+          if (on) next.delete(entryId);
+          else next.add(entryId);
+          return next;
+        });
+        setNotice("ما اتحفظش. جرّب تاني.");
+      }
+      router.refresh();
+    });
+  };
 
   const template = useMemo(() => templateFor(fieldId), [fieldId]);
   const field = fields.find((f) => f.id === fieldId)!;
@@ -187,7 +210,7 @@ export default function PortfolioBuilder({ data, initialFieldId, origin }: { dat
                   <span className="text-muted-foreground text-sm">{fields.find((f) => f.id === e.fieldId)?.name ?? e.fieldId}</span>
                 </div>
                 <label className="flex min-h-11 items-center gap-2">
-                  <input type="checkbox" className="size-5" checked={e.isPublic} onChange={(ev) => start(async () => { await setPortfolioEntryPublic(e.id, ev.target.checked); router.refresh(); })} />
+                  <input type="checkbox" className="size-5" checked={publicIds.has(e.id)} onChange={(ev) => togglePublic(e.id, ev.target.checked)} />
                   <span>تظهر في صفحتي العامة</span>
                 </label>
                 <div className="flex flex-wrap gap-2">

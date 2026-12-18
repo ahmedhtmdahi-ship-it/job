@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
     user: { findUnique: vi.fn() },
   },
   save: vi.fn(),
+  setPublic: vi.fn(),
   refresh: vi.fn(),
 }));
 vi.mock("@/lib/db", () => ({ default: mocks.db }));
@@ -15,7 +16,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: mocks.refresh }
 vi.mock("@/actions/portfolio.actions", () => ({
   savePortfolioEntry: mocks.save,
   deletePortfolioEntry: vi.fn(),
-  setPortfolioEntryPublic: vi.fn(),
+  setPortfolioEntryPublic: mocks.setPublic,
   setPortfolioProfile: vi.fn(),
 }));
 
@@ -124,6 +125,17 @@ describe("PortfolioBuilder", () => {
     await waitFor(() => expect(mocks.save).toHaveBeenCalled());
     expect(mocks.save.mock.calls[0][0]).toMatchObject({ fieldId: field.id, title: "تنظيف شيت", evidence: "ملف قبل فيه 40 صف مكرر" });
     expect(await screen.findByRole("status")).toBeTruthy();
+  });
+
+  it("making one entry public answers immediately and rolls back if the server refuses", async () => {
+    const entry = { id: "e1", userId: "alice", fieldId: field.id, title: "شغلانة", sections: good, evidence: "40", isPublic: false, version: 1, createdAt: new Date(), updatedAt: new Date() };
+    mocks.setPublic.mockResolvedValue({ ok: false });
+    render(<PortfolioBuilder data={{ ...data, entries: [entry] }} initialFieldId={field.id} origin="http://localhost" />);
+    const box = screen.getByLabelText("تظهر في صفحتي العامة") as HTMLInputElement;
+    fireEvent.click(box);
+    expect(box.checked).toBe(true);
+    await waitFor(() => expect(mocks.setPublic).toHaveBeenCalledWith("e1", true));
+    await waitFor(() => expect(box.checked).toBe(false));
   });
 
   it("the public page is off by default and shows no link", () => {
