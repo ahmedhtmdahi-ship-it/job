@@ -100,11 +100,11 @@ export default function CohortsHub({ data }: { data: Data }) {
           <span className="block font-medium">{t("cohortName")}</span>
           <input className={input} value={cohortName} onChange={(e) => setCohortName(e.target.value)} required maxLength={120} />
         </label>
-        <label className="block space-y-1">
-          <span className="block font-medium">{t("graduationDate")}</span>
-          <input type="date" className={input} value={graduationDate} onChange={(e) => setGraduationDate(e.target.value)} required />
-          <span className="text-muted-foreground block text-sm">{t("graduationHint")}</span>
-        </label>
+        <div className="space-y-1">
+          <label htmlFor="cohort-graduation" className="block font-medium">{t("graduationDate")}</label>
+          <input id="cohort-graduation" type="date" className={input} value={graduationDate} onChange={(e) => setGraduationDate(e.target.value)} required aria-describedby="cohort-graduation-hint" />
+          <p id="cohort-graduation-hint" className="text-muted-foreground text-sm">{t("graduationHint")}</p>
+        </div>
         <Button type="submit" disabled={pending} className="min-h-11">{t("create")}</Button>
       </form>
 

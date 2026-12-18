@@ -55,10 +55,10 @@ export default function OutcomeTracker({
     }));
   };
 
-  const save = () =>
+  const save = () => {
+    setMessages([]);
+    setSaved(false);
     start(async () => {
-      setMessages([]);
-      setSaved(false);
       try {
         const result = await writeOutcome({
           opportunityId,
@@ -73,6 +73,7 @@ export default function OutcomeTracker({
           verificationNote: form.verificationNote ?? "",
         });
         if (result.ok) {
+          setMessages([]);
           setSaved(true);
           router.refresh();
         } else {
@@ -83,6 +84,7 @@ export default function OutcomeTracker({
         setMessages([t("error_failed")]);
       }
     });
+  };
 
   return (
     <section dir="rtl" className="space-y-3 rounded-lg border p-4" aria-labelledby="outcome-title">
@@ -96,40 +98,40 @@ export default function OutcomeTracker({
       ) : null}
       <div className="grid gap-3 sm:grid-cols-2">
         {DATE_FIELDS.map((key) => (
-          <label key={key} className="space-y-1">
-            <span className="block font-medium">{t(key)}</span>
-            <input type="date" className={field} value={form[key] ?? ""} max={today} onChange={(e) => set(key, e.target.value)} />
-          </label>
+          <div key={key} className="space-y-1">
+            <label htmlFor={`outcome-${key}`} className="block font-medium">{t(key)}</label>
+            <input id={`outcome-${key}`} type="date" className={field} value={form[key] ?? ""} max={today} onChange={(e) => set(key, e.target.value)} />
+          </div>
         ))}
       </div>
       {form.paidAt ? (
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="space-y-1">
-            <span className="block font-medium">{t("paidAmount")}</span>
-            <input type="number" min="1" step="any" inputMode="decimal" className={field} value={form.paidAmount ?? ""} onChange={(e) => set("paidAmount", e.target.value)} />
-          </label>
-          <label className="space-y-1">
-            <span className="block font-medium">{t("paidCurrency")}</span>
-            <select className={field} value={form.paidCurrency ?? ""} onChange={(e) => set("paidCurrency", e.target.value)}>
+          <div className="space-y-1">
+            <label htmlFor="outcome-amount" className="block font-medium">{t("paidAmount")}</label>
+            <input id="outcome-amount" type="number" min="1" step="any" inputMode="decimal" className={field} value={form.paidAmount ?? ""} onChange={(e) => set("paidAmount", e.target.value)} />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="outcome-currency" className="block font-medium">{t("paidCurrency")}</label>
+            <select id="outcome-currency" className={field} value={form.paidCurrency ?? ""} onChange={(e) => set("paidCurrency", e.target.value)}>
               <option value="">{t("methodNone")}</option>
               {PAID_CURRENCIES.map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>
-          </label>
-          <label className="space-y-1">
-            <span className="block font-medium">{t("verificationMethod")}</span>
-            <select className={field} value={form.verificationMethod ?? ""} onChange={(e) => set("verificationMethod", e.target.value)}>
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="outcome-method" className="block font-medium">{t("verificationMethod")}</label>
+            <select id="outcome-method" className={field} value={form.verificationMethod ?? ""} onChange={(e) => set("verificationMethod", e.target.value)}>
               <option value="">{t("methodNone")}</option>
               {VERIFICATION_METHODS.map((m) => (
                 <option key={m} value={m}>{t(`method_${m}`)}</option>
               ))}
             </select>
-          </label>
-          <label className="space-y-1">
-            <span className="block font-medium">{t("verificationNote")}</span>
-            <input type="text" maxLength={500} className={field} value={form.verificationNote ?? ""} onChange={(e) => setForm((f) => ({ ...f, verificationNote: e.target.value }))} />
-          </label>
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="outcome-note" className="block font-medium">{t("verificationNote")}</label>
+            <input id="outcome-note" type="text" maxLength={500} className={field} value={form.verificationNote ?? ""} onChange={(e) => setForm((f) => ({ ...f, verificationNote: e.target.value }))} />
+          </div>
         </div>
       ) : null}
       {messages.length ? (
