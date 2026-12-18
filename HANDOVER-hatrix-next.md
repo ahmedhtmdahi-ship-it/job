@@ -26,7 +26,7 @@
 | **E6** ملف القفل: `npm ci` كان بيفشل وبقى شغال | ✅ | `f6399e5` | فولدر نضيف: قبل `EUSAGE`، وبعد `added 886 packages`، exit 0 |
 | **E6** تحذير hydration بتاع Radix | ⬜ ما اتصلّحش | — | بيظهر في `next dev` بس وأحيانًا. نسخة الإنتاج `0 page errors` |
 
-**نتيجة المتصفح النهائية على نسخة الإنتاج** (`next build` ← EXIT 0، وبعدين `next start`، والكود من `f6399e5` ماعدا ملف القفل، والتشغيل كان بعد `ad8e92e`):
+**نتيجة المتصفح النهائية على نسخة الإنتاج** (`next build` ← EXIT 0، وبعدين `next start`، على commit `f6399e5`):
 ```
 PASS cohorts page renders Arabic heading
 PASS invite code shown (FHV77F7JYF)
@@ -79,17 +79,18 @@ PASS no horizontal overflow at 360px on privacy page (overflow=0)
 | --- | --- | --- | --- |
 | M0 لحد M2 (JobSync + عربي RTL + مصادر الفرص) | `m0-jobsync`, `m1-*`, `m2-sources` | **في main** | 0 commits زيادة عن main |
 | M3 (العروض + بوابة الصدق) | `m3-proposals` | **في main** (PR #5) | |
-| M3.1 (جمل بمراجع + تأكيد كلام المستخدم) | `m31-proposals` (PR #6، **draft، مفتوح**) | **مستني حاتم** | GitHub بيقول `mergeable_state: clean` على main. لو اتدمج مع `hatrix/next` فيه تعارض بسيط في `web/messages/en.json` بس (اتجرّب محليًا ومن غير ما يترفع) |
+| M3.1 (جمل بمراجع + تأكيد كلام المستخدم) | `m31-proposals` (PR #6، draft، مفتوح وما اتلمسش) | **اتدمج في hatrix/next** (`a857731`) | الدمج في main لسه قرار |
 | M5 جزء 1 (حساب 30/60/90 + صفحة بداتا وهمية) | `hatrix/m5-cohort-metrics` | **اتدمج في hatrix/next** | |
 | شيل Ollama (قرار حاتم 14 ديسمبر) | `hatrix/remove-ollama` | **اتدمج في hatrix/next** | |
 | نسخة الديسكتوب القديمة | `codex/job-desktop-0.3` | ما اتلمسش | مش جزء من تطبيق الويب |
-| M6.0 (معالج البورتفوليو) | — | **مش على GitHub** | الـ6 patches عند GLM لسه |
+| M6 (البورتفوليو ودراسات الحالة) | `hatrix/next` | **اتعمل هنا (E2)** | كود GLM القديم مش على GitHub، فاتبنى من الأول |
 | M4 (المتابعة لحد القبض) | `hatrix/next` | **اتعمل دلوقتي** | تحت |
-| M5 بداتا حقيقية (هيئات ودفعات وموافقة) | `hatrix/next` | **اتعمل دلوقتي** | تحت |
+| M5 بداتا حقيقية (مؤسسات ودفعات وموافقة) | `hatrix/next` | **اتعمل** | |
 | مكتبة المجالات | `hatrix/next` | **اتعملت دلوقتي** | تحت |
-| M6.1، M8 (صفحة الخصوصية، تصدير ومسح البيانات)، النشر | — | **ناقص** | |
+| M8 (الخصوصية، التصدير، المسح، سجل الموافقات) | `hatrix/next` | **اتعمل** (المسح الأوتوماتيك والمراجعة القانونية ناقصين) | |
+| النشر | — | **ما اتعملش** (محتاج قرار) | |
 
-**نقطة بداية `hatrix/next`:** main + دمج `hatrix/m5-cohort-metrics` + دمج `hatrix/remove-ollama`. أما M3.1 فـ**ما اتدمجش** علشان القرار في PR #6 بتاعك.
+**نقطة بداية `hatrix/next`:** main + دمج `hatrix/m5-cohort-metrics` + دمج `hatrix/remove-ollama`. وبعدين M3.1 اتدمج فيه في الجلسة التالتة (`a857731`).
 
 ## 2) اللي اتعمل على `hatrix/next` (الـcommits)
 | commit | إيه |
