@@ -46,7 +46,8 @@
 | `eaecb03` و`5dfff90` و`b1f56ee` | **صفحة خصوصية عامة** `/privacy` بالعربي، بتقول اللي التطبيق بيعمله فعلًا بس (مسودة لحد المراجعة القانونية)، ولينك ليها من صفحة الدفعات وصفحة التسجيل |
 | `45959c4` | التقرير المستخبي بقى بيخبّي «المؤهلين» كمان (زي ملف CSV) |
 | `7e48848` و`518407e` | **A3 أفكار مشاريع بالذكاء الاصطناعي** في صفحة المجال. بنبعت لـ Gemini محتوى المكتبة واللي المتدرب بيكتبه في الخانة بس. كل فكرة لازم تقول مبنية على أنهي مشروع أو مهارة من المكتبة، وأي فكرة فيها كلام عن فلوس أو مش من المكتبة بتترفض. ولو مفيش مفتاح، بيقفل ويقول ده بالعربي. وكل نداء بيتسجّل كـ `field_ideas`. وصفحة الخصوصية بتقول ده |
-| `7601240` | فحص المتصفح بقى بيغطي كل ده (30 فحص) |
+| `7601240` | فحص المتصفح بقى بيغطي كل ده |
+| `6851ce9` | **مراحل الدفعة في التقرير وفي CSV:** قدّم، اترد عليه، انترفيو، اتعيّن، قبض. العدد في كل مرحلة للمحسوبين بس، وبيشمل اللي وصلها أو عدّاها. وأي متابعة فيها غلط ما بتتحسبش. وكله بيستخبّى لو المحسوبين أقل من 5 |
 
 ### قواعد الخصوصية والصدق اللي اتطبقت
 - الهيئة **ما بتشوفش المبلغ أبدًا**. بتشوف أعداد بس.
@@ -95,10 +96,10 @@ __tests__/cohorts.db.spec.ts      1 test   ✓ على Postgres حقيقي (TEST_
 - `npx tsc --noEmit -p tsconfig.json` ← exit 0 (مفيش أخطاء).
 - `npx eslint` على كل الملفات الجديدة والمعدّلة ← exit 0.
 
-**فحص في متصفح حقيقي:** `next dev` على Postgres محلي، ومستخدمين وهميين `@example.test`. السكريبت `web/scripts/awel-e2e/run.py`، واتشغّل على commit `7601240`:
+**فحص في متصفح حقيقي (نسخة الإنتاج):** `npx next build` ← `EXIT 0`، والتحذير الوحيد اللي طلع («Critical dependency» في مكتبة `unpdf` الخارجية) قديم. وبعدين `next start` على Postgres محلي، ومستخدمين وهميين `@example.test`. السكريبت `web/scripts/awel-e2e/run.py`، على commit `6851ce9`:
 ```
 PASS cohorts page renders Arabic heading
-PASS invite code shown (HK5JDDF47U)
+PASS invite code shown (WD7BGB84Z9)
 PASS learner joined via UI
 PASS learner consent stored as opted-in
 PASS no horizontal overflow at 360px on cohorts (overflow=0)
@@ -113,6 +114,7 @@ PASS report shows 5 counted learners
 PASS 30-day paid row shows 1 of 5 (20%)
 PASS roster shows only the opted-in learner
 PASS amount never shown to the institution
+PASS funnel shows 1 paid of the counted learners
 PASS audit log lists report views
 PASS funder CSV has the 30-day row and no names/amounts
 PASS CSV export is logged
@@ -127,22 +129,22 @@ PASS ideas fail closed in Arabic without a Gemini key
 PASS no horizontal overflow at 360px on field page (overflow=0)
 PASS privacy page is public and Arabic
 PASS no horizontal overflow at 360px on privacy page (overflow=0)
-30/30 checks passed, 1 page errors
+31/31 checks passed, 0 page errors
 ```
-**نسخة الإنتاج:** `npx next build` ← `EXIT 0`، والتحذير الوحيد اللي طلع («Critical dependency» في `unpdf`) قديم ومن مكتبة خارجية. وبعدين `next start` واتشغّل نفس فحص المتصفح على نسخة الإنتاج: **`30/30 checks passed, 0 page errors`**. يعني تحذير الـ hydration بيظهر في وضع التطوير بس.
+ونفس الفحص على `next dev` نجح كمان (`31/31`)، بس فيه 2 «page error» وهما تحذير الـ hydration اللي تحت.
 
-ملحوظة صريحة: الـ «page error» الوحيد في التشغيل ده هو تحذير hydration mismatch اللي بيظهر في `next dev` في الـ tooltip/dropdown بتوع القايمة اللي فوق (Radix). اتجرّب وطلع إنه **بيظهر كمان في صفحات ما اتلمستش خالص** (`/dashboard/questions` و`/dashboard/myjobs` و`/dashboard/tasks`)، يعني **مشكلة قديمة في الهيكل العام، مش من الشغل ده**. والسبب بالتحديد: الـ `id` اللي Radix بيحطه لزرار قايمة المستخدم (`ProfileDropdown`، «قائمة المستخدم») بيطلع مختلف بين السيرفر والمتصفح. ما اتصلّحش. وما بيظهرش في نسخة الإنتاج (فوق).
+ملحوظة صريحة: تحذير hydration mismatch بيظهر في `next dev` بس في الـ tooltip/dropdown بتوع القايمة اللي فوق (Radix). اتجرّب وطلع إنه **بيظهر كمان في صفحات ما اتلمستش خالص** (`/dashboard/questions` و`/dashboard/myjobs` و`/dashboard/tasks`)، يعني **مشكلة قديمة في الهيكل العام، مش من الشغل ده**. والسبب بالتحديد: الـ `id` اللي Radix بيحطه لزرار قايمة المستخدم (`ProfileDropdown`، «قائمة المستخدم») بيطلع مختلف بين السيرفر والمتصفح. ما اتصلّحش. وما بيظهرش في نسخة الإنتاج (`0 page errors` فوق).
 
 **مكتبة تيم البحث:** الملف `docs/awel-shoghlana/library/fields.json` من hatrix-team (فرع `awel-shoghlana-research`، commit `8a0c0a1`) **عدّى الفحص** (0 أخطاء) بعد ما قاعدة الأرقام اتظبطت: الرقم في ملاحظة «تلاقي شغل فين» مسموح بس لو المكان ده معاه مصدر. وكل الأرقام عندهم كان ليها مصادر. فحص لينكات الـ31 مصدر بـ curl يوم 2026-12-18: 17 رجّعوا 200، و3 رجّعوا 302، و9 رجّعوا 403 (Upwork وFiverr وPeopleperhour وPayoneer وCanva، وغالبًا دي حماية ضد البوتات)، و**s53 (toloka.ai/annotator_apply) رجّع 404**، و**s21 (sis.gov.eg) ما ردّش**. الاتنين الأخيرين اتعلّم عليهم في الواجهة (`check_note_ar`)، ولازم تيم البحث يراجعهم. **ما اتغيّرش أي حاجة في hatrix-team.**
 
 ### 3ب) النتيجة النهائية للاختبارات كلها
-`npx vitest run --reporter=dot --maxWorkers=2` على commit `7601240`:
+`npx vitest run --reporter=dot --maxWorkers=2` على commit `6851ce9`:
 ```
  Test Files  327 passed | 2 skipped (329)
-      Tests  3854 passed | 13 skipped (3867)
+      Tests  3855 passed | 13 skipped (3868)
 EXIT 0
 ```
-يعني 3795 قديمة (قبل أي تعديل) + 59 جديدة = 3854، ومفيش ولا اختبار قديم وقع. الـ skip الزيادة هو اختبار Postgres الحقيقي (`cohorts.db.spec.ts`)، لأنه بيتعمله skip من غير `TEST_DATABASE_URL`. ولما اتشغّل بالمتغير ده على نفس الـ commit نجح: `Tests 1 passed (1)`. والاختبار ده بيغطي M4 وM5 والتنزيل والمسح وسجل الاطلاع والـ CHECKs على قاعدة حقيقية.
+يعني 3795 قديمة (قبل أي تعديل) + 60 جديدة = 3855، ومفيش ولا اختبار قديم وقع. الـ skip الزيادة هو اختبار Postgres الحقيقي (`cohorts.db.spec.ts`)، لأنه بيتعمله skip من غير `TEST_DATABASE_URL`. ولما اتشغّل بالمتغير ده نجح: `Tests 1 passed (1)`. والاختبار ده بيغطي M4 وM5 والمراحل والتنزيل والمسح وسجل الاطلاع والـ CHECKs على قاعدة حقيقية.
 - `npx tsc --noEmit -p tsconfig.json` ← exit 0.
 - `npx eslint` على الـ44 ملف الجديدين والمعدّلين ← exit 0.
 - `npx prisma migrate deploy` على قاعدة فاضية ← الـ9 migrations كلها اتطبقت. منهم 4 جداد: `outcomes` و`cohorts` و`field_progress` و`institution_audit_log`.
