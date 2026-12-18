@@ -15,6 +15,8 @@ datasource db {
 model User {
   proposals Proposal[]
   outcomes Outcome[]
+  institutions Institution[]
+  cohortEnrollments CohortEnrollment[]
   proposalPriceFloors ProposalPriceFloor[]
   opportunities Opportunity[]
   sourceRuns SourceRun[]
@@ -872,4 +874,42 @@ model Outcome {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([userId, paidAt])
+}
+
+/// M5: a training centre, university or NGO. The owner account manages its cohorts.
+model Institution {
+  id String @id @default(uuid())
+  ownerUserId String
+  owner User @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  name String
+  cohorts Cohort[]
+  createdAt DateTime @default(now())
+  @@index([ownerUserId])
+}
+
+/// M5: a cohort; 30/60/90-day windows are counted from graduationDate.
+model Cohort {
+  id String @id @default(uuid())
+  institutionId String
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  name String
+  graduationDate DateTime
+  inviteCode String @unique
+  enrollments CohortEnrollment[]
+  createdAt DateTime @default(now())
+  @@index([institutionId])
+}
+
+/// M5: a learner in a cohort. Privacy by default: not counted and no name shown until the learner opts in.
+model CohortEnrollment {
+  id String @id @default(uuid())
+  cohortId String
+  cohort Cohort @relation(fields: [cohortId], references: [id], onDelete: Cascade)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  consentCounted Boolean @default(false)
+  consentNameSharing Boolean @default(false)
+  joinedAt DateTime @default(now())
+  @@unique([cohortId, userId])
+  @@index([userId])
 }

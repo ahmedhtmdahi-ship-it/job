@@ -1,0 +1,156 @@
+/**
+ * M5 with real data: institutions create cohorts, learners join with an invite code and
+ * choose what to share, and the institution gets counts only (30/60/90-day verified first pay).
+ *
+ * Privacy rules (blueprint "Privacy-by-Default"):
+ * - a learner is counted only with consentCounted = true (default false);
+ * - names appear only with consentNameSharing = true, and never when the cohort is suppressed;
+ * - fewer than MIN_COHORT counted learners => every number is suppressed;
+ * - payment amounts never leave the learner's own records.
+ */
+import { randomBytes } from "crypto";
+import db from "@/lib/db";
+import { cohortPayout, type CohortPayout } from "@/lib/metrics/cohort";
+import { toCohortMember, toIsoDay, type OutcomeInput } from "@/lib/outcomes/lifecycle";
+
+export const MIN_COHORT = 5;
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+export function newInviteCode(): string {
+  // 10 chars from an unambiguous alphabet
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = randomBytes(10);
+  return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
+}
+
+export async function createCohort(
+  ownerUserId: string,
+  input: { institutionId?: string; institutionName?: string; cohortName: string; graduationDate: string },
+) {
+  if (!ISO.test(input.graduationDate)) throw new Error("badDate");
+  const name = input.cohortName.trim();
+  if (!name) throw new Error("badName");
+  let institutionId = input.institutionId;
+  if (institutionId) {
+    const owned = await db.institution.findFirst({ where: { id: institutionId, ownerUserId } });
+    if (!owned) throw new Error("notFound");
+  } else {
+    const instName = (input.institutionName ?? "").trim();
+    if (!instName) throw new Error("badName");
+    institutionId = (await db.institution.create({ data: { ownerUserId, name: instName } })).id;
+  }
+  return db.cohort.create({
+    data: {
+      institutionId,
+      name,
+      graduationDate: new Date(`${input.graduationDate}T00:00:00Z`),
+      inviteCode: newInviteCode(),
+    },
+  });
+}
+
+/** Learner joins (or updates their choices). Name sharing implies being counted. */
+export async function joinCohort(
+  userId: string,
+  inviteCode: string,
+  consent: { counted: boolean; shareName: boolean },
+) {
+  const cohort = await db.cohort.findUnique({ where: { inviteCode: inviteCode.trim().toUpperCase() } });
+  if (!cohort) throw new Error("notFound");
+  const consentCounted = consent.counted === true || consent.shareName === true;
+  const consentNameSharing = consent.shareName === true;
+  return db.cohortEnrollment.upsert({
+    where: { cohortId_userId: { cohortId: cohort.id, userId } },
+    create: { cohortId: cohort.id, userId, consentCounted, consentNameSharing },
+    update: { consentCounted, consentNameSharing },
+  });
+}
+
+export async function leaveCohort(userId: string, cohortId: string) {
+  return db.cohortEnrollment.deleteMany({ where: { cohortId, userId } });
+}
+
+export type CohortReport = {
+  cohortId: string;
+  cohortName: string;
+  institutionName: string;
+  graduationDate: string;
+  asOf: string;
+  enrolled: number;
+  payout: CohortPayout;
+  roster: Array<{ name: string; stage: "paid" | "notPaid" }>;
+};
+
+/** Only the institution owner can read it. Returns counts, plus names of learners who opted in. */
+export async function cohortReport(ownerUserId: string, cohortId: string, asOf: string): Promise<CohortReport> {
+  const cohort = await db.cohort.findFirst({
+    where: { id: cohortId, institution: { ownerUserId } },
+    select: {
+      id: true,
+      name: true,
+      graduationDate: true,
+      institution: { select: { name: true } },
+      enrollments: {
+        select: {
+          userId: true,
+          consentCounted: true,
+          consentNameSharing: true,
+          user: {
+            select: {
+              name: true,
+              proposals: {
+                where: { appliedAt: { not: null } },
+                select: {
+                  appliedAt: true,
+                  outcome: {
+                    select: {
+                      respondedAt: true, interviewedAt: true, hiredAt: true, paidAt: true,
+                      paidAmount: true, paidCurrency: true, verificationMethod: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  });
+  if (!cohort) throw new Error("notFound");
+  const graduation = toIsoDay(cohort.graduationDate)!;
+
+  const members = cohort.enrollments.map((e) => {
+    const outcomes: OutcomeInput[] = e.user.proposals.map((p) => ({
+      appliedAt: toIsoDay(p.appliedAt),
+      respondedAt: toIsoDay(p.outcome?.respondedAt),
+      interviewedAt: toIsoDay(p.outcome?.interviewedAt),
+      hiredAt: toIsoDay(p.outcome?.hiredAt),
+      paidAt: toIsoDay(p.outcome?.paidAt),
+      paidAmount: p.outcome?.paidAmount ?? null,
+      paidCurrency: p.outcome?.paidCurrency ?? null,
+      verificationMethod: p.outcome?.verificationMethod ?? null,
+    }));
+    return {
+      enrollment: e,
+      member: toCohortMember({ id: e.userId, enrolledAt: graduation, consent: e.consentCounted }, outcomes, asOf),
+    };
+  });
+
+  const payout = cohortPayout(members.map((m) => m.member), asOf, MIN_COHORT);
+  const roster = payout.suppressed
+    ? []
+    : members
+        .filter((m) => m.enrollment.consentCounted && m.enrollment.consentNameSharing)
+        .map((m) => ({ name: m.enrollment.user.name, stage: m.member.firstPaidAt ? ("paid" as const) : ("notPaid" as const) }));
+
+  return {
+    cohortId: cohort.id,
+    cohortName: cohort.name,
+    institutionName: cohort.institution.name,
+    graduationDate: graduation,
+    asOf,
+    enrolled: cohort.enrollments.length,
+    payout,
+    roster,
+  };
+}

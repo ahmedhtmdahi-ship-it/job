@@ -1,0 +1,65 @@
+/**
+ * Integration test against a real, disposable PostgreSQL with all migrations applied.
+ * Skipped unless TEST_DATABASE_URL is set, e.g.
+ *   TEST_DATABASE_URL=postgresql://jobtest:jobtest@localhost:5432/jobtest npx vitest run __tests__/cohorts.db.spec.ts
+ * It creates and deletes its own fictional rows (ids prefixed "itest-").
+ */
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+const url = process.env.TEST_DATABASE_URL;
+
+describe.skipIf(!url)("M4 + M5 on a real database", () => {
+  let db: import("@prisma/client").PrismaClient;
+  let service: typeof import("@/lib/cohorts/service");
+  let outcomes: typeof import("@/lib/outcomes/service");
+  const users = Array.from({ length: 6 }, (_, i) => `itest-u${i}`);
+
+  beforeAll(async () => {
+    process.env.DATABASE_URL = url;
+    const { PrismaClient } = await import("@prisma/client");
+    db = new PrismaClient({ datasources: { db: { url } } });
+    (globalThis as unknown as { prismaGlobal: unknown }).prismaGlobal = db;
+    service = await import("@/lib/cohorts/service");
+    outcomes = await import("@/lib/outcomes/service");
+    await db.user.deleteMany({ where: { id: { startsWith: "itest-" } } });
+    for (const id of users) {
+      await db.user.create({ data: { id, name: `Fictional ${id}`, email: `${id}@example.test`, password: "x" } });
+      await db.opportunity.create({ data: { id: `itest-o-${id}`, userId: id, sourceId: "paste", externalId: id, canonicalUrl: `https://example.test/${id}`, title: "t", description: "d", jobType: "freelance", language: "ar", skills: [] } });
+      await db.proposal.create({ data: { id: `itest-p-${id}`, userId: id, opportunityId: `itest-o-${id}`, language: "ar", risks: [], platform: "paste", appliedAt: new Date("2026-09-05T10:00:00Z") } });
+    }
+  });
+
+  afterAll(async () => {
+    if (!db) return;
+    await db.user.deleteMany({ where: { id: { startsWith: "itest-" } } });
+    await db.$disconnect();
+  });
+
+  it("outcomes are saved through the rules, the DB rejects a paid row without proof, and the cohort report counts only consenting verified payers", async () => {
+    // learners 0 and 1 get a verified first payment; learner 2 records an invalid one (refused)
+    expect(await outcomes.saveOutcome(users[0], `itest-o-${users[0]}`, 0, { hiredAt: "2026-09-10", paidAt: "2026-09-20", paidAmount: 300, paidCurrency: "EGP", verificationMethod: "receipt" }, "2026-12-18")).toEqual({ ok: true });
+    expect(await outcomes.saveOutcome(users[1], `itest-o-${users[1]}`, 0, { paidAt: "2026-10-25", paidAmount: 50, paidCurrency: "USD", verificationMethod: "platform_record" }, "2026-12-18")).toEqual({ ok: true });
+    expect((await outcomes.saveOutcome(users[2], `itest-o-${users[2]}`, 0, { paidAt: "2026-09-01" }, "2026-12-18")).ok).toBe(false);
+    // stale version is a conflict, not an overwrite
+    expect(await outcomes.saveOutcome(users[0], `itest-o-${users[0]}`, 0, { hiredAt: "2026-09-10" }, "2026-12-18")).toEqual({ ok: false, error: "conflict" });
+    // database CHECK is a second line of defence
+    await expect(db.outcome.create({ data: { userId: users[3], proposalId: `itest-p-${users[3]}`, paidAt: new Date() } })).rejects.toThrow();
+
+    const cohort = await service.createCohort(users[5], { institutionName: "Fictional Centre", cohortName: "Fictional cohort", graduationDate: "2026-09-01" });
+    for (let i = 0; i < 5; i++) await service.joinCohort(users[i], cohort.inviteCode, { counted: true, shareName: i === 0 });
+    await service.joinCohort(users[5], cohort.inviteCode, { counted: false, shareName: false });
+
+    const report = await service.cohortReport(users[5], cohort.id, "2026-12-18");
+    expect(report.enrolled).toBe(6);
+    expect(report.payout.size).toBe(5);
+    expect(report.payout.paid).toEqual({ d30: 1, d60: 2, d90: 2 });
+    expect(report.roster).toEqual([{ name: `Fictional ${users[0]}`, stage: "paid" }]);
+    await expect(service.cohortReport(users[1], cohort.id, "2026-12-18")).rejects.toThrow("notFound");
+
+    // a learner leaving drops the cohort under the threshold => everything is suppressed
+    await service.leaveCohort(users[4], cohort.id);
+    const after = await service.cohortReport(users[5], cohort.id, "2026-12-18");
+    expect(after.payout.suppressed).toBe(true);
+    expect(after.roster).toEqual([]);
+  });
+});
