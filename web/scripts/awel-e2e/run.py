@@ -100,6 +100,12 @@ with sync_playwright() as p:
     ok("30-day paid row shows 1 of 5 (20%)", page.locator("tr", has_text="خلال 30 يومًا").inner_text().split("\t")[1:] == ["5", "1", "20%"] or "20%" in page.locator("tr", has_text="خلال 30 يومًا").inner_text())
     ok("roster shows only the opted-in learner", "متدرب تجريبي 1 — قبض" in body and "متدرب تجريبي 2" not in body)
     ok("amount never shown to the institution", "300" not in body)
+    ok("audit log lists report views", page.locator("[data-testid=audit-trail] li").count() >= 2)
+    with page.expect_download(timeout=60000) as dl:
+        page.get_by_role("button", name="نزّل تقرير الممول (CSV — أعداد بس)").click()
+    csv = open(dl.value.path(), encoding="utf-8-sig").read()
+    ok("funder CSV has the 30-day row and no names/amounts", '"30","5","1","0.2"' in csv and "متدرب تجريبي" not in csv and "300" not in csv)
+    ok("CSV export is logged", psql(f"select count(*) from \"InstitutionAuditLog\" where \"cohortId\"='{cohort_id}' and action='export_csv'") == "1")
     page.screenshot(path=f"{SHOTS}/cohort-report.png", full_page=True)
 
     # --- another user cannot read the report
@@ -136,12 +142,25 @@ with sync_playwright() as p:
     page.reload(wait_until="networkidle")
     ok("readiness tick saved across reload", page.locator("#readiness-title ~ ul input[type=checkbox]").first.is_checked())
     ok("readiness counter updated", page.get_by_text(re.compile(r"1 من \d+ خطوات")).is_visible())
+    page.get_by_role("button", name="اقترح أفكار").click()
+    expect(page.locator("#ideas-title ~ p[role=alert]")).to_be_visible(timeout=60000)
+    ok("ideas fail closed in Arabic without a Gemini key", "مفتاح Gemini" in page.locator("#ideas-title ~ p[role=alert]").inner_text())
     # fresh load at phone width (resizing a desktop page keeps the desktop sidebar state)
     lp.goto(f"{BASE}/dashboard/library/excel-data-entry", wait_until="networkidle", timeout=180000)
     ow = lp.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     ok(f"no horizontal overflow at 360px on field page (overflow={ow})", ow <= 0)
     lp.screenshot(path=f"{SHOTS}/field-readiness-360.png", full_page=True)
     b.close()
+
+# privacy page is public
+with sync_playwright() as p2:
+    b2 = p2.chromium.launch(executable_path="/usr/bin/google-chrome")
+    anon = b2.new_page(viewport={"width": 360, "height": 780})
+    anon.goto(f"{BASE}/privacy", wait_until="networkidle", timeout=180000)
+    ok("privacy page is public and Arabic", anon.get_by_role("heading", name="إزاي بنحمي بياناتك", exact=True).is_visible())
+    ow = anon.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    ok(f"no horizontal overflow at 360px on privacy page (overflow={ow})", ow <= 0)
+    b2.close()
 
 for c in checks:
     print(c)
