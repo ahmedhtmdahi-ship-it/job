@@ -256,3 +256,18 @@ html[lang="ar"] body { font-family: var(--font-arabic), var(--font-inter), sans-
 
 /* Goal summary labels need a full line in Arabic, including the streak window. */
 .daily-goals-calendar [class~="gcx:truncate"] { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+
+/* E4: printing a page (e.g. the funder report) shows only the page content, not the app chrome. */
+@media print {
+  #app-sidebar,
+  [data-print-hide] {
+    display: none !important;
+  }
+  [data-print-full] {
+    padding-inline-start: 0 !important;
+    padding-inline-end: 0 !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}

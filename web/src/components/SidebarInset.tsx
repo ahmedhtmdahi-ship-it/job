@@ -13,6 +13,7 @@ function SidebarInset({ children }: { children: React.ReactNode }) {
   const { isOpen, panelWidth, isResizing } = useAgentChat();
   return (
     <div
+      data-print-full
       className={cn(
         "flex flex-1 flex-col sm:gap-4 sm:py-4",
         // Following the drag handle 200ms late reads as lag, not animation.

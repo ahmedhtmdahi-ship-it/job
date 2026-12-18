@@ -22,17 +22,23 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
     suppressed:t('suppressed'),demoBanner:t('demoBanner'),print:t('print'),notAvailable:t('notAvailable'),
   };
   return (
-    <div dir="rtl">
+    <div dir="rtl" data-testid="cohort-report-page">
+      <div className="hidden space-y-1 px-6 pt-6 print:block" data-testid="funder-print-header">
+        <p className="text-lg font-semibold">{c('printHeading')}</p>
+        <p className="text-sm">{c('printNote')}</p>
+      </div>
       <CohortReport demo={false} cohortName={`${report.cohortName} — ${report.institutionName}`} asOf={report.asOf} result={report.payout} labels={labels}/>
       <section className="space-y-2 px-6 pb-6">
         <p className="text-sm">{c('startDate')}: <bdi dir="ltr">{report.startDate}</bdi>{report.graduationDate ? <> · {c('graduationDate')}: <bdi dir="ltr">{report.graduationDate}</bdi></> : null}</p>
         <p className="text-sm">{c('enrolledLabel')}: {report.enrolled}</p>
-        <h2 className="text-lg font-semibold">{c('rosterTitle')}</h2>
-        {report.roster.length===0 ? <p className="text-muted-foreground">{c('empty')}</p> : (
-          <ul className="list-disc ps-5">
-            {report.roster.map((r,i)=><li key={`${r.name}-${i}`}>{r.name} — {c(`stage_${r.stage}`)}</li>)}
-          </ul>
-        )}
+        <div className="space-y-2 print:hidden" data-testid="roster-section">
+          <h2 className="text-lg font-semibold">{c('rosterTitle')}</h2>
+          {report.roster.length===0 ? <p className="text-muted-foreground">{c('empty')}</p> : (
+            <ul className="list-disc ps-5">
+              {report.roster.map((r,i)=><li key={`${r.name}-${i}`}>{r.name} — {c(`stage_${r.stage}`)}</li>)}
+            </ul>
+          )}
+        </div>
         {report.funnel ? (
           <>
             <h2 className="text-lg font-semibold">{c('funnelTitle')}</h2>
@@ -45,6 +51,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
           </>
         ) : null}
         <ExportCsvButton cohortId={report.cohortId}/>
+        <div className="space-y-2 print:hidden">
         <h2 className="text-lg font-semibold">{c('auditTitle')}</h2>
         <ul className="text-muted-foreground list-disc ps-5 text-sm" data-testid="audit-trail">
           {trail.map((a,i)=>(
@@ -53,6 +60,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
             </li>
           ))}
         </ul>
+        </div>
       </section>
     </div>
   );

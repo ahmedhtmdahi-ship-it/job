@@ -2013,6 +2013,8 @@
     "error_failed": "Not saved. Try again."
   },
   "cohorts": {
+    "printHeading": "Cohort outcome report for the funder",
+    "printNote": "Aggregated counts only; no names or amounts. Learners are counted only with their consent, and any group of fewer than five is withheld. The 30, 60 and 90-day periods run from the cohort start date, and a payment counts only when verified.",
     "consentHistoryTitle": "Your consent history",
     "consent_counted": "Being counted in the numbers",
     "consent_nameSharing": "Showing your name",
