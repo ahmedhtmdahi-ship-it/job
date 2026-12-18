@@ -1995,6 +1995,12 @@
     "error_failed": "Not saved. Try again."
   },
   "cohorts": {
+    "dataTitle": "Your Awel Shoghlana data",
+    "dataNote": "Download a copy of your outcomes and cohorts, or delete them. Deleting removes you from every institution's report right away and cannot be undone.",
+    "download": "Download my data",
+    "deleteData": "Delete my outcomes and cohorts",
+    "deleteConfirm": "This deletes all your outcomes (up to payment) and every cohort you joined. It cannot be undone. Continue?",
+    "deleted": "Deleted.",
     "title": "Cohorts",
     "learnerTitle": "I'm a learner: join a cohort",
     "inviteCode": "Cohort code",

@@ -12,6 +12,7 @@ describe.skipIf(!url)("M4 + M5 on a real database", () => {
   let db: import("@prisma/client").PrismaClient;
   let service: typeof import("@/lib/cohorts/service");
   let outcomes: typeof import("@/lib/outcomes/service");
+  let privacy: typeof import("@/lib/privacy/awelData");
   const users = Array.from({ length: 6 }, (_, i) => `itest-u${i}`);
 
   beforeAll(async () => {
@@ -21,6 +22,7 @@ describe.skipIf(!url)("M4 + M5 on a real database", () => {
     (globalThis as unknown as { prismaGlobal: unknown }).prismaGlobal = db;
     service = await import("@/lib/cohorts/service");
     outcomes = await import("@/lib/outcomes/service");
+    privacy = await import("@/lib/privacy/awelData");
     await db.user.deleteMany({ where: { id: { startsWith: "itest-" } } });
     for (const id of users) {
       await db.user.create({ data: { id, name: `Fictional ${id}`, email: `${id}@example.test`, password: "x" } });
@@ -61,5 +63,13 @@ describe.skipIf(!url)("M4 + M5 on a real database", () => {
     const after = await service.cohortReport(users[5], cohort.id, "2026-12-18");
     expect(after.payout.suppressed).toBe(true);
     expect(after.roster).toEqual([]);
+
+    // a learner downloads, then deletes, their records
+    const exported = await privacy.exportAwelData(users[0]);
+    expect(exported.outcomes).toHaveLength(1);
+    expect(exported.cohortEnrollments).toHaveLength(1);
+    expect(await privacy.deleteAwelData(users[0])).toEqual({ outcomes: 1, cohortEnrollments: 1 });
+    expect(await db.outcome.count({ where: { userId: users[0] } })).toBe(0);
+    expect(await db.outcome.count({ where: { userId: users[1] } })).toBe(1);
   });
 });

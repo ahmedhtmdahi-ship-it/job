@@ -3,6 +3,7 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "./shared";
 import { cohortReport, createCohort, joinCohort, leaveCohort, myCohorts } from "@/lib/cohorts/service";
+import { deleteAwelData, exportAwelData } from "@/lib/privacy/awelData";
 
 const id = z.string().min(1).max(100);
 const refresh = () => revalidatePath("/dashboard/cohorts");
@@ -52,4 +53,17 @@ export async function leaveCohortAction(cohortId: string): Promise<Result> {
 export async function getCohortReport(cohortId: string) {
   const user = await requireUser();
   return cohortReport(user.id, id.parse(cohortId), new Date().toISOString().slice(0, 10));
+}
+
+export async function exportMyAwelData() {
+  const user = await requireUser();
+  return exportAwelData(user.id);
+}
+
+export async function deleteMyAwelData(confirmation: string): Promise<Result> {
+  const user = await requireUser();
+  if (confirmation !== "DELETE") return { ok: false, error: "invalid" };
+  await deleteAwelData(user.id);
+  refresh();
+  return { ok: true, error: null };
 }

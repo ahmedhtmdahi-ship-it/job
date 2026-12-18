@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { createCohortAction, joinCohortAction, leaveCohortAction, type getMyCohorts } from "@/actions/cohort.actions";
+import { createCohortAction, deleteMyAwelData, exportMyAwelData, joinCohortAction, leaveCohortAction, type getMyCohorts } from "@/actions/cohort.actions";
 
 type Data = Awaited<ReturnType<typeof getMyCohorts>>;
 const input = "w-full min-h-11 rounded border bg-background p-2";
@@ -125,6 +125,42 @@ export default function CohortsHub({ data }: { data: Data }) {
             ))}
           </ul>
         )}
+      </div>
+          <div className="space-y-2 rounded-lg border p-4">
+        <h2 className="text-lg font-semibold">{t("dataTitle")}</h2>
+        <p className="text-muted-foreground text-sm">{t("dataNote")}</p>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-11"
+            disabled={pending}
+            onClick={() =>
+              start(async () => {
+                const data = await exportMyAwelData();
+                const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "awel-shoghlana-my-data.json";
+                a.click();
+                URL.revokeObjectURL(url);
+              })
+            }
+          >
+            {t("download")}
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
+            className="min-h-11"
+            disabled={pending}
+            onClick={() => {
+              if (window.confirm(t("deleteConfirm"))) run(() => deleteMyAwelData("DELETE"), "deleted");
+            }}
+          >
+            {t("deleteData")}
+          </Button>
+        </div>
       </div>
     </section>
   );

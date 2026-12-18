@@ -1,8 +1,8 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ join: vi.fn(), create: vi.fn(), leave: vi.fn(), refresh: vi.fn() }));
-vi.mock("@/actions/cohort.actions", () => ({ joinCohortAction: mocks.join, createCohortAction: mocks.create, leaveCohortAction: mocks.leave }));
+const mocks = vi.hoisted(() => ({ join: vi.fn(), create: vi.fn(), leave: vi.fn(), refresh: vi.fn(), exportData: vi.fn(), deleteData: vi.fn() }));
+vi.mock("@/actions/cohort.actions", () => ({ joinCohortAction: mocks.join, createCohortAction: mocks.create, leaveCohortAction: mocks.leave, exportMyAwelData: mocks.exportData, deleteMyAwelData: mocks.deleteData }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: mocks.refresh }) }));
 vi.mock("next-intl", async (importOriginal) => {
   const intl = await importOriginal<typeof import("next-intl")>();
@@ -48,5 +48,17 @@ describe("CohortsHub", () => {
     render(<CohortsHub data={data} />);
     expect(screen.getByText("ABCD234567")).toBeTruthy();
     expect(screen.getByRole("link", { name: "التقرير" }).getAttribute("href")).toBe("/dashboard/reports/cohort/c1");
+  });
+
+  it("deleting data asks first and only calls the action after confirmation", async () => {
+    mocks.deleteData.mockResolvedValue({ ok: true, error: null });
+    const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+    render(<CohortsHub data={data} />);
+    fireEvent.click(screen.getByRole("button", { name: "امسح متابعتي ودفعاتي" }));
+    expect(mocks.deleteData).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "امسح متابعتي ودفعاتي" }));
+    await waitFor(() => expect(mocks.deleteData).toHaveBeenCalledWith("DELETE"));
+    expect((await screen.findByRole("status")).textContent).toBe("اتمسحت.");
+    confirm.mockRestore();
   });
 });
