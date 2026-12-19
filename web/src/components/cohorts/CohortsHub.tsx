@@ -202,7 +202,7 @@ export default function CohortsHub({ data }: { data: Data }) {
                 }
                 setNotice({
                   kind: "error",
-                  text: r.error === "ownsInstitution" ? t("deleteAccountOwner") : r.error === "legacyData" ? t("deleteAccountLegacy", { models: r.models.join("، ") }) : t("error_failed"),
+                  text: r.error === "ownsInstitution" ? t("deleteAccountOwner") : t("error_failed"),
                 });
               });
             }}

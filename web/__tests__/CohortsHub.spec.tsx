@@ -76,14 +76,14 @@ describe("CohortsHub", () => {
   });
 
   it("E5: account deletion asks first and explains why it was refused", async () => {
-    mocks.deleteAccount.mockResolvedValue({ ok: false, error: "legacyData", models: ["question"] });
+    mocks.deleteAccount.mockResolvedValue({ ok: false, error: "ownsInstitution" });
     const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
     render(<CohortsHub data={data} />);
     fireEvent.click(screen.getByRole("button", { name: "امسح حسابي كله" }));
     expect(mocks.deleteAccount).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "امسح حسابي كله" }));
     await waitFor(() => expect(mocks.deleteAccount).toHaveBeenCalledWith("DELETE"));
-    expect((await screen.findByRole("alert")).textContent).toContain("question");
+    expect((await screen.findByRole("alert")).textContent).toContain("مؤسسة");
     confirm.mockRestore();
   });
 });
